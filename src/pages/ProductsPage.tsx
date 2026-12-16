@@ -10,7 +10,9 @@ import { ProductFilters } from '@/components/organisms/ProductFilters'
 import { ProductList } from '@/components/organisms/ProductList'
 import { MainLayout } from '@/components/templates/MainLayout'
 import { useProductFilters } from '@/hooks/useProductFilters'
+import { useToast } from '@/hooks/useToast'
 import { useDeleteProduct, useProductCategories, useProducts, useToggleProductStock } from '@/hooks/useProducts'
+import { PRODUCT_DELETE_TEXT } from '@/lib/productMessages'
 import { STOCK_FILTER_OPTIONS, toCategoryOptions } from '@/lib/productFilters'
 import type { Product } from '@/types/product'
 
@@ -24,8 +26,17 @@ export default function ProductsPage() {
   const { filters, updateFilter, filtered } = useProductFilters(products)
   const [pendingDelete, setPendingDelete] = useState<Product | null>(null)
 
+  const toast = useToast()
+
+  // Жагсаалтаас шууд алга болно (optimistic); toast нь API хариу ирсний дараа гарна.
   const confirmDelete = () => {
-    if (pendingDelete) deleteProduct.mutate(pendingDelete.id)
+    // mutateAsync: дараалан хэд хэдэн бараа устгахад тус бүрд toast гарна (mutate-ийн callback зөвхөн сүүлийнхэд ажилладаг).
+    if (pendingDelete) {
+      deleteProduct
+        .mutateAsync(pendingDelete.id)
+        .then(() => toast.success(PRODUCT_DELETE_TEXT.success))
+        .catch(() => toast.error(PRODUCT_DELETE_TEXT.error))
+    }
     setPendingDelete(null)
   }
 
@@ -72,14 +83,16 @@ export default function ProductsPage() {
 
       <ConfirmDialog
         open={pendingDelete !== null}
-        title="Бараа устгах"
+        title={PRODUCT_DELETE_TEXT.title}
         description={
           <>
-            Та энэ барааг (<span className="font-semibold text-slate-900">{pendingDelete?.name}</span>) устгахдаа
-            итгэлтэй байна уу?
+            {PRODUCT_DELETE_TEXT.questionBefore}
+            <span className="font-semibold text-slate-900">{pendingDelete?.name}</span>
+            {PRODUCT_DELETE_TEXT.questionAfter}
           </>
         }
-        confirmLabel="Устгах"
+        confirmLabel={PRODUCT_DELETE_TEXT.confirmLabel}
+        cancelLabel={PRODUCT_DELETE_TEXT.cancelLabel}
         confirmVariant="danger"
         onConfirm={confirmDelete}
         onCancel={() => setPendingDelete(null)}

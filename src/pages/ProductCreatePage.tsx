@@ -1,8 +1,9 @@
 import { useNavigate } from 'react-router-dom'
-import { StatusMessage } from '@/components/molecules/StatusMessage'
+import { AlertDialog } from '@/components/organisms/AlertDialog'
 import { ProductForm } from '@/components/organisms/ProductForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
 import { useAddProductOption, useCreateProduct, useProductCategories, useProductOrigins } from '@/hooks/useProducts'
+import { useToast } from '@/hooks/useToast'
 import { EMPTY_PRODUCT_FORM, PRODUCT_FORM_TEXT, PRODUCT_PAGE_TEXT } from '@/lib/productForm'
 
 const FORM_ID = 'product-create-form'
@@ -14,6 +15,7 @@ export default function ProductCreatePage() {
   const { data: origins = [] } = useProductOrigins()
   const createProduct = useCreateProduct()
   const addOption = useAddProductOption()
+  const toast = useToast()
 
   return (
     <FormPageLayout
@@ -24,15 +26,30 @@ export default function ProductCreatePage() {
       submitLabel={createProduct.isPending ? PRODUCT_FORM_TEXT.submittingLabel : PRODUCT_FORM_TEXT.submitLabel}
       isSubmitting={createProduct.isPending}
     >
-      {createProduct.isError && <StatusMessage tone="error">{PRODUCT_PAGE_TEXT.saveError}</StatusMessage>}
       <ProductForm
         id={FORM_ID}
         initialValues={EMPTY_PRODUCT_FORM}
         categories={categories}
         origins={origins}
-        onSubmit={(input) => createProduct.mutate(input, { onSuccess: () => navigate(LIST_PATH) })}
+        onSubmit={(input) =>
+          // API амжилттай дууссаны дараа л toast + жагсаалт руу шилжинэ; алдаа гарвал энэ хуудсандаа үлдэнэ.
+          createProduct.mutate(input, {
+            onSuccess: () => {
+              toast.success(PRODUCT_PAGE_TEXT.createSuccess)
+              navigate(LIST_PATH)
+            },
+          })
+        }
         onAddOption={(kind, name) => addOption.mutateAsync({ kind, name })}
         isAddingOption={addOption.isPending}
+      />
+
+      <AlertDialog
+        open={createProduct.isError}
+        title={PRODUCT_PAGE_TEXT.saveErrorTitle}
+        description={PRODUCT_PAGE_TEXT.createError}
+        dismissLabel={PRODUCT_PAGE_TEXT.errorDismiss}
+        onClose={createProduct.reset}
       />
     </FormPageLayout>
   )

@@ -57,7 +57,16 @@ export const MOCK_ORIGINS: ProductOrigin[] = ['Монгол', 'Орос', 'Хя�
 // --- In-memory "сервер" ---------------------------------------------------
 
 /** `?mock=empty` URL-аар хоосон каталогоос эхэлнэ (empty state шалгах). */
-const startEmpty = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mock') === 'empty'
+/**
+ * URL-ийн `?mock=` тугаар төлөв шалгах:
+ *  - `?mock=empty`      — хоосон каталогоос эхэлнэ
+ *  - `?mock=save-error` — бараа нэмэх / засах API алдаа буцаана
+ *  - `?mock=delete-error` — бараа устгах API алдаа буцаана
+ */
+const hasMockFlag = (flag: string) =>
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).getAll('mock').includes(flag)
+
+const startEmpty = hasMockFlag('empty')
 
 let db: Product[] = startEmpty ? [] : MOCK_PRODUCTS.map((p) => ({ ...p }))
 let categoriesDb: ProductCategory[] = [...MOCK_CATEGORIES]
@@ -86,6 +95,7 @@ export async function mockUpdateProductStock(id: string, inStock: boolean): Prom
 
 export async function mockDeleteProduct(id: string): Promise<void> {
   await delay(150)
+  if (hasMockFlag('delete-error')) throw new Error('Mock: бараа устгахад алдаа')
   if (!db.some((p) => p.id === id)) throw new Error(`Бараа олдсонгүй: ${id}`)
   db = db.filter((p) => p.id !== id)
 }
@@ -99,6 +109,7 @@ export async function mockFetchProduct(id: string): Promise<Product> {
 
 export async function mockCreateProduct(input: ProductInput): Promise<Product> {
   await delay(250)
+  if (hasMockFlag('save-error')) throw new Error('Mock: бараа нэмэхэд алдаа')
   const product: Product = { ...input, id: `p-${String(nextId++).padStart(3, '0')}` }
   db = [product, ...db]
   return { ...product }
@@ -106,6 +117,7 @@ export async function mockCreateProduct(input: ProductInput): Promise<Product> {
 
 export async function mockUpdateProduct(id: string, input: ProductInput): Promise<Product> {
   await delay(250)
+  if (hasMockFlag('save-error')) throw new Error('Mock: бараа засахад алдаа')
   if (!db.some((p) => p.id === id)) throw new Error(`Бараа олдсонгүй: ${id}`)
   const product: Product = { ...input, id }
   db = db.map((p) => (p.id === id ? product : p))

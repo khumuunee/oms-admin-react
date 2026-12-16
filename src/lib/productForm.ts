@@ -35,7 +35,12 @@ export const PRODUCT_PAGE_TEXT = {
   backLabel: 'Буцах',
   loading: 'Ачаалж байна...',
   loadError: 'Барааны мэдээлэл ачаалахад алдаа гарлаа.',
-  saveError: 'Хадгалахад алдаа гарлаа. Дахин оролдоно уу.',
+  createSuccess: 'Бараа амжилттай нэмэгдлээ',
+  updateSuccess: 'Бараа амжилттай засагдлаа',
+  saveErrorTitle: 'Хадгалж чадсангүй',
+  createError: 'Бараа нэмэхэд алдаа гарлаа. Мэдээллээ шалгаад дахин оролдоно уу.',
+  updateError: 'Барааг засахад алдаа гарлаа. Мэдээллээ шалгаад дахин оролдоно уу.',
+  errorDismiss: 'Ойлголоо',
 } as const
 
 export const ADD_OPTION_DIALOG_CONTENT: Record<ProductOptionKind, AddOptionDialogContent> = {
