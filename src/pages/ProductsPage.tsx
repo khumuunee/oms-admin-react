@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/atoms/Button'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
+import { EmptyCatalog } from '@/components/organisms/EmptyCatalog'
 import { ConfirmDialog } from '@/components/organisms/ConfirmDialog'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { ProductFilters } from '@/components/organisms/ProductFilters'
@@ -29,6 +30,9 @@ export default function ProductsPage() {
 
   const categoryOptions = useMemo(() => toCategoryOptions(categories), [categories])
 
+  // TODO: Бараа нэмэх хуудас/форм бэлэн болмогц холбоно.
+  const openAddProduct = () => {}
+
   return (
     <MainLayout
       header={
@@ -36,7 +40,7 @@ export default function ProductsPage() {
           title="Бараа бүртгэл"
           badge={`${products.length} бараа`}
           action={
-            <Button>
+            <Button onClick={openAddProduct}>
               <Plus size={16} aria-hidden="true" />
               Бараа нэмэх
             </Button>
@@ -61,6 +65,7 @@ export default function ProductsPage() {
           getDetailPath={(p) => productDetailPath(p.id)}
           onToggleStock={(id, inStock) => toggleStock.mutate({ id, inStock })}
           onDelete={setPendingDelete}
+          emptyState={products.length === 0 ? <EmptyCatalog onAdd={openAddProduct} /> : undefined}
         />
       )}
 

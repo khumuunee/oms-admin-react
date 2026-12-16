@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Package } from 'lucide-react'
 import { EmptyState } from '@/components/molecules/EmptyState'
 import { ProductCard } from '@/components/organisms/ProductCard'
@@ -10,6 +11,8 @@ export interface ProductListProps {
   onDelete: (product: Product) => void
   /** Grid-ийн баганын тоог солих (ж: desktop дизайн ирэхэд). */
   className?: string
+  /** Жагсаалт хоосон үед үндсэн "олдсонгүй"-ийн оронд харуулах төлөв (ж: анхны хоосон каталог). */
+  emptyState?: ReactNode
 }
 
 const DEFAULT_GRID = 'grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'
@@ -20,8 +23,10 @@ export function ProductList({
   onToggleStock,
   onDelete,
   className = DEFAULT_GRID,
+  emptyState,
 }: ProductListProps) {
   if (products.length === 0) {
+    if (emptyState) return emptyState
     return (
       <EmptyState
         icon={Package}

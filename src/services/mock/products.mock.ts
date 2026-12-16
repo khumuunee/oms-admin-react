@@ -54,7 +54,10 @@ export const MOCK_CATEGORIES: ProductCategory[] = ['Хүнс', 'Ундаа ус'
 
 // --- In-memory "сервер" ---------------------------------------------------
 
-let db: Product[] = MOCK_PRODUCTS.map((p) => ({ ...p }))
+/** `?mock=empty` URL-аар хоосон каталогоос эхэлнэ (empty state шалгах). */
+const startEmpty = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mock') === 'empty'
+
+let db: Product[] = startEmpty ? [] : MOCK_PRODUCTS.map((p) => ({ ...p }))
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
