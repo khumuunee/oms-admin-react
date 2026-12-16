@@ -1,0 +1,39 @@
+import { Package } from 'lucide-react'
+import { EmptyState } from '@/components/molecules/EmptyState'
+import { ProductCard } from '@/components/organisms/ProductCard'
+import type { Product } from '@/types/product'
+
+export interface ProductListProps {
+  products: Product[]
+  getDetailPath: (product: Product) => string
+  onToggleStock: (id: string, inStock: boolean) => void
+  /** Grid-ийн баганын тоог солих (ж: desktop дизайн ирэхэд). */
+  className?: string
+}
+
+const DEFAULT_GRID = 'grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'
+
+export function ProductList({ products, getDetailPath, onToggleStock, className = DEFAULT_GRID }: ProductListProps) {
+  if (products.length === 0) {
+    return (
+      <EmptyState
+        icon={Package}
+        title="Тохирох бараа олдсонгүй"
+        description="Хайлтын үг эсвэл шүүлтүүрээ өөрчлөөд дахин оролдоно уу."
+      />
+    )
+  }
+
+  return (
+    <section aria-label="Барааны жагсаалт" className={className}>
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          product={product}
+          detailTo={getDetailPath(product)}
+          onToggleStock={onToggleStock}
+        />
+      ))}
+    </section>
+  )
+}
