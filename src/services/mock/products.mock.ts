@@ -75,3 +75,9 @@ export async function mockUpdateProductStock(id: string, inStock: boolean): Prom
   db = db.map((p) => (p.id === id ? { ...p, inStock } : p))
   return { ...product, inStock }
 }
+
+export async function mockDeleteProduct(id: string): Promise<void> {
+  await delay(150)
+  if (!db.some((p) => p.id === id)) throw new Error(`Бараа олдсонгүй: ${id}`)
+  db = db.filter((p) => p.id !== id)
+}

@@ -1,14 +1,16 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/atoms/Button'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
+import { ConfirmDialog } from '@/components/organisms/ConfirmDialog'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { ProductFilters } from '@/components/organisms/ProductFilters'
 import { ProductList } from '@/components/organisms/ProductList'
 import { MainLayout } from '@/components/templates/MainLayout'
 import { useProductFilters } from '@/hooks/useProductFilters'
-import { useProductCategories, useProducts, useToggleProductStock } from '@/hooks/useProducts'
+import { useDeleteProduct, useProductCategories, useProducts, useToggleProductStock } from '@/hooks/useProducts'
 import { STOCK_FILTER_OPTIONS, toCategoryOptions } from '@/lib/productFilters'
+import type { Product } from '@/types/product'
 
 const productDetailPath = (id: string) => `/products/${id}`
 
@@ -16,7 +18,14 @@ export default function ProductsPage() {
   const { data: products = [], isPending, isError } = useProducts()
   const { data: categories = [] } = useProductCategories()
   const toggleStock = useToggleProductStock()
+  const deleteProduct = useDeleteProduct()
   const { filters, updateFilter, filtered } = useProductFilters(products)
+  const [pendingDelete, setPendingDelete] = useState<Product | null>(null)
+
+  const confirmDelete = () => {
+    if (pendingDelete) deleteProduct.mutate(pendingDelete.id)
+    setPendingDelete(null)
+  }
 
   const categoryOptions = useMemo(() => toCategoryOptions(categories), [categories])
 
@@ -51,8 +60,24 @@ export default function ProductsPage() {
           products={filtered}
           getDetailPath={(p) => productDetailPath(p.id)}
           onToggleStock={(id, inStock) => toggleStock.mutate({ id, inStock })}
+          onDelete={setPendingDelete}
         />
       )}
+
+      <ConfirmDialog
+        open={pendingDelete !== null}
+        title="Бараа устгах"
+        description={
+          <>
+            Та энэ барааг (<span className="font-semibold text-slate-900">{pendingDelete?.name}</span>) устгахдаа
+            итгэлтэй байна уу?
+          </>
+        }
+        confirmLabel="Устгах"
+        confirmVariant="danger"
+        onConfirm={confirmDelete}
+        onCancel={() => setPendingDelete(null)}
+      />
     </MainLayout>
   )
 }

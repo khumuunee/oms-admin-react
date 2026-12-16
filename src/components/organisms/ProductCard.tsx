@@ -9,10 +9,11 @@ export interface ProductCardProps {
   product: Product
   detailTo: string
   onToggleStock: (id: string, inStock: boolean) => void
+  onDelete: (product: Product) => void
   className?: string
 }
 
-export function ProductCard({ product, detailTo, onToggleStock, className = '' }: ProductCardProps) {
+export function ProductCard({ product, detailTo, onToggleStock, onDelete, className = '' }: ProductCardProps) {
   const { id, name, inStock, imageUrl } = product
 
   return (
@@ -29,7 +30,12 @@ export function ProductCard({ product, detailTo, onToggleStock, className = '' }
           ariaLabel={`${name} бэлэн эсэх`}
         />
       </div>
-      <ProductCardFooter unitPrice={getUnitPrice(product)} detailTo={detailTo} />
+      <ProductCardFooter
+        unitPrice={getUnitPrice(product)}
+        detailTo={detailTo}
+        onDelete={() => onDelete(product)}
+        deleteAriaLabel={`${name} устгах`}
+      />
     </article>
   )
 }

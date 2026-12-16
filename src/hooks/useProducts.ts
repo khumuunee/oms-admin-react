@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { getProductCategories, getProducts, updateProductStock } from '@/services/productService'
+import { deleteProduct, getProductCategories, getProducts, updateProductStock } from '@/services/productService'
 import type { Product } from '@/types/product'
 
 export const productKeys = {
@@ -34,6 +34,25 @@ export function useToggleProductStock() {
       return { previous }
     },
     onError: (_error, _vars, context) => {
+      if (context?.previous) queryClient.setQueryData(key, context.previous)
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: key }),
+  })
+}
+
+export function useDeleteProduct() {
+  const queryClient = useQueryClient()
+  const key = productKeys.list()
+
+  return useMutation({
+    mutationFn: (id: string) => deleteProduct(id),
+    onMutate: async (id) => {
+      await queryClient.cancelQueries({ queryKey: key })
+      const previous = queryClient.getQueryData<Product[]>(key)
+      queryClient.setQueryData<Product[]>(key, (old) => old?.filter((p) => p.id !== id))
+      return { previous }
+    },
+    onError: (_error, _id, context) => {
       if (context?.previous) queryClient.setQueryData(key, context.previous)
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: key }),

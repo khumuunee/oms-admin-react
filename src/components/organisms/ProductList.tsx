@@ -7,13 +7,20 @@ export interface ProductListProps {
   products: Product[]
   getDetailPath: (product: Product) => string
   onToggleStock: (id: string, inStock: boolean) => void
+  onDelete: (product: Product) => void
   /** Grid-ийн баганын тоог солих (ж: desktop дизайн ирэхэд). */
   className?: string
 }
 
 const DEFAULT_GRID = 'grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3'
 
-export function ProductList({ products, getDetailPath, onToggleStock, className = DEFAULT_GRID }: ProductListProps) {
+export function ProductList({
+  products,
+  getDetailPath,
+  onToggleStock,
+  onDelete,
+  className = DEFAULT_GRID,
+}: ProductListProps) {
   if (products.length === 0) {
     return (
       <EmptyState
@@ -32,6 +39,7 @@ export function ProductList({ products, getDetailPath, onToggleStock, className 
           product={product}
           detailTo={getDetailPath(product)}
           onToggleStock={onToggleStock}
+          onDelete={onDelete}
         />
       ))}
     </section>

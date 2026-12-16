@@ -1,9 +1,12 @@
-export type ButtonVariant = 'primary' | 'soft'
+export type ButtonVariant = 'primary' | 'soft' | 'secondary' | 'danger' | 'dangerSoft'
 export type ButtonSize = 'sm' | 'md'
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-blue-600 text-white hover:bg-blue-800 focus-visible:ring-blue-600',
   soft: 'bg-slate-100 text-blue-600 hover:bg-blue-100 focus-visible:ring-blue-600',
+  secondary: 'bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:ring-slate-400',
+  danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-600',
+  dangerSoft: 'bg-red-50 text-red-600 hover:bg-red-100 focus-visible:ring-red-600',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
