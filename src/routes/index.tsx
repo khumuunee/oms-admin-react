@@ -1,8 +1,16 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, Outlet } from 'react-router-dom'
 import HomePage from '@/pages/HomePage'
+import NotFound from '@/pages/NotFound'
 import ProductsPage from '@/pages/ProductsPage'
 
 export const router = createBrowserRouter([
-  { path: '/', element: <HomePage /> },
-  { path: '/products', element: <ProductsPage /> },
+  {
+    element: <Outlet />,
+    errorElement: <NotFound />,
+    children: [
+      { path: '/', element: <HomePage /> },
+      { path: '/products', element: <ProductsPage /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
 ])
