@@ -9,3 +9,13 @@ export interface EmptyStateContent {
   description: string
   actionLabel?: string
 }
+
+/** "Шинэ ... нэмэх" цонхны текстүүд. */
+export interface AddOptionDialogContent {
+  title: string
+  description: string
+  fieldLabel: string
+  placeholder: string
+  submitLabel: string
+  cancelLabel: string
+}

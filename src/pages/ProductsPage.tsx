@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Plus } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/atoms/Button'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { EmptyCatalog } from '@/components/organisms/EmptyCatalog'
@@ -30,8 +31,8 @@ export default function ProductsPage() {
 
   const categoryOptions = useMemo(() => toCategoryOptions(categories), [categories])
 
-  // TODO: Бараа нэмэх хуудас/форм бэлэн болмогц холбоно.
-  const openAddProduct = () => {}
+  const navigate = useNavigate()
+  const openAddProduct = () => navigate('/products/new')
 
   return (
     <MainLayout

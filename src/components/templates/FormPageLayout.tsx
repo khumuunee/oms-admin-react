@@ -1,0 +1,44 @@
+import type { ReactNode } from 'react'
+import { Button } from '@/components/atoms/Button'
+import { PageHeader } from '@/components/organisms/PageHeader'
+import { StickyActionBar } from '@/components/organisms/StickyActionBar'
+import { MainLayout } from '@/components/templates/MainLayout'
+
+export interface FormPageLayoutProps {
+  title: string
+  backTo: string
+  backLabel?: string
+  /** Доод "Хадгалах" товчийг холбох `<form id>`. Өгөхгүй бол товч харагдахгүй. */
+  formId?: string
+  submitLabel: string
+  isSubmitting?: boolean
+  children: ReactNode
+}
+
+/** Буцах товчтой толгой + доод тогтмол "Хадгалах" мөртэй дэд хуудасны хүрээ. */
+export function FormPageLayout({
+  title,
+  backTo,
+  backLabel,
+  formId,
+  submitLabel,
+  isSubmitting = false,
+  children,
+}: FormPageLayoutProps) {
+  return (
+    <MainLayout
+      header={<PageHeader title={title} backTo={backTo} backLabel={backLabel} />}
+      bottomNav={
+        formId ? (
+          <StickyActionBar>
+            <Button type="submit" form={formId} disabled={isSubmitting} className="h-12 w-full disabled:opacity-60">
+              {submitLabel}
+            </Button>
+          </StickyActionBar>
+        ) : null
+      }
+    >
+      {children}
+    </MainLayout>
+  )
+}

@@ -7,12 +7,23 @@ export interface SelectFieldProps<T extends string> {
   options: Option<T>[]
   onChange: (value: T) => void
   label: string
+  id?: string
+  required?: boolean
+  className?: string
 }
 
-export function SelectField<T extends string>({ value, options, onChange, label }: SelectFieldProps<T>) {
+export function SelectField<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+  id,
+  required,
+  className = '',
+}: SelectFieldProps<T>) {
   return (
-    <div className="relative flex w-full items-center">
-      <Select value={value} options={options} onValueChange={onChange} aria-label={label} className="pr-10" />
+    <div className={`relative flex w-full items-center ${className}`}>
+      <Select value={value} options={options} onValueChange={onChange} aria-label={label} id={id} required={required} className="pr-10" />
       <ChevronDown
         size={18}
         aria-hidden="true"

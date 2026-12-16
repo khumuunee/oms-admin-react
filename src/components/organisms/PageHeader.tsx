@@ -1,13 +1,33 @@
 import type { ReactNode } from 'react'
+import { ArrowLeft } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Badge } from '@/components/atoms/Badge'
+import { iconButtonClasses } from '@/lib/styles'
 
 export interface PageHeaderProps {
   title: string
   badge?: string
   action?: ReactNode
+  /** Өгвөл зүүн талд буцах товч гарч, гарчиг голлоно (дэд хуудсанд). */
+  backTo?: string
+  backLabel?: string
 }
 
-export function PageHeader({ title, badge, action }: PageHeaderProps) {
+export function PageHeader({ title, badge, action, backTo, backLabel = 'Буцах' }: PageHeaderProps) {
+  if (backTo) {
+    return (
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-[40px_1fr_40px] items-center gap-2 px-4 py-3">
+          <Link to={backTo} aria-label={backLabel} className={iconButtonClasses('ghost')}>
+            <ArrowLeft size={22} aria-hidden="true" />
+          </Link>
+          <h1 className="truncate text-center text-lg font-bold tracking-tight text-slate-900">{title}</h1>
+          <div className="flex justify-end">{action}</div>
+        </div>
+      </header>
+    )
+  }
+
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-3 md:px-6 md:py-4">

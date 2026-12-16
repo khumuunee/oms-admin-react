@@ -1,9 +1,15 @@
-import type { Product, ProductCategory } from '@/types/product'
+import type { Product, ProductCategory, ProductInput, ProductOrigin } from '@/types/product'
 // TODO(BE): Hono API холбогдмогц доорх mock импортыг устгаад fetch дуудлагаар солино.
 import {
+  mockAddCategory,
+  mockAddOrigin,
+  mockCreateProduct,
   mockDeleteProduct,
   mockFetchCategories,
+  mockFetchOrigins,
+  mockFetchProduct,
   mockFetchProducts,
+  mockUpdateProduct,
   mockUpdateProductStock,
 } from '@/services/mock/products.mock'
 
@@ -21,4 +27,28 @@ export function updateProductStock(id: string, inStock: boolean): Promise<Produc
 
 export function deleteProduct(id: string): Promise<void> {
   return mockDeleteProduct(id) // → DELETE /products/:id
+}
+
+export function getProduct(id: string): Promise<Product> {
+  return mockFetchProduct(id) // → GET /products/:id
+}
+
+export function createProduct(input: ProductInput): Promise<Product> {
+  return mockCreateProduct(input) // → POST /products
+}
+
+export function updateProduct(id: string, input: ProductInput): Promise<Product> {
+  return mockUpdateProduct(id, input) // → PUT /products/:id
+}
+
+export function getProductOrigins(): Promise<ProductOrigin[]> {
+  return mockFetchOrigins() // → GET /products/origins
+}
+
+export function addProductCategory(name: string): Promise<ProductCategory> {
+  return mockAddCategory(name) // → POST /products/categories { name }
+}
+
+export function addProductOrigin(name: string): Promise<ProductOrigin> {
+  return mockAddOrigin(name) // → POST /products/origins { name }
 }

@@ -31,5 +31,10 @@ export function filterProducts(products: Product[], { search, category, stock }:
 
 /** Нэг ширхэгийн ойролцоо үнэ */
 export function getUnitPrice({ boxPrice, unitsPerBox }: Product): number {
-  return Math.round(boxPrice / unitsPerBox)
+  return calcUnitPrice(boxPrice, unitsPerBox)
+}
+
+/** Хайрцагны үнэ / ширхэг. Ширхэг 0 бол 0. */
+export function calcUnitPrice(boxPrice: number, unitsPerBox: number): number {
+  return unitsPerBox > 0 ? Math.round(boxPrice / unitsPerBox) : 0
 }

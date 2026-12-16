@@ -2,7 +2,7 @@
  * ТҮР MOCK ӨГӨГДӨЛ — BE (Hono API) холбогдох үед энэ файлыг бүхэлд нь устгана.
  * Зөвхөн `src/services/productService.ts` эндээс импортлох ёстой.
  */
-import type { Product, ProductCategory } from '@/types/product'
+import type { Product, ProductCategory, ProductInput, ProductOrigin } from '@/types/product'
 
 export const MOCK_PRODUCTS: Product[] = [
   {
@@ -52,12 +52,17 @@ export const MOCK_PRODUCTS: Product[] = [
 
 export const MOCK_CATEGORIES: ProductCategory[] = ['Хүнс', 'Ундаа ус', 'Амттан', 'Гэр ахуй']
 
+export const MOCK_ORIGINS: ProductOrigin[] = ['Монгол', 'Орос', 'Хятад', 'Солонгос', 'Импорт', 'Бусад']
+
 // --- In-memory "сервер" ---------------------------------------------------
 
 /** `?mock=empty` URL-аар хоосон каталогоос эхэлнэ (empty state шалгах). */
 const startEmpty = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('mock') === 'empty'
 
 let db: Product[] = startEmpty ? [] : MOCK_PRODUCTS.map((p) => ({ ...p }))
+let categoriesDb: ProductCategory[] = [...MOCK_CATEGORIES]
+let originsDb: ProductOrigin[] = [...MOCK_ORIGINS]
+let nextId = MOCK_PRODUCTS.length + 1
 
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -68,7 +73,7 @@ export async function mockFetchProducts(): Promise<Product[]> {
 
 export async function mockFetchCategories(): Promise<ProductCategory[]> {
   await delay(100)
-  return [...MOCK_CATEGORIES]
+  return [...categoriesDb]
 }
 
 export async function mockUpdateProductStock(id: string, inStock: boolean): Promise<Product> {
@@ -83,4 +88,43 @@ export async function mockDeleteProduct(id: string): Promise<void> {
   await delay(150)
   if (!db.some((p) => p.id === id)) throw new Error(`Бараа олдсонгүй: ${id}`)
   db = db.filter((p) => p.id !== id)
+}
+
+export async function mockFetchProduct(id: string): Promise<Product> {
+  await delay(200)
+  const product = db.find((p) => p.id === id)
+  if (!product) throw new Error(`Бараа олдсонгүй: ${id}`)
+  return { ...product }
+}
+
+export async function mockCreateProduct(input: ProductInput): Promise<Product> {
+  await delay(250)
+  const product: Product = { ...input, id: `p-${String(nextId++).padStart(3, '0')}` }
+  db = [product, ...db]
+  return { ...product }
+}
+
+export async function mockUpdateProduct(id: string, input: ProductInput): Promise<Product> {
+  await delay(250)
+  if (!db.some((p) => p.id === id)) throw new Error(`Бараа олдсонгүй: ${id}`)
+  const product: Product = { ...input, id }
+  db = db.map((p) => (p.id === id ? product : p))
+  return { ...product }
+}
+
+export async function mockFetchOrigins(): Promise<ProductOrigin[]> {
+  await delay(100)
+  return [...originsDb]
+}
+
+export async function mockAddCategory(name: string): Promise<ProductCategory> {
+  await delay(150)
+  if (!categoriesDb.includes(name)) categoriesDb = [...categoriesDb, name]
+  return name
+}
+
+export async function mockAddOrigin(name: string): Promise<ProductOrigin> {
+  await delay(150)
+  if (!originsDb.includes(name)) originsDb = [...originsDb, name]
+  return name
 }

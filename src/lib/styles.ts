@@ -19,3 +19,24 @@ export const buttonClasses = (variant: ButtonVariant = 'primary', size: ButtonSi
 
 export const fieldClasses =
   'h-11 w-full rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-500 transition-colors duration-150 ease-out focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none'
+
+export type IconButtonVariant = 'ghost' | 'soft' | 'muted'
+export type IconButtonSize = 'md' | 'lg'
+
+const iconVariantClasses: Record<IconButtonVariant, string> = {
+  ghost: 'bg-white text-slate-900 hover:bg-slate-100',
+  soft: 'bg-blue-100 text-blue-800 hover:bg-blue-600 hover:text-white',
+  muted: 'bg-slate-100 text-slate-900 hover:bg-slate-200',
+}
+
+const iconSizeClasses: Record<IconButtonSize, string> = {
+  md: 'size-10',
+  lg: 'size-11',
+}
+
+/** Зөвхөн икон бүхий дөрвөлжин товч (button эсвэл Link-д). */
+export const iconButtonClasses = (variant: IconButtonVariant = 'ghost', size: IconButtonSize = 'md') =>
+  `inline-flex shrink-0 items-center justify-center rounded-xl transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${iconVariantClasses[variant]} ${iconSizeClasses[size]}`
+
+/** Цагаан карт (форм доторх бүлэг, тохиргооны мөр). */
+export const cardClasses = 'rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]'
