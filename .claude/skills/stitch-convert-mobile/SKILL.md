@@ -1,6 +1,6 @@
 ---
 name: stitch-convert-mobile
-description: Convert a mobile-first Stitch design (HTML + PNG in _stitch/) into React components following the project's Atomic Design rules, structured so desktop responsive can be added later. Use when the user asks to convert/implement a Stitch screen, or mentions _stitch/.
+description: Convert a mobile-first Stitch design (HTML + PNG in _stitch/) into React components following the project's Atomic Design rules, structured so desktop responsive can be added later. With no argument it reads every HTML and screenshot in _stitch/ and builds or updates each screen together with its related states (toast, modal/pop-up, error, empty). Use when the user asks to convert/implement a Stitch screen, or mentions _stitch/.
 ---
 
 # stitch-convert-mobile
@@ -9,8 +9,25 @@ Convert a mobile-first Stitch export from `_stitch/` into React + TypeScript + T
 
 ## Inputs
 
-- Argument: the screen name or file in `_stitch/` (e.g. `baraanii jagsaalt`). If omitted, list `_stitch/` and pick the newest HTML/PNG pair, or ask if ambiguous.
-- Read BOTH the `.html` (structure, classes, text) and the `.png` (visual truth). Where they disagree, trust the PNG.
+- **With an argument** (screen name or file in `_stitch/`, e.g. `baraanii jagsaalt`): convert that screen plus every screenshot related to it.
+- **Without an argument**: read **everything** in `_stitch/` — every `.html` and every image (`.png`/`.jpg`, including `Screenshot ….png` files whose names say nothing). Do not ask which one; process them all.
+- Read the `.html` for structure, classes and text, and view every image (the visual truth). Where they disagree, trust the image.
+
+## Group files into screens and their states
+
+Before writing code, build a map: **screen → its main design + related state screenshots**.
+
+1. Each `.html` (or a full-page screenshot with no HTML) is a **screen**.
+2. Look at every other image and attach it to the screen it belongs to (same header, same list/form, same colors, same data). Typical related states:
+   - **Toast / snackbar** (success, warning, info notifications)
+   - **Pop-up / modal / dialog / bottom sheet** (confirm delete, form, picker, filter sheet)
+   - **Error state** (load failure, validation messages, network error)
+   - **Empty state** (no data, no search results)
+   - **Loading / skeleton**, selected / edit mode, open dropdown, etc.
+3. Before coding, briefly print the map (e.g. `Product list ← main.html, SS-1 (empty), SS-2 (delete confirm modal)`). Ask the user only if an image truly can't be attached to any screen.
+4. For each screen, check whether a page for it already exists (`src/pages/`, `src/routes/index.tsx`):
+   - **Exists** → update it: add the missing states, components and visual changes. Don't rewrite working code.
+   - **Missing** → create a new page and register the route.
 
 ## Steps
 
@@ -21,7 +38,13 @@ Convert a mobile-first Stitch export from `_stitch/` into React + TypeScript + T
 5. **Atoms → molecules → organisms → template → page** (`src/pages/`). Bottom-up. Only the page/organism level owns state.
 6. **Icons**: replace inline SVGs with `lucide-react` equivalents.
 7. **Route**: register the page in `src/routes/index.tsx`.
-8. **Cleanup**: delete a folder's `.gitkeep` once it has real files.
+8. **Related states** (from the map above): implement each as a real UI state, not a separate page:
+   - Toast → a reusable `Toast` organism (+ a small hook in `src/hooks/` such as `useToast`), triggered by the page's action (save, delete, …).
+   - Modal / dialog / bottom sheet → a reusable `Modal`/`BottomSheet` (template or organism) + a feature-specific organism for its content, opened and closed by page state.
+   - Error / empty / loading → render from the data state (`isLoading`, `isError`, empty array). Reuse `EmptyState` / `StatusMessage` when they exist.
+   - Put the state texts (titles, messages, button labels) in mock/constant data, not in the JSX.
+   - Mock data must make every state reachable (e.g. a mock function that can return empty or throw an error, or a delete button that opens the confirm modal and then shows the toast).
+9. **Cleanup**: delete a folder's `.gitkeep` once it has real files.
 
 ## Mobile-first, desktop-ready rules
 
@@ -45,4 +68,4 @@ Run `npx tsc -b` (the type-check for this repo). Plain `npx tsc --noEmit` checks
 
 ## Output
 
-Keep the final message short: list created/changed files grouped by atoms/molecules/organisms/templates/pages/types/lib, plus any Stitch details you couldn't match. Mention that desktop responsive is not yet added.
+Keep the final message short: the screen → screenshot map, which states were implemented and how to see each one, created/changed files grouped by atoms/molecules/organisms/templates/pages/types/lib, and any Stitch details you couldn't match. Mention that desktop responsive is not yet added.
