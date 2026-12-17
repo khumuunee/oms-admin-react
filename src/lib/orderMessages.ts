@@ -6,7 +6,6 @@ export const ORDER_PAGE_TEXT = {
   createLabel: 'Захиалга',
   loading: 'Ачаалж байна...',
   loadError: 'Захиалга ачаалахад алдаа гарлаа.',
-  createSuccess: 'Захиалга амжилттай үүслээ',
   statusError: 'Захиалгын төлөв өөрчлөхөд алдаа гарлаа. Дахин оролдоно уу.',
 } as const
 
@@ -36,18 +35,52 @@ export const EMPTY_ORDERS_CONTENT: EmptyStateContent = {
 }
 
 export const CREATE_ORDER_TEXT = {
-  title: 'Харилцагчийн өмнөөс захиалах',
-  closeLabel: 'Хаах',
-  customerLabel: 'Харилцагч сонгох',
-  productsLabel: 'Бараа сонгох',
-  noProducts: 'Захиалах боломжтой бараа алга.',
-  boxUnit: 'хайрцаг',
-  decreaseLabel: 'Бууруулах',
-  increaseLabel: 'Нэмэх',
-  totalLabel: 'Нийт дүн',
-  submitLabel: 'Захиалга үүсгэх',
-  submittingLabel: 'Үүсгэж байна...',
+  title: 'Шинэ захиалга',
+  subtitle: 'Харилцагчийн өмнөөс',
+  backLabel: 'Захиалгын жагсаалт руу буцах',
   loading: 'Ачаалж байна...',
   loadError: 'Харилцагч, барааны мэдээлэл ачаалахад алдаа гарлаа.',
-  submitError: 'Захиалга үүсгэхэд алдаа гарлаа. Дахин оролдоно уу.',
+  submitLabel: 'Захиалга үүсгэх',
+  submittingLabel: 'Үүсгэж байна...',
+  success: 'Захиалга амжилттай үүслээ',
+  errorTitle: 'Захиалга үүссэнгүй',
+  error: 'Захиалга үүсгэхэд алдаа гарлаа. Мэдээллээ шалгаад дахин оролдоно уу.',
+  errorDismiss: 'Ойлголоо',
+} as const
+
+export const ORDER_CUSTOMER_TEXT = {
+  title: 'Харилцагч',
+  marketLabel: 'Зах сонгох',
+  stallLabel: 'Лангуу сонгох',
+} as const
+
+export const ORDER_DETAILS_TEXT = {
+  sectionLabel: 'Төлөв ба тэмдэглэл',
+  statusLabel: 'Захиалгын төлөв',
+  noteLabel: 'Хүргэлтийн тэмдэглэл (заавал биш)',
+  notePlaceholder: 'Жишээ: Агуулахын 2-р хаалгаар буулгана',
+} as const
+
+export const ORDER_ITEMS_TEXT = {
+  title: 'Захиалсан бараа',
+  typesUnit: 'төрөл',
+  boxUnit: 'хайрцаг',
+  pieceUnit: 'ш',
+  subtotalLabel: 'Дүн',
+  removeLabel: 'хасах',
+  quantityLabel: 'хайрцагны тоо',
+  decreaseLabel: 'тоо бууруулах',
+  increaseLabel: 'тоо нэмэгдүүлэх',
+  addLabel: 'Бараа нэмэх',
+  emptyTitle: 'Бараа сонгоогүй байна',
+  emptyDescription: 'Доорх "Бараа нэмэх" товчоор захиалах бараагаа сонгоно уу.',
+} as const
+
+export const ADD_ORDER_ITEM_TEXT = {
+  title: 'Бараа нэмэх',
+  closeLabel: 'Хаах',
+  searchPlaceholder: 'Барааны нэрээр хайх...',
+  addLabel: 'Нэмэх',
+  boxUnit: 'хайрцаг',
+  empty: 'Тохирох бараа олдсонгүй.',
 } as const

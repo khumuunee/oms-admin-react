@@ -1,14 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { createOrder, getOrders, updateOrderStatus } from '@/services/orderService'
+import { createOrder, getNextOrderCode, getOrders, updateOrderStatus } from '@/services/orderService'
 import type { Order, OrderInput, OrderStatus } from '@/types/order'
 
 export const orderKeys = {
   all: ['orders'] as const,
   list: () => [...orderKeys.all, 'list'] as const,
+  nextCode: () => [...orderKeys.all, 'next-code'] as const,
 }
 
 export function useOrders() {
   return useQuery({ queryKey: orderKeys.list(), queryFn: getOrders })
+}
+
+/** gcTime 0: өмнөх захиалгын хуучирсан дугаар түр харагдахаас сэргийлнэ. */
+export function useNextOrderCode() {
+  return useQuery({ queryKey: orderKeys.nextCode(), queryFn: getNextOrderCode, gcTime: 0 })
 }
 
 interface UpdateOrderStatusVars {

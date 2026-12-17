@@ -1,3 +1,4 @@
+import { getCustomerLabel } from '@/lib/customers'
 import { formatDateTime, toDigits } from '@/lib/format'
 import type { Option } from '@/types/common'
 import type { Order, OrderFilterState, OrderItem, OrderStatus, OrderStatusFilter } from '@/types/order'
@@ -8,12 +9,23 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   'handed-over': 'Хүлээлцсэн',
 }
 
-export const ORDER_STATUS_OPTIONS: Option<OrderStatusFilter>[] = [
-  { value: 'all', label: 'Бүгд' },
+/** Захиалга үүсгэхэд сонгох төлвүүд */
+export const ORDER_STATUS_CHOICES: Option<OrderStatus>[] = [
   { value: 'new', label: ORDER_STATUS_LABELS.new },
   { value: 'confirmed', label: ORDER_STATUS_LABELS.confirmed },
   { value: 'handed-over', label: ORDER_STATUS_LABELS['handed-over'] },
 ]
+
+export const ORDER_STATUS_OPTIONS: Option<OrderStatusFilter>[] = [
+  { value: 'all', label: 'Бүгд' },
+  ...ORDER_STATUS_CHOICES,
+]
+
+export const MIN_ITEM_QUANTITY = 1
+export const MAX_ITEM_QUANTITY = 999
+
+export const clampQuantity = (quantity: number) =>
+  Math.min(MAX_ITEM_QUANTITY, Math.max(MIN_ITEM_QUANTITY, quantity))
 
 export const INITIAL_ORDER_FILTERS: OrderFilterState = { search: '', status: 'all' }
 
@@ -31,7 +43,7 @@ function matchesSearch({ code, createdAt, customer, items }: Order, query: strin
   const text = [
     `#${code}`,
     formatDateTime(createdAt),
-    customer.stallName,
+    getCustomerLabel(customer),
     customer.contactName,
     customer.phone,
     ...items.map((i) => i.name),

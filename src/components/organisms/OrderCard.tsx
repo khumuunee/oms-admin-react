@@ -1,6 +1,7 @@
 import { LabeledTotal } from '@/components/molecules/LabeledTotal'
 import { OrderActions } from '@/components/molecules/OrderActions'
 import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { getCustomerLabel } from '@/lib/customers'
 import { formatDateTime } from '@/lib/format'
 import { ORDER_CARD_TEXT } from '@/lib/orderMessages'
 import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
@@ -32,7 +33,7 @@ export function OrderCard({ order, detailTo, onStatusChange, isUpdating = false,
       </header>
 
       <div className="flex flex-col gap-1">
-        <h2 className="text-[15px] leading-5 font-semibold text-balance text-slate-900">{customer.stallName}</h2>
+        <h2 className="text-[15px] leading-5 font-semibold text-balance text-slate-900">{getCustomerLabel(customer)}</h2>
         <p className="text-xs text-pretty text-slate-500">
           {customer.contactName} • {customer.phone}
         </p>

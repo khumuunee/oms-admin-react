@@ -1,5 +1,5 @@
 import type { SelectHTMLAttributes } from 'react'
-import { fieldClasses } from '@/lib/styles'
+import { fieldClasses, fieldToneClasses, type FieldTone } from '@/lib/styles'
 import type { Option } from '@/types/common'
 
 export interface SelectProps<T extends string>
@@ -7,12 +7,14 @@ export interface SelectProps<T extends string>
   value: T
   options: Option<T>[]
   onValueChange: (value: T) => void
+  tone?: FieldTone
 }
 
 export function Select<T extends string>({
   value,
   options,
   onValueChange,
+  tone = 'white',
   className = '',
   ...props
 }: SelectProps<T>) {
@@ -23,7 +25,7 @@ export function Select<T extends string>({
         const next = options.find((o) => o.value === e.target.value)
         if (next) onValueChange(next.value)
       }}
-      className={`${fieldClasses} appearance-none px-3 ${className}`}
+      className={`${fieldClasses} ${fieldToneClasses[tone]} appearance-none px-3 ${className}`}
       {...props}
     >
       {options.map((option) => (

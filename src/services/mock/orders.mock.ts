@@ -94,8 +94,13 @@ export async function mockUpdateOrderStatus(id: string, status: OrderStatus): Pr
   return updated
 }
 
-/** Админ харилцагчийн өмнөөс үүсгэсэн захиалга шууд "Баталгаажсан" төлөвтэй эхэлнэ. */
-export async function mockCreateOrder({ customerId, items }: OrderInput): Promise<Order> {
+/** Дараагийн захиалгын урьдчилсан дугаар. Эцсийн дугаарыг үүсгэх үед "сервер" онооно. */
+export async function mockFetchNextOrderCode(): Promise<string> {
+  await delay(100)
+  return `Z-${nextNumber}`
+}
+
+export async function mockCreateOrder({ customerId, status, note, items }: OrderInput): Promise<Order> {
   await delay(250)
   if (hasMockFlag('save-error')) throw new Error('Mock: захиалга үүсгэхэд алдаа')
   const customer = MOCK_CUSTOMERS.find((c) => c.id === customerId)
@@ -113,9 +118,10 @@ export async function mockCreateOrder({ customerId, items }: OrderInput): Promis
     id: `o-${number}`,
     code: `Z-${number}`,
     createdAt: new Date().toISOString(),
-    status: 'confirmed',
+    status,
     customer,
     items: orderItems,
+    note,
   }
   db = [order, ...db]
   return order

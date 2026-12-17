@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import { RootLayout } from '@/components/templates/RootLayout'
 import HomePage from '@/pages/HomePage'
 import NotFound from '@/pages/NotFound'
+import OrderCreatePage from '@/pages/OrderCreatePage'
 import OrdersPage from '@/pages/OrdersPage'
 import ProductCreatePage from '@/pages/ProductCreatePage'
 import ProductEditPage from '@/pages/ProductEditPage'
@@ -14,6 +15,7 @@ export const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/orders', element: <OrdersPage /> },
+      { path: '/orders/new', element: <OrderCreatePage /> },
       { path: '/products', element: <ProductsPage /> },
       { path: '/products/new', element: <ProductCreatePage /> },
       { path: '/products/:id', element: <ProductEditPage /> },

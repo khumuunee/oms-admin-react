@@ -18,22 +18,30 @@ export const buttonClasses = (variant: ButtonVariant = 'primary', size: ButtonSi
   `inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-colors duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${variantClasses[variant]} ${sizeClasses[size]}`
 
 export const fieldClasses =
-  'h-11 w-full rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder:text-slate-500 transition-colors duration-150 ease-out focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none'
+  'h-11 w-full rounded-xl border border-slate-200 text-sm text-slate-900 placeholder:text-slate-500 transition-colors duration-150 ease-out focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15 focus:outline-none'
 
-export type IconButtonVariant = 'ghost' | 'soft' | 'muted' | 'outline' | 'stepper'
+/** `muted`: цагаан карт доторх саарал дэвсгэртэй талбар */
+export type FieldTone = 'white' | 'muted'
+
+export const fieldToneClasses: Record<FieldTone, string> = {
+  white: 'bg-white',
+  muted: 'bg-slate-100',
+}
+
+export type IconButtonVariant = 'ghost' | 'soft' | 'muted' | 'outline' | 'stepper' | 'danger'
 /** `wide`: картын доод мөрийн намхан, өргөн үйлдлийн товч */
-export type IconButtonSize = 'sm' | 'md' | 'lg' | 'wide'
+export type IconButtonSize = 'md' | 'lg' | 'wide'
 
 const iconVariantClasses: Record<IconButtonVariant, string> = {
   ghost: 'bg-white text-slate-900 hover:bg-slate-100',
   soft: 'bg-blue-100 text-blue-800 hover:bg-blue-600 hover:text-white',
   muted: 'bg-slate-100 text-slate-900 hover:bg-slate-200',
   outline: 'border border-slate-600 bg-slate-100 text-slate-900 hover:bg-slate-200',
-  stepper: 'border border-slate-200 bg-white text-slate-900 hover:bg-slate-100',
+  stepper: 'border border-slate-200 bg-slate-100 text-slate-900 hover:bg-slate-200',
+  danger: 'text-slate-500 hover:bg-red-100 hover:text-red-800',
 }
 
 const iconSizeClasses: Record<IconButtonSize, string> = {
-  sm: 'size-8 rounded-lg',
   md: 'size-10 rounded-xl',
   lg: 'size-11 rounded-xl',
   wide: 'h-8 w-12 rounded-lg',

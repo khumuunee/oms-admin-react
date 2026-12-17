@@ -11,9 +11,30 @@ export interface PageHeaderProps {
   /** Өгвөл зүүн талд буцах товч гарч, гарчиг голлоно (дэд хуудсанд). */
   backTo?: string
   backLabel?: string
+  /** `backTo`-той хамт өгвөл гарчиг зүүн талдаа, доороо тайлбартай харагдана. */
+  subtitle?: string
 }
 
-export function PageHeader({ title, badge, action, backTo, backLabel = 'Буцах' }: PageHeaderProps) {
+export function PageHeader({ title, badge, action, backTo, backLabel = 'Буцах', subtitle }: PageHeaderProps) {
+  if (backTo && subtitle) {
+    return (
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Link to={backTo} aria-label={backLabel} className={`${iconButtonClasses('ghost')} border border-slate-200`}>
+              <ArrowLeft size={18} aria-hidden="true" />
+            </Link>
+            <div className="flex min-w-0 flex-col">
+              <h1 className="truncate font-headline text-lg leading-6 font-bold tracking-tight text-slate-900">{title}</h1>
+              <span className="truncate text-xs text-slate-500">{subtitle}</span>
+            </div>
+          </div>
+          {action}
+        </div>
+      </header>
+    )
+  }
+
   if (backTo) {
     return (
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">

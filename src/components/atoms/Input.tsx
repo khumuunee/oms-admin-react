@@ -1,8 +1,10 @@
 import type { InputHTMLAttributes } from 'react'
-import { fieldClasses } from '@/lib/styles'
+import { fieldClasses, fieldToneClasses, type FieldTone } from '@/lib/styles'
 
-export type InputProps = InputHTMLAttributes<HTMLInputElement>
+export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+  tone?: FieldTone
+}
 
-export function Input({ className = '', ...props }: InputProps) {
-  return <input className={`${fieldClasses} px-3 ${className}`} {...props} />
+export function Input({ tone = 'white', className = '', ...props }: InputProps) {
+  return <input className={`${fieldClasses} ${fieldToneClasses[tone]} px-3 ${className}`} {...props} />
 }
