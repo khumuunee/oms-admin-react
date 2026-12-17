@@ -4,4 +4,15 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-headline: "Mulish", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  /* Дөнгөж өөрчлөгдсөн карт: хүрээ нь тодроод хэвэндээ орно (scroll дуустал бага зэрэг хүлээнэ). */
+  --animate-card-highlight: card-highlight 2s ease-in-out 300ms;
+
+  @keyframes card-highlight {
+    25%,
+    65% {
+      border-color: var(--color-blue-500);
+      box-shadow: 0 0 0 3px --alpha(var(--color-blue-500) / 30%);
+    }
+  }
 }

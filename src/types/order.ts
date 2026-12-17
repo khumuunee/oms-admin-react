@@ -32,6 +32,12 @@ export interface OrderNextStep {
   success: string
 }
 
+/** Жагсаалт руу буцахдаа дамжуулах router state */
+export interface OrdersLocationState {
+  /** Scroll хийж очоод тодруулах захиалгын id */
+  highlightId: string
+}
+
 export type OrderStatusFilter = 'all' | OrderStatus
 
 export interface OrderFilterState {

@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { OrderFilters } from '@/components/organisms/OrderFilters'
 import { OrderList } from '@/components/organisms/OrderList'
@@ -11,7 +11,7 @@ import { useToast } from '@/hooks/useToast'
 import { ORDER_PAGE_TEXT } from '@/lib/orderMessages'
 import { ORDER_STATUS_OPTIONS } from '@/lib/orders'
 import { buttonClasses } from '@/lib/styles'
-import type { OrderStatus } from '@/types/order'
+import type { OrdersLocationState, OrderStatus } from '@/types/order'
 
 const orderDetailPath = (id: string) => `/orders/${id}`
 
@@ -20,6 +20,9 @@ export default function OrdersPage() {
   const updateStatus = useUpdateOrderStatus()
   const { filters, updateFilter, filtered } = useOrderFilters(orders)
   const toast = useToast()
+  const navigate = useNavigate()
+  const { state } = useLocation()
+  const highlightId = (state as OrdersLocationState | null)?.highlightId
 
   const changeStatus = (id: string, status: OrderStatus) => {
     updateStatus.mutateAsync({ id, status }).catch(() => toast.error(ORDER_PAGE_TEXT.statusError))
@@ -51,6 +54,9 @@ export default function OrdersPage() {
           orders={filtered}
           getDetailPath={(o) => orderDetailPath(o.id)}
           onStatusChange={changeStatus}
+          highlightId={highlightId}
+          // state-ийг цэвэрлэнэ: refresh / буцах үед дахин тодрохгүй
+          onHighlightEnd={() => navigate('.', { replace: true, state: null, preventScrollReset: true })}
           updatingId={updateStatus.isPending ? updateStatus.variables.id : undefined}
         />
       )}

@@ -11,6 +11,7 @@ import { useProducts } from '@/hooks/useProducts'
 import { useToast } from '@/hooks/useToast'
 import { draftToOrderInput, toOrderLines } from '@/lib/orderForm'
 import { CREATE_ORDER_TEXT } from '@/lib/orderMessages'
+import type { OrdersLocationState } from '@/types/order'
 
 const LIST_PATH = '/orders'
 
@@ -33,9 +34,9 @@ export default function OrderCreatePage() {
   const submit = () => {
     if (!customer || lines.length === 0) return
     createOrder.mutate(draftToOrderInput(draft, customer.id, lines), {
-      onSuccess: () => {
+      onSuccess: (order) => {
         toast.success(CREATE_ORDER_TEXT.success)
-        navigate(LIST_PATH)
+        navigate(LIST_PATH, { state: { highlightId: order.id } satisfies OrdersLocationState })
       },
     })
   }

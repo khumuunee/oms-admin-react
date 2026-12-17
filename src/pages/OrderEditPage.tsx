@@ -13,7 +13,7 @@ import { formatDateTime } from '@/lib/format'
 import { ORDER_NEXT_STEPS, draftToOrderInput, orderToDraftValues, toOrderLines } from '@/lib/orderForm'
 import { EDIT_ORDER_TEXT } from '@/lib/orderMessages'
 import type { Customer } from '@/types/customer'
-import type { Order, OrderNextStep } from '@/types/order'
+import type { Order, OrderNextStep, OrdersLocationState } from '@/types/order'
 import type { Product } from '@/types/product'
 
 const LIST_PATH = '/orders'
@@ -73,7 +73,7 @@ function OrderEditor({ order, customers, products }: OrderEditorProps) {
       {
         onSuccess: () => {
           toast.success(step?.success ?? EDIT_ORDER_TEXT.success)
-          navigate(LIST_PATH)
+          navigate(LIST_PATH, { state: { highlightId: order.id } satisfies OrdersLocationState })
         },
       },
     )

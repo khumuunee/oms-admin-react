@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { LabeledTotal } from '@/components/molecules/LabeledTotal'
 import { OrderActions } from '@/components/molecules/OrderActions'
 import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
@@ -12,15 +13,37 @@ export interface OrderCardProps {
   detailTo: string
   onStatusChange: (id: string, status: OrderStatus) => void
   isUpdating?: boolean
+  /** Дэлгэцийн голд scroll хийж очоод хүрээг нь түр тодруулна. */
+  isHighlighted?: boolean
+  onHighlightEnd?: () => void
   className?: string
 }
 
-export function OrderCard({ order, detailTo, onStatusChange, isUpdating = false, className = '' }: OrderCardProps) {
+export function OrderCard({
+  order,
+  detailTo,
+  onStatusChange,
+  isUpdating = false,
+  isHighlighted = false,
+  onHighlightEnd,
+  className = '',
+}: OrderCardProps) {
   const { id, code, createdAt, status, customer, items } = order
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!isHighlighted) return
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ref.current?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' })
+  }, [isHighlighted])
 
   return (
     <article
-      className={`flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${className}`}
+      ref={ref}
+      onAnimationEnd={onHighlightEnd}
+      className={`flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${
+        isHighlighted ? 'animate-card-highlight' : ''
+      } ${className}`}
     >
       <header className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2 text-xs tabular-nums">

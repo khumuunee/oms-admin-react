@@ -10,6 +10,9 @@ export interface OrderListProps {
   onStatusChange: (id: string, status: OrderStatus) => void
   /** Төлөв нь яг одоо солигдож буй захиалгын id */
   updatingId?: string
+  /** Scroll хийж очоод тодруулах захиалгын id */
+  highlightId?: string
+  onHighlightEnd?: () => void
   className?: string
 }
 
@@ -18,6 +21,8 @@ export function OrderList({
   getDetailPath,
   onStatusChange,
   updatingId,
+  highlightId,
+  onHighlightEnd,
   className = 'grid grid-cols-1 gap-3',
 }: OrderListProps) {
   if (orders.length === 0) {
@@ -39,6 +44,8 @@ export function OrderList({
           detailTo={getDetailPath(order)}
           onStatusChange={onStatusChange}
           isUpdating={order.id === updatingId}
+          isHighlighted={order.id === highlightId}
+          onHighlightEnd={onHighlightEnd}
         />
       ))}
     </section>
