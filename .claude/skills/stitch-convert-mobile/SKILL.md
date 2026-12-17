@@ -69,3 +69,4 @@ Run `npx tsc -b` (the type-check for this repo). Plain `npx tsc --noEmit` checks
 ## Output
 
 Keep the final message short: the screen → screenshot map, which states were implemented and how to see each one, created/changed files grouped by atoms/molecules/organisms/templates/pages/types/lib, and any Stitch details you couldn't match. Mention that desktop responsive is not yet added.
+Write the final summary and explanation in Mongolian Cyrillic.

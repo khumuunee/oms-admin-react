@@ -2,6 +2,7 @@
  * ТҮР MOCK ӨГӨГДӨЛ — BE (Hono API) холбогдох үед энэ файлыг бүхэлд нь устгана.
  * Зөвхөн `src/services/productService.ts` эндээс импортлох ёстой.
  */
+import { delay, hasMockFlag } from '@/services/mock/mockUtils'
 import type { Product, ProductCategory, ProductInput, ProductOrigin } from '@/types/product'
 
 export const MOCK_PRODUCTS: Product[] = [
@@ -60,17 +61,12 @@ export const MOCK_ORIGINS: ProductOrigin[] = ['Монгол', 'Орос', 'Хя�
  *  - `?mock=save-error` — бараа нэмэх / засах API алдаа буцаана
  *  - `?mock=delete-error` — бараа устгах API алдаа буцаана
  */
-const hasMockFlag = (flag: string) =>
-  typeof window !== 'undefined' && new URLSearchParams(window.location.search).getAll('mock').includes(flag)
-
 const startEmpty = hasMockFlag('empty')
 
 let db: Product[] = startEmpty ? [] : MOCK_PRODUCTS.map((p) => ({ ...p }))
 let categoriesDb: ProductCategory[] = [...MOCK_CATEGORIES]
 let originsDb: ProductOrigin[] = [...MOCK_ORIGINS]
 let nextId = MOCK_PRODUCTS.length + 1
-
-const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
 export async function mockFetchProducts(): Promise<Product[]> {
   await delay(200)

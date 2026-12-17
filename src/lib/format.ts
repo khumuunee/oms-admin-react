@@ -14,3 +14,17 @@ export function formatNumber(amount: number): string {
 export function toDigits(value: string): string {
   return value.replace(/\D/g, '')
 }
+
+const dateTimeFormatter = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Ulaanbaatar',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
+/** ISO → "2026/12/15 09:42" (Улаанбаатарын цагаар) */
+export function formatDateTime(iso: string): string {
+  return dateTimeFormatter.format(new Date(iso)).replaceAll('-', '/')
+}

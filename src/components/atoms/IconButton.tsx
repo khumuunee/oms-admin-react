@@ -19,9 +19,11 @@ export function IconButton({
   className = '',
   ...props
 }: IconButtonProps) {
+  const iconSize = size === 'sm' || size === 'wide' ? 16 : 20
+
   return (
     <button type={type} aria-label={label} className={`${iconButtonClasses(variant, size)} ${className}`} {...props}>
-      <Icon size={20} aria-hidden="true" />
+      <Icon size={iconSize} aria-hidden="true" />
     </button>
   )
 }

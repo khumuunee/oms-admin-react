@@ -1,0 +1,46 @@
+import { ReceiptText } from 'lucide-react'
+import { EmptyState } from '@/components/molecules/EmptyState'
+import { OrderCard } from '@/components/organisms/OrderCard'
+import { EMPTY_ORDERS_CONTENT, ORDER_CARD_TEXT } from '@/lib/orderMessages'
+import type { Order, OrderStatus } from '@/types/order'
+
+export interface OrderListProps {
+  orders: Order[]
+  getDetailPath: (order: Order) => string
+  onStatusChange: (id: string, status: OrderStatus) => void
+  /** Төлөв нь яг одоо солигдож буй захиалгын id */
+  updatingId?: string
+  className?: string
+}
+
+export function OrderList({
+  orders,
+  getDetailPath,
+  onStatusChange,
+  updatingId,
+  className = 'grid grid-cols-1 gap-3',
+}: OrderListProps) {
+  if (orders.length === 0) {
+    return (
+      <EmptyState
+        icon={ReceiptText}
+        title={EMPTY_ORDERS_CONTENT.title}
+        description={EMPTY_ORDERS_CONTENT.description}
+      />
+    )
+  }
+
+  return (
+    <section aria-label={ORDER_CARD_TEXT.listLabel} className={className}>
+      {orders.map((order) => (
+        <OrderCard
+          key={order.id}
+          order={order}
+          detailTo={getDetailPath(order)}
+          onStatusChange={onStatusChange}
+          isUpdating={order.id === updatingId}
+        />
+      ))}
+    </section>
+  )
+}

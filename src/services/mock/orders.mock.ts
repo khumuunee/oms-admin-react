@@ -1,0 +1,122 @@
+/**
+ * ТҮР MOCK ӨГӨГДӨЛ — BE (Hono API) холбогдох үед энэ файлыг бүхэлд нь устгана.
+ * Зөвхөн `src/services/orderService.ts` эндээс импортлох ёстой.
+ *
+ * URL-ийн `?mock=` тугаар төлөв шалгах:
+ *  - `?mock=empty`        — хоосон жагсаалт
+ *  - `?mock=load-error`   — жагсаалт ачаалах API алдаа буцаана
+ *  - `?mock=save-error`   — захиалга үүсгэх API алдаа буцаана
+ *  - `?mock=status-error` — төлөв өөрчлөх API алдаа буцаана
+ */
+import { MOCK_CUSTOMERS } from '@/services/mock/customers.mock'
+import { delay, hasMockFlag } from '@/services/mock/mockUtils'
+import { mockFetchProducts } from '@/services/mock/products.mock'
+import type { Order, OrderInput, OrderItem, OrderStatus } from '@/types/order'
+
+const aaruul = { productId: 'p-001', name: 'Хатаасан ааруул 500гр', boxPrice: 180_000 }
+const rashaan = { productId: 'p-002', name: 'Сэлэнгэ рашаан 1.5л', boxPrice: 24_000 }
+const chocolate = { productId: 'p-003', name: 'Алтан говь шоколад 200гр', boxPrice: 144_000 }
+const cleaner = { productId: 'p-004', name: 'Ариутгагч шингэн 5л', boxPrice: 68_000 }
+
+export const MOCK_ORDERS: Order[] = [
+  {
+    id: 'o-2048',
+    code: 'Z-2048',
+    createdAt: '2026-12-15T09:42:00+08:00',
+    status: 'new',
+    customer: MOCK_CUSTOMERS[0],
+    items: [
+      { ...aaruul, quantity: 3 },
+      { ...rashaan, quantity: 5 },
+    ],
+  },
+  {
+    id: 'o-2047',
+    code: 'Z-2047',
+    createdAt: '2026-12-15T08:55:00+08:00',
+    status: 'new',
+    customer: MOCK_CUSTOMERS[1],
+    items: [
+      { ...cleaner, quantity: 6 },
+      { ...chocolate, quantity: 4 },
+    ],
+  },
+  {
+    id: 'o-2046',
+    code: 'Z-2046',
+    createdAt: '2026-12-14T17:15:00+08:00',
+    status: 'handed-over',
+    customer: MOCK_CUSTOMERS[2],
+    items: [{ ...aaruul, quantity: 4 }],
+  },
+  {
+    id: 'o-2045',
+    code: 'Z-2045',
+    createdAt: '2026-12-14T14:20:00+08:00',
+    status: 'confirmed',
+    customer: MOCK_CUSTOMERS[3],
+    items: [
+      { ...rashaan, quantity: 10 },
+      { ...cleaner, quantity: 5 },
+    ],
+  },
+  {
+    id: 'o-2044',
+    code: 'Z-2044',
+    createdAt: '2026-12-12T11:05:00+08:00',
+    status: 'handed-over',
+    customer: MOCK_CUSTOMERS[4],
+    items: [
+      { ...chocolate, quantity: 2 },
+      { ...rashaan, quantity: 10 },
+    ],
+  },
+]
+
+// --- In-memory "сервер" ---------------------------------------------------
+
+let db: Order[] = hasMockFlag('empty') ? [] : [...MOCK_ORDERS]
+let nextNumber = 2049
+
+export async function mockFetchOrders(): Promise<Order[]> {
+  await delay(200)
+  if (hasMockFlag('load-error')) throw new Error('Mock: захиалга ачаалахад алдаа')
+  return [...db]
+}
+
+export async function mockUpdateOrderStatus(id: string, status: OrderStatus): Promise<Order> {
+  await delay(150)
+  if (hasMockFlag('status-error')) throw new Error('Mock: төлөв өөрчлөхөд алдаа')
+  const order = db.find((o) => o.id === id)
+  if (!order) throw new Error(`Захиалга олдсонгүй: ${id}`)
+  const updated: Order = { ...order, status }
+  db = db.map((o) => (o.id === id ? updated : o))
+  return updated
+}
+
+/** Админ харилцагчийн өмнөөс үүсгэсэн захиалга шууд "Баталгаажсан" төлөвтэй эхэлнэ. */
+export async function mockCreateOrder({ customerId, items }: OrderInput): Promise<Order> {
+  await delay(250)
+  if (hasMockFlag('save-error')) throw new Error('Mock: захиалга үүсгэхэд алдаа')
+  const customer = MOCK_CUSTOMERS.find((c) => c.id === customerId)
+  if (!customer) throw new Error(`Харилцагч олдсонгүй: ${customerId}`)
+
+  const products = await mockFetchProducts()
+  const orderItems = items.map(({ productId, quantity }): OrderItem => {
+    const product = products.find((p) => p.id === productId)
+    if (!product) throw new Error(`Бараа олдсонгүй: ${productId}`)
+    return { productId, name: product.name, boxPrice: product.boxPrice, quantity }
+  })
+
+  const number = nextNumber++
+  const order: Order = {
+    id: `o-${number}`,
+    code: `Z-${number}`,
+    createdAt: new Date().toISOString(),
+    status: 'confirmed',
+    customer,
+    items: orderItems,
+  }
+  db = [order, ...db]
+  return order
+}

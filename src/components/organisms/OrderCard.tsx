@@ -1,0 +1,61 @@
+import { LabeledTotal } from '@/components/molecules/LabeledTotal'
+import { OrderActions } from '@/components/molecules/OrderActions'
+import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { formatDateTime } from '@/lib/format'
+import { ORDER_CARD_TEXT } from '@/lib/orderMessages'
+import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
+import type { Order, OrderStatus } from '@/types/order'
+
+export interface OrderCardProps {
+  order: Order
+  detailTo: string
+  onStatusChange: (id: string, status: OrderStatus) => void
+  isUpdating?: boolean
+  className?: string
+}
+
+export function OrderCard({ order, detailTo, onStatusChange, isUpdating = false, className = '' }: OrderCardProps) {
+  const { id, code, createdAt, status, customer, items } = order
+
+  return (
+    <article
+      className={`flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${className}`}
+    >
+      <header className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2 text-xs tabular-nums">
+          <span className="font-mono font-medium text-slate-900">#{code}</span>
+          <time dateTime={createdAt} className="text-slate-500">
+            {formatDateTime(createdAt)}
+          </time>
+        </div>
+        <OrderStatusBadge status={status} />
+      </header>
+
+      <div className="flex flex-col gap-1">
+        <h2 className="text-[15px] leading-5 font-semibold text-balance text-slate-900">{customer.stallName}</h2>
+        <p className="text-xs text-pretty text-slate-500">
+          {customer.contactName} • {customer.phone}
+        </p>
+      </div>
+
+      <div className="flex items-center justify-between gap-2 rounded-lg bg-slate-100 p-2 text-[11px] leading-[14px] font-medium">
+        <span className="text-slate-700">
+          {ORDER_CARD_TEXT.itemsLabel} ({items.length} {ORDER_CARD_TEXT.typesUnit})
+        </span>
+        <span className="text-slate-900 tabular-nums">
+          {ORDER_CARD_TEXT.boxesPrefix} {countOrderBoxes(items)} {ORDER_CARD_TEXT.boxesUnit}
+        </span>
+      </div>
+
+      <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-1">
+        <LabeledTotal label={ORDER_CARD_TEXT.totalLabel} amount={calcOrderTotal(items)} />
+        <OrderActions
+          status={status}
+          detailTo={detailTo}
+          onStatusChange={(next) => onStatusChange(id, next)}
+          disabled={isUpdating}
+        />
+      </footer>
+    </article>
+  )
+}
