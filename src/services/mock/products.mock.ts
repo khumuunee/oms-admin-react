@@ -13,8 +13,7 @@ export const MOCK_PRODUCTS: Product[] = [
     unitsPerBox: 20,
     boxPrice: 180_000,
     inStock: true,
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBDCcrcXairQKAyWqOY2QWVJU1Kqdk0qWCjmCB0nwXpwGYiJ05FkI-PiPrk6j58eBprgZAOEcOIeAqiGcYwzqDRfl5-vsM1SeE3N3nh4QETvspqpyEwmWeyi7_dm5JLfccD1qBS3-CCEh-Vk1L8EbNugRjYOjagmobzL6OkoQniIrL52Dvrn-wNzrjdsBs137eKEfF-XhjwHpFR6KjGgKOh_BlBRphKZzTis4S3D8ZHIlK_eg',
+    imageUrl: '/images/products/selenge-rashaan.png',
   },
   {
     id: 'p-002',
@@ -34,8 +33,7 @@ export const MOCK_PRODUCTS: Product[] = [
     unitsPerBox: 24,
     boxPrice: 144_000,
     inStock: false,
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBQb6ao1lsQRFagZvxQc45qat7bZKhdqIM5GJKN1SfzpmtgNUCSHIYgsVih3CVw43xgH_dDS2cClfS59brhScdcaGwsJFUWxbtjaZkt4R6ztUfy6Nuyw9Rfa3TeBBNl29K_ceiUtgZwiF1lW-B4gmXnU54fga4f862q1ju7IQE1faa2q3BWh0DIJpzF_Qr-wmmVu-Tk7GmwPt6vpFEzY7KE6CWYH1v5pCetwyQMZFfxGxFccdxsqZHf',
+    imageUrl: '/images/products/selenge-rashaan.png',
   },
   {
     id: 'p-004',
@@ -45,8 +43,7 @@ export const MOCK_PRODUCTS: Product[] = [
     unitsPerBox: 4,
     boxPrice: 68_000,
     inStock: true,
-    imageUrl:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBY5_c0VS8krUfv7XYEBaC1ybOxUxbv8eW9j6vr2FNOzpmysj5lcRhuNg2jlU2d3lLx4a8KqGZn6wyBbSXREieWGvSsmVasqVvpXp01osn15tBOc_cJjfZxIPT8SMMJPBbBOFmxlusnRi7vWAVO5KPRr0qO7K7ShfcQCowEskZ7ght6rr_KjtDSlwmbIx_weUznQ3iQaKj5PCWnBkmUco4yFxLvCJTVm2xO5C71eXbhokX1vacnf5M',
+    imageUrl: '/images/products/selenge-rashaan.png',
   },
 ]
 
