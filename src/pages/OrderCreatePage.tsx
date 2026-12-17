@@ -68,7 +68,7 @@ export default function OrderCreatePage() {
           subtitle={CREATE_ORDER_TEXT.subtitle}
           backTo={LIST_PATH}
           backLabel={CREATE_ORDER_TEXT.backLabel}
-          action={<OrderStatusBadge status={draft.status} appearance="soft" />}
+          action={<OrderStatusBadge status={draft.status} />}
         />
       }
       bottomNav={
