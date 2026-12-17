@@ -9,6 +9,8 @@ export interface OrderItemsSectionProps {
   onQuantityChange: (productId: string, quantity: number) => void
   onRemove: (productId: string) => void
   onAdd: () => void
+  /** Нэмэх, хасах товчийг нууна. */
+  readOnly?: boolean
   className?: string
 }
 
@@ -18,6 +20,7 @@ export function OrderItemsSection({
   onQuantityChange,
   onRemove,
   onAdd,
+  readOnly = false,
   className = '',
 }: OrderItemsSectionProps) {
   return (
@@ -39,23 +42,26 @@ export function OrderItemsSection({
         <div className="grid grid-cols-1 gap-3">
           {lines.map((line) => (
             <OrderItemCard
-              key={line.product.id}
+              key={line.productId}
               line={line}
-              onQuantityChange={(quantity) => onQuantityChange(line.product.id, quantity)}
-              onRemove={() => onRemove(line.product.id)}
+              onQuantityChange={(quantity) => onQuantityChange(line.productId, quantity)}
+              onRemove={() => onRemove(line.productId)}
+              readOnly={readOnly}
             />
           ))}
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={onAdd}
-        className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-blue-600 transition-colors duration-150 ease-out hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
-      >
-        <Plus size={16} aria-hidden="true" />
-        {ORDER_ITEMS_TEXT.addLabel}
-      </button>
+      {!readOnly && (
+        <button
+          type="button"
+          onClick={onAdd}
+          className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-blue-600 transition-colors duration-150 ease-out hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
+        >
+          <Plus size={16} aria-hidden="true" />
+          {ORDER_ITEMS_TEXT.addLabel}
+        </button>
+      )}
     </section>
   )
 }

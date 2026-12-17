@@ -1,5 +1,4 @@
 import type { Customer } from '@/types/customer'
-import type { Product } from '@/types/product'
 
 export type OrderStatus = 'new' | 'confirmed' | 'handed-over'
 
@@ -35,12 +34,21 @@ export interface OrderFilterState {
 export type OrderItemInput = Pick<OrderItem, 'productId' | 'quantity'>
 
 /** Формд харуулах мөр: сонгосон бараа + хайрцагны тоо */
-export interface OrderLine {
-  product: Product
-  quantity: number
+export interface OrderLine extends OrderItem {
+  /** Бараа каталогоос устсан бол байхгүй */
+  unitsPerBox?: number
+  imageUrl: string
 }
 
-/** Захиалга үүсгэх үед API руу илгээх өгөгдөл. */
+/** Захиалга үүсгэх / засах формын төлөв */
+export interface OrderDraftValues {
+  customerId: string
+  status: OrderStatus
+  note: string
+  items: OrderItemInput[]
+}
+
+/** Захиалга үүсгэх / засах үед API руу илгээх өгөгдөл. */
 export interface OrderInput {
   customerId: string
   status: OrderStatus

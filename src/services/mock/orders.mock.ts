@@ -5,7 +5,7 @@
  * URL-ийн `?mock=` тугаар төлөв шалгах:
  *  - `?mock=empty`        — хоосон жагсаалт
  *  - `?mock=load-error`   — жагсаалт ачаалах API алдаа буцаана
- *  - `?mock=save-error`   — захиалга үүсгэх API алдаа буцаана
+ *  - `?mock=save-error`   — захиалга үүсгэх / засах API алдаа буцаана
  *  - `?mock=status-error` — төлөв өөрчлөх API алдаа буцаана
  */
 import { MOCK_CUSTOMERS } from '@/services/mock/customers.mock'
@@ -84,6 +84,14 @@ export async function mockFetchOrders(): Promise<Order[]> {
   return [...db]
 }
 
+export async function mockFetchOrder(id: string): Promise<Order> {
+  await delay(200)
+  if (hasMockFlag('load-error')) throw new Error('Mock: захиалга ачаалахад алдаа')
+  const order = db.find((o) => o.id === id)
+  if (!order) throw new Error(`Захиалга олдсонгүй: ${id}`)
+  return order
+}
+
 export async function mockUpdateOrderStatus(id: string, status: OrderStatus): Promise<Order> {
   await delay(150)
   if (hasMockFlag('status-error')) throw new Error('Mock: төлөв өөрчлөхөд алдаа')
@@ -100,18 +108,40 @@ export async function mockFetchNextOrderCode(): Promise<string> {
   return `Z-${nextNumber}`
 }
 
+/** Захиалгад өмнө нь байсан барааны нэр, үнэ хэвээр үлдэж, шинээр нэмсэн нь каталогийн үнээр орно. */
+async function resolveItems(items: OrderInput['items'], originalItems: OrderItem[] = []): Promise<OrderItem[]> {
+  const products = await mockFetchProducts()
+  return items.map(({ productId, quantity }) => {
+    const source =
+      originalItems.find((i) => i.productId === productId) ?? products.find((p) => p.id === productId)
+    if (!source) throw new Error(`Бараа олдсонгүй: ${productId}`)
+    return { productId, name: source.name, boxPrice: source.boxPrice, quantity }
+  })
+}
+
+export async function mockUpdateOrder(
+  id: string,
+  { customerId, status, note, items }: OrderInput,
+): Promise<Order> {
+  await delay(250)
+  if (hasMockFlag('save-error')) throw new Error('Mock: захиалга засахад алдаа')
+  const order = db.find((o) => o.id === id)
+  if (!order) throw new Error(`Захиалга олдсонгүй: ${id}`)
+  const customer = MOCK_CUSTOMERS.find((c) => c.id === customerId)
+  if (!customer) throw new Error(`Харилцагч олдсонгүй: ${customerId}`)
+
+  const updated: Order = { ...order, customer, status, note, items: await resolveItems(items, order.items) }
+  db = db.map((o) => (o.id === id ? updated : o))
+  return updated
+}
+
 export async function mockCreateOrder({ customerId, status, note, items }: OrderInput): Promise<Order> {
   await delay(250)
   if (hasMockFlag('save-error')) throw new Error('Mock: захиалга үүсгэхэд алдаа')
   const customer = MOCK_CUSTOMERS.find((c) => c.id === customerId)
   if (!customer) throw new Error(`Харилцагч олдсонгүй: ${customerId}`)
 
-  const products = await mockFetchProducts()
-  const orderItems = items.map(({ productId, quantity }): OrderItem => {
-    const product = products.find((p) => p.id === productId)
-    if (!product) throw new Error(`Бараа олдсонгүй: ${productId}`)
-    return { productId, name: product.name, boxPrice: product.boxPrice, quantity }
-  })
+  const orderItems = await resolveItems(items)
 
   const number = nextNumber++
   const order: Order = {

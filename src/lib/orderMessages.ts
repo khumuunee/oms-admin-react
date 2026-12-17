@@ -48,6 +48,21 @@ export const CREATE_ORDER_TEXT = {
   errorDismiss: 'Ойлголоо',
 } as const
 
+export const EDIT_ORDER_TEXT = {
+  title: 'Захиалга засах',
+  viewTitle: 'Захиалгын дэлгэрэнгүй',
+  subtitle: 'Захиалгын мэдээлэл',
+  backLabel: 'Захиалгын жагсаалт руу буцах',
+  loading: 'Ачаалж байна...',
+  loadError: 'Захиалгын мэдээлэл ачаалахад алдаа гарлаа.',
+  submitLabel: 'Хадгалах',
+  submittingLabel: 'Хадгалж байна...',
+  success: 'Захиалга амжилттай засагдлаа',
+  errorTitle: 'Хадгалж чадсангүй',
+  error: 'Захиалгыг засахад алдаа гарлаа. Мэдээллээ шалгаад дахин оролдоно уу.',
+  errorDismiss: 'Ойлголоо',
+} as const
+
 export const ORDER_CUSTOMER_TEXT = {
   title: 'Харилцагч',
   marketLabel: 'Зах сонгох',

@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { AddOrderItemSheet } from '@/components/organisms/AddOrderItemSheet'
+import { OrderCustomerSection } from '@/components/organisms/OrderCustomerSection'
+import { OrderDetailsSection } from '@/components/organisms/OrderDetailsSection'
+import { OrderItemsSection } from '@/components/organisms/OrderItemsSection'
+import type { OrderDraft } from '@/hooks/useOrderDraft'
+import type { Customer } from '@/types/customer'
+import type { OrderLine } from '@/types/order'
+import type { Product } from '@/types/product'
+
+export interface OrderFormProps {
+  draft: OrderDraft
+  customers: Customer[]
+  customer: Customer
+  products: Product[]
+  lines: OrderLine[]
+  orderCode?: string
+  /** Зөвхөн харах горим: бүх талбар түгжигдэнэ. */
+  readOnly?: boolean
+  className?: string
+}
+
+/** Захиалга үүсгэх / засах хуудасны нийтлэг форм. Төлөвийг `useOrderDraft` эзэмшинэ. */
+export function OrderForm({
+  draft,
+  customers,
+  customer,
+  products,
+  lines,
+  orderCode,
+  readOnly = false,
+  className = '',
+}: OrderFormProps) {
+  const [isPickerOpen, setIsPickerOpen] = useState(false)
+
+  return (
+    <>
+      {/* fieldset disabled: доторх бүх талбар, товчийг нэг дор түгжинэ */}
+      <fieldset disabled={readOnly} className={`flex min-w-0 flex-col gap-4 ${className}`}>
+        <OrderCustomerSection
+          customers={customers}
+          selected={customer}
+          onSelect={draft.setCustomerId}
+          orderCode={orderCode}
+        />
+        <OrderDetailsSection
+          status={draft.status}
+          onStatusChange={draft.setStatus}
+          note={draft.note}
+          onNoteChange={draft.setNote}
+        />
+        <OrderItemsSection
+          lines={lines}
+          onQuantityChange={draft.setQuantity}
+          onRemove={draft.removeItem}
+          onAdd={() => setIsPickerOpen(true)}
+          readOnly={readOnly}
+        />
+      </fieldset>
+
+      <AddOrderItemSheet
+        open={isPickerOpen}
+        products={products.filter((p) => p.inStock)}
+        onAdd={(productId) => {
+          draft.addItem(productId)
+          setIsPickerOpen(false)
+        }}
+        onClose={() => setIsPickerOpen(false)}
+      />
+    </>
+  )
+}

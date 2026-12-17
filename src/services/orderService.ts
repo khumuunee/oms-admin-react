@@ -1,9 +1,20 @@
 import type { Order, OrderInput, OrderStatus } from '@/types/order'
 // TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
-import { mockCreateOrder, mockFetchNextOrderCode, mockFetchOrders, mockUpdateOrderStatus } from '@/services/mock/orders.mock'
+import {
+  mockCreateOrder,
+  mockFetchNextOrderCode,
+  mockFetchOrder,
+  mockFetchOrders,
+  mockUpdateOrder,
+  mockUpdateOrderStatus,
+} from '@/services/mock/orders.mock'
 
 export function getOrders(): Promise<Order[]> {
   return mockFetchOrders() // → GET /orders
+}
+
+export function getOrder(id: string): Promise<Order> {
+  return mockFetchOrder(id) // → GET /orders/:id
 }
 
 export function getNextOrderCode(): Promise<string> {
@@ -12,6 +23,10 @@ export function getNextOrderCode(): Promise<string> {
 
 export function updateOrderStatus(id: string, status: OrderStatus): Promise<Order> {
   return mockUpdateOrderStatus(id, status) // → PATCH /orders/:id { status }
+}
+
+export function updateOrder(id: string, input: OrderInput): Promise<Order> {
+  return mockUpdateOrder(id, input) // → PUT /orders/:id
 }
 
 export function createOrder(input: OrderInput): Promise<Order> {

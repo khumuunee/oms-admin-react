@@ -1,13 +1,14 @@
 import { useState } from 'react'
+import { EMPTY_ORDER_DRAFT } from '@/lib/orderForm'
 import { clampQuantity } from '@/lib/orders'
-import type { OrderItemInput, OrderStatus } from '@/types/order'
+import type { OrderDraftValues, OrderItemInput, OrderStatus } from '@/types/order'
 
-/** Шинэ захиалгын формын local төлөв. */
-export function useOrderDraft() {
-  const [customerId, setCustomerId] = useState('')
-  const [status, setStatus] = useState<OrderStatus>('new')
-  const [note, setNote] = useState('')
-  const [items, setItems] = useState<OrderItemInput[]>([])
+/** Захиалга үүсгэх / засах формын local төлөв. */
+export function useOrderDraft(initial: OrderDraftValues = EMPTY_ORDER_DRAFT) {
+  const [customerId, setCustomerId] = useState(initial.customerId)
+  const [status, setStatus] = useState<OrderStatus>(initial.status)
+  const [note, setNote] = useState(initial.note)
+  const [items, setItems] = useState<OrderItemInput[]>(initial.items)
 
   /** Аль хэдийн нэмсэн бараа бол тоог нь 1-ээр өсгөнө. */
   const addItem = (productId: string) =>
@@ -24,3 +25,5 @@ export function useOrderDraft() {
 
   return { customerId, setCustomerId, status, setStatus, note, setNote, items, addItem, setQuantity, removeItem }
 }
+
+export type OrderDraft = ReturnType<typeof useOrderDraft>

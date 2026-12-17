@@ -12,12 +12,13 @@ export interface OrderItemCardProps {
   line: OrderLine
   onQuantityChange: (quantity: number) => void
   onRemove: () => void
+  /** Хасах товчийг нууна. */
+  readOnly?: boolean
   className?: string
 }
 
-export function OrderItemCard({ line, onQuantityChange, onRemove, className = '' }: OrderItemCardProps) {
-  const { product, quantity } = line
-  const { name, boxPrice, unitsPerBox, imageUrl } = product
+export function OrderItemCard({ line, onQuantityChange, onRemove, readOnly = false, className = '' }: OrderItemCardProps) {
+  const { name, boxPrice, quantity, unitsPerBox, imageUrl } = line
 
   return (
     <article
@@ -28,15 +29,18 @@ export function OrderItemCard({ line, onQuantityChange, onRemove, className = ''
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <h3 className="text-[15px] leading-5 font-semibold text-balance text-slate-900">{name}</h3>
           <p className="text-xs text-slate-500 tabular-nums">
-            {formatMNT(boxPrice)} / {ORDER_ITEMS_TEXT.boxUnit} ({unitsPerBox} {ORDER_ITEMS_TEXT.pieceUnit})
+            {formatMNT(boxPrice)} / {ORDER_ITEMS_TEXT.boxUnit}
+            {unitsPerBox !== undefined && ` (${unitsPerBox} ${ORDER_ITEMS_TEXT.pieceUnit})`}
           </p>
         </div>
-        <IconButton
-          icon={Trash2}
-          label={`${name} ${ORDER_ITEMS_TEXT.removeLabel}`}
-          variant="danger"
-          onClick={onRemove}
-        />
+        {!readOnly && (
+          <IconButton
+            icon={Trash2}
+            label={`${name} ${ORDER_ITEMS_TEXT.removeLabel}`}
+            variant="danger"
+            onClick={onRemove}
+          />
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-slate-200 pt-2">

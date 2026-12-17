@@ -3,6 +3,7 @@ import { RootLayout } from '@/components/templates/RootLayout'
 import HomePage from '@/pages/HomePage'
 import NotFound from '@/pages/NotFound'
 import OrderCreatePage from '@/pages/OrderCreatePage'
+import OrderEditPage from '@/pages/OrderEditPage'
 import OrdersPage from '@/pages/OrdersPage'
 import ProductCreatePage from '@/pages/ProductCreatePage'
 import ProductEditPage from '@/pages/ProductEditPage'
@@ -16,6 +17,7 @@ export const router = createBrowserRouter([
       { path: '/', element: <HomePage /> },
       { path: '/orders', element: <OrdersPage /> },
       { path: '/orders/new', element: <OrderCreatePage /> },
+      { path: '/orders/:id', element: <OrderEditPage /> },
       { path: '/products', element: <ProductsPage /> },
       { path: '/products/new', element: <ProductCreatePage /> },
       { path: '/products/:id', element: <ProductEditPage /> },

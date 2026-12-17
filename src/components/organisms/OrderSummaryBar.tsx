@@ -2,22 +2,21 @@ import { Button } from '@/components/atoms/Button'
 import { Price } from '@/components/atoms/Price'
 import { StickyActionBar } from '@/components/organisms/StickyActionBar'
 import { ORDER_ITEMS_TEXT } from '@/lib/orderMessages'
+import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
+import type { OrderLine } from '@/types/order'
 
 export interface OrderSummaryBarProps {
-  typeCount: number
-  boxCount: number
-  total: number
+  lines: Pick<OrderLine, 'boxPrice' | 'quantity'>[]
   submitLabel: string
-  onSubmit: () => void
+  /** Өгөхгүй бол товч харагдахгүй (зөвхөн харах горим). */
+  onSubmit?: () => void
   disabled?: boolean
   className?: string
 }
 
-/** Доод тогтмол мөр: нийт тоо, дүн ба захиалга үүсгэх товч. */
+/** Доод тогтмол мөр: нийт тоо, дүн ба хадгалах товч. */
 export function OrderSummaryBar({
-  typeCount,
-  boxCount,
-  total,
+  lines,
   submitLabel,
   onSubmit,
   disabled = false,
@@ -28,16 +27,18 @@ export function OrderSummaryBar({
       <div className="flex items-center justify-between gap-3">
         <div className="flex min-w-0 flex-col">
           <span className="text-xs text-slate-500 tabular-nums">
-            {typeCount} {ORDER_ITEMS_TEXT.typesUnit} • {boxCount} {ORDER_ITEMS_TEXT.boxUnit}
+            {lines.length} {ORDER_ITEMS_TEXT.typesUnit} • {countOrderBoxes(lines)} {ORDER_ITEMS_TEXT.boxUnit}
           </span>
           <Price
-            amount={total}
+            amount={calcOrderTotal(lines)}
             className="font-headline text-lg leading-6 font-bold tracking-tight text-slate-900"
           />
         </div>
-        <Button onClick={onSubmit} disabled={disabled} className="min-h-11 px-4 disabled:opacity-60">
-          {submitLabel}
-        </Button>
+        {onSubmit && (
+          <Button onClick={onSubmit} disabled={disabled} className="min-h-11 px-4 disabled:opacity-60">
+            {submitLabel}
+          </Button>
+        )}
       </div>
     </StickyActionBar>
   )
