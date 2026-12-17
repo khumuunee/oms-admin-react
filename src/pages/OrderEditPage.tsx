@@ -10,10 +10,10 @@ import { useOrder, useUpdateOrder } from '@/hooks/useOrders'
 import { useProducts } from '@/hooks/useProducts'
 import { useToast } from '@/hooks/useToast'
 import { formatDateTime } from '@/lib/format'
-import { draftToOrderInput, orderToDraftValues, toOrderLines } from '@/lib/orderForm'
+import { ORDER_NEXT_STEPS, draftToOrderInput, orderToDraftValues, toOrderLines } from '@/lib/orderForm'
 import { EDIT_ORDER_TEXT } from '@/lib/orderMessages'
 import type { Customer } from '@/types/customer'
-import type { Order } from '@/types/order'
+import type { Order, OrderNextStep } from '@/types/order'
 import type { Product } from '@/types/product'
 
 const LIST_PATH = '/orders'
@@ -63,13 +63,16 @@ function OrderEditor({ order, customers, products }: OrderEditorProps) {
   const customer = allCustomers.find((c) => c.id === draft.customerId) ?? order.customer
   const lines = toOrderLines(draft.items, products, order.items)
 
-  const submit = () => {
+  const nextStep = ORDER_NEXT_STEPS[order.status]
+
+  /** Формын өөрчлөлтийг хадгална; `step` өгвөл төлөвийг нь хамт шилжүүлнэ. */
+  const submit = (step?: OrderNextStep) => {
     if (lines.length === 0) return
     updateOrder.mutate(
-      { id: order.id, input: draftToOrderInput(draft, customer.id, lines) },
+      { id: order.id, input: draftToOrderInput({ note: draft.note, status: step?.status ?? draft.status }, customer.id, lines) },
       {
         onSuccess: () => {
-          toast.success(EDIT_ORDER_TEXT.success)
+          toast.success(step?.success ?? EDIT_ORDER_TEXT.success)
           navigate(LIST_PATH)
         },
       },
@@ -87,7 +90,8 @@ function OrderEditor({ order, customers, products }: OrderEditorProps) {
         <OrderSummaryBar
           lines={lines}
           submitLabel={updateOrder.isPending ? EDIT_ORDER_TEXT.submittingLabel : EDIT_ORDER_TEXT.submitLabel}
-          onSubmit={readOnly ? undefined : submit}
+          onSubmit={readOnly ? undefined : () => submit()}
+          nextAction={nextStep && { label: nextStep.label, onClick: () => submit(nextStep) }}
           disabled={lines.length === 0 || updateOrder.isPending}
         />
       }
@@ -100,6 +104,7 @@ function OrderEditor({ order, customers, products }: OrderEditorProps) {
         lines={lines}
         orderCode={order.code}
         readOnly={readOnly}
+        className={nextStep && 'pb-6'} // хоёр мөр болсон доод хэсэгт сүүлийн товч халхлагдахгүй
       />
 
       <AlertDialog

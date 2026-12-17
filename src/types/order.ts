@@ -24,6 +24,14 @@ export interface Order {
   note?: string
 }
 
+/** Захиалгыг дараагийн төлөвт шилжүүлэх үйлдэл */
+export interface OrderNextStep {
+  status: OrderStatus
+  label: string
+  /** Амжилттай болоход гарах toast */
+  success: string
+}
+
 export type OrderStatusFilter = 'all' | OrderStatus
 
 export interface OrderFilterState {

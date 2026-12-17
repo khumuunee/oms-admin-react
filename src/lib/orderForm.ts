@@ -1,7 +1,23 @@
-import type { Order, OrderDraftValues, OrderInput, OrderItem, OrderItemInput, OrderLine } from '@/types/order'
+import { ORDER_CARD_TEXT } from '@/lib/orderMessages'
+import type {
+  Order,
+  OrderDraftValues,
+  OrderInput,
+  OrderItem,
+  OrderItemInput,
+  OrderLine,
+  OrderNextStep,
+  OrderStatus,
+} from '@/types/order'
 import type { Product } from '@/types/product'
 
 export const EMPTY_ORDER_DRAFT: OrderDraftValues = { customerId: '', status: 'new', note: '', items: [] }
+
+/** Засах хуудасны доод товчоор хийх дараагийн алхам. Хүлээлцсэн захиалгад байхгүй. */
+export const ORDER_NEXT_STEPS: Partial<Record<OrderStatus, OrderNextStep>> = {
+  new: { status: 'confirmed', label: ORDER_CARD_TEXT.confirm, success: 'Захиалга амжилттай баталгаажлаа' },
+  confirmed: { status: 'handed-over', label: ORDER_CARD_TEXT.handOver, success: 'Захиалга амжилттай хүлээлцлээ' },
+}
 
 export function orderToDraftValues({ customer, status, note = '', items }: Order): OrderDraftValues {
   return {
