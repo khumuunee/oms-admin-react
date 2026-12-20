@@ -112,3 +112,39 @@ export const EMPTY_SELECTED_PRODUCTS: EmptyStateContent = {
   title: 'Сонгосон захиалга алга',
   description: '«Захиалгаар» хэсгээс ачилтанд оруулах захиалгаа сонгоно уу.',
 }
+
+export const SHIPMENT_DELIVERY_TEXT = {
+  title: 'Ачилтын захиалгууд',
+  backLabel: 'Ачилтын жагсаалт руу буцах',
+  loading: 'Ачаалж байна...',
+  loadError: 'Ачилтын захиалга ачаалахад алдаа гарлаа.',
+  stallSearchLabel: 'Лангуу хайх',
+  stallSearchPlaceholder: 'Лангууны дугаараар хайх (ж.нь: А-12)...',
+  summaryLabel: 'Ачилтын мэдээлэл',
+  deliveredLabel: 'Хүргэгдсэн',
+  deliveredUnit: 'захиалга',
+  totalPrefix: 'Нийт',
+  boxesUnit: 'хайрцаг',
+  typesUnit: 'төрлийн бараа',
+  ordersTitle: 'Багтсан захиалгууд',
+  details: 'Дэлгэрэнгүй',
+} as const
+
+export const SHIPMENT_HANDOVER_TEXT = {
+  closeLabel: 'Хаах',
+  totalPrefix: 'Нийт:',
+  boxesUnit: 'хайрцаг',
+  handOver: 'Хүлээлцэх',
+  handingOver: 'Хүлээлцэж байна...',
+  close: 'Хаах',
+  success: 'Амжилттай хүлээлцлээ',
+  errorTitle: 'Хүлээлцэж чадсангүй',
+  error: 'Захиалгыг хүлээлцэхэд алдаа гарлаа. Дахин оролдоно уу.',
+  errorDismiss: 'Ойлголоо',
+} as const
+
+/** Хүргэлтийн дэлгэцэд лангуугаар хайхад тохирох захиалга байхгүй үед */
+export const EMPTY_DELIVERY_ORDERS: EmptyStateContent = {
+  title: 'Тохирох захиалга олдсонгүй',
+  description: 'Лангууны дугаараа өөрчлөөд дахин шалгана уу.',
+}

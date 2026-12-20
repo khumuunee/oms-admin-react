@@ -1,10 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { orderKeys } from '@/hooks/useOrders'
 import {
   createShipment,
   getShipment,
   getShipmentMarkets,
+  getShipmentOrders,
   getShipments,
   getShippableOrders,
+  handOverShipmentOrder,
   updateShipment,
 } from '@/services/shipmentService'
 import type { ShipmentInput, ShipmentUpdateInput } from '@/types/shipment'
@@ -13,6 +16,7 @@ export const shipmentKeys = {
   all: ['shipments'] as const,
   list: () => [...shipmentKeys.all, 'list'] as const,
   detail: (id: string) => [...shipmentKeys.all, 'detail', id] as const,
+  orders: (id: string) => [...shipmentKeys.all, 'orders', id] as const,
   markets: () => [...shipmentKeys.all, 'markets'] as const,
   shippableOrders: (market: string, shipmentId = '') =>
     [...shipmentKeys.all, 'shippable-orders', market, shipmentId] as const,
@@ -65,5 +69,28 @@ export function useUpdateShipment() {
   return useMutation({
     mutationFn: ({ id, input }: UpdateShipmentVars) => updateShipment(id, input),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: shipmentKeys.all }),
+  })
+}
+
+/** Ачилтад орсон захиалгууд (хүргэлтийн дэлгэц). */
+export function useShipmentOrders(id: string) {
+  return useQuery({ queryKey: shipmentKeys.orders(id), queryFn: () => getShipmentOrders(id) })
+}
+
+interface HandOverOrderVars {
+  shipmentId: string
+  orderId: string
+}
+
+/** Амжилттай бол ачилт болон захиалгын cache-ийг дахин ачаална. */
+export function useHandOverShipmentOrder() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ shipmentId, orderId }: HandOverOrderVars) => handOverShipmentOrder(shipmentId, orderId),
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: shipmentKeys.all }),
+        queryClient.invalidateQueries({ queryKey: orderKeys.all }),
+      ]),
   })
 }

@@ -2,6 +2,8 @@ import { ChevronRight } from 'lucide-react'
 import { Button } from '@/components/atoms/Button'
 import { Checkbox } from '@/components/atoms/Checkbox'
 import { Price } from '@/components/atoms/Price'
+import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { useHighlightScroll } from '@/hooks/useHighlightScroll'
 import { SHIPMENT_ORDER_TEXT } from '@/lib/shipmentMessages'
 import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
 import type { Order } from '@/types/order'
@@ -11,8 +13,14 @@ export interface ShipmentOrderOptionProps {
   selected: boolean
   onToggle: (id: string) => void
   onEdit: (order: Order) => void
-  /** Сонголт түгжигдэж, "Засах" товч нуугдана (хүргэгдсэн ачилт). */
+  /**
+   * Сонголт түгжигдэж, "Засах" товч нуугдана (хүргэгдсэн ачилт).
+   * Хүлээлцсэн захиалгын сонголт үүнээс үл хамааран үргэлж түгжээтэй.
+   */
   readOnly?: boolean
+  /** Дэлгэцийн голд scroll хийж очоод хүрээг нь түр тодруулна. */
+  isHighlighted?: boolean
+  onHighlightEnd?: () => void
   className?: string
 }
 
@@ -23,24 +31,34 @@ export function ShipmentOrderOption({
   onToggle,
   onEdit,
   readOnly = false,
+  isHighlighted = false,
+  onHighlightEnd,
   className = '',
 }: ShipmentOrderOptionProps) {
-  const { id, code, customer, items } = order
+  const ref = useHighlightScroll<HTMLDivElement>(isHighlighted)
+  const { id, code, status, customer, items } = order
+  // Хүлээлцсэн захиалгыг ачилтаас хасах боломжгүй.
+  const isHandedOver = status === 'handed-over'
   const { stall, contactName, phone } = customer
   const inputId = `shipment-order-${id}`
 
   return (
     <div
+      ref={ref}
+      onAnimationEnd={onHighlightEnd}
       className={`flex items-start gap-3 rounded-xl border bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition-colors duration-150 ease-out ${
         selected ? 'border-blue-600' : 'border-slate-200'
-      } ${className}`}
+      } ${isHighlighted ? 'animate-card-highlight' : ''} ${className}`}
     >
-      <Checkbox id={inputId} checked={selected} onChange={() => onToggle(id)} disabled={readOnly} className="mt-0.5 disabled:cursor-not-allowed" />
+      <Checkbox id={inputId} checked={selected} onChange={() => onToggle(id)} disabled={readOnly || isHandedOver} className="mt-0.5 disabled:cursor-not-allowed" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <label htmlFor={inputId} className="flex cursor-pointer flex-col gap-1">
           <span className="flex items-center justify-between gap-2">
-            <span className="font-mono text-xs font-medium text-slate-500 tabular-nums">#{code}</span>
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="font-mono text-xs font-medium text-slate-500 tabular-nums">#{code}</span>
+              {isHandedOver && <OrderStatusBadge status={status} />}
+            </span>
             <Price amount={calcOrderTotal(items)} />
           </span>
           <span className="text-[15px] leading-snug font-semibold text-slate-900">

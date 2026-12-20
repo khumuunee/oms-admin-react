@@ -14,7 +14,7 @@ import { EDIT_ORDER_TEXT } from '@/lib/orderMessages'
 import { SHIPMENT_EDIT_TEXT as T } from '@/lib/shipmentMessages'
 import { shipmentListPath } from '@/lib/shipments'
 import type { Order } from '@/types/order'
-import type { Shipment } from '@/types/shipment'
+import type { Shipment, ShipmentsLocationState } from '@/types/shipment'
 
 const FORM_ID = 'edit-shipment-form'
 
@@ -45,6 +45,8 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
   const updateShipment = useUpdateShipment()
   const refreshShipments = useRefreshShipments()
   const [editOrder, setEditOrder] = useState<Order | null>(null)
+  // Засагдсан захиалга руу scroll хийж түр тодруулна.
+  const [highlightOrderId, setHighlightOrderId] = useState<string>()
 
   // Хүргэгдсэн ачилтыг зөвхөн харна.
   const readOnly = shipment.status === 'delivered'
@@ -59,17 +61,18 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
     updateShipment.mutate(
       { id: shipment.id, input: { orderIds: selectedOrders.map((o) => o.id) } },
       {
-        onSuccess: () => {
+        onSuccess: (saved) => {
           toast.success(T.success)
-          navigate(shipmentListPath)
+          navigate(shipmentListPath, { state: { highlightId: saved.id } satisfies ShipmentsLocationState })
         },
       },
     )
   }
 
-  const handleOrderSaved = () => {
+  const handleOrderSaved = (order: Order) => {
     toast.success(EDIT_ORDER_TEXT.success)
     setEditOrder(null)
+    setHighlightOrderId(order.id)
     refreshShipments()
   }
 
@@ -93,6 +96,8 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
         products={productsQuery.data ?? []}
         ordersState={ordersState}
         onEditOrder={setEditOrder}
+        highlightOrderId={highlightOrderId}
+        onHighlightEnd={() => setHighlightOrderId(undefined)}
         onSubmit={submit}
         marketLocked
         readOnly={readOnly}

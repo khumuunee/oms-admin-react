@@ -1,5 +1,11 @@
 export type ShipmentStatus = 'new' | 'delivered'
 
+/** Ачилтын жагсаалт руу буцахдаа дамжуулах router state */
+export interface ShipmentsLocationState {
+  /** Scroll хийж очоод тодруулах ачилтын id */
+  highlightId: string
+}
+
 export interface Shipment {
   id: string
   /** Харагдах дугаар, ж: "АЧ-2409" */
@@ -53,3 +59,12 @@ export interface ShipmentInput {
 
 /** Ачилт засах: зах түгжээтэй, зөвхөн захиалгууд солигдоно. */
 export type ShipmentUpdateInput = Pick<ShipmentInput, 'orderIds'>
+
+/** Захиалгын дэлгэрэнгүйд харуулах барааны мөр (ангилал каталогоос) */
+export interface ShipmentOrderItemRow {
+  productId: string
+  name: string
+  category: string
+  boxes: number
+  amount: number
+}

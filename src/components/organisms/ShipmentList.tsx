@@ -11,6 +11,9 @@ export interface ShipmentListProps {
   getDetailPath: (shipment: Shipment) => string
   /** Хоосон үед харуулах төлөв. Өгөөгүй бол "Тохирох ачилт олдсонгүй". */
   emptyState?: ReactNode
+  /** Scroll хийж очоод тодруулах ачилтын id */
+  highlightId?: string
+  onHighlightEnd?: () => void
   className?: string
 }
 
@@ -19,6 +22,8 @@ export function ShipmentList({
   getDeliveryPath,
   getDetailPath,
   emptyState,
+  highlightId,
+  onHighlightEnd,
   className = 'grid grid-cols-1 gap-3',
 }: ShipmentListProps) {
   if (shipments.length === 0) {
@@ -41,6 +46,8 @@ export function ShipmentList({
           shipment={shipment}
           deliveryTo={getDeliveryPath(shipment)}
           detailTo={getDetailPath(shipment)}
+          isHighlighted={shipment.id === highlightId}
+          onHighlightEnd={onHighlightEnd}
         />
       ))}
     </section>

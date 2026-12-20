@@ -4,12 +4,12 @@
  *
  *  - `?mock=empty`      — ачилтын жагсаалт хоосон
  *  - `?mock=load-error` — ачаалах API алдаа буцаана
- *  - `?mock=save-error` — ачилт үүсгэх / засах API алдаа буцаана
+ *  - `?mock=save-error` — ачилт үүсгэх / засах, захиалга хүлээлцэх API алдаа буцаана
  */
 import { calcShipmentTotals } from '@/lib/shipments'
 import { MOCK_CUSTOMERS } from '@/services/mock/customers.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
-import { MOCK_ORDERS, mockFetchOrders } from '@/services/mock/orders.mock'
+import { MOCK_ORDERS, mockFetchOrders, mockUpdateOrderStatus } from '@/services/mock/orders.mock'
 import type { Order } from '@/types/order'
 import type { Shipment, ShipmentInput, ShipmentStatus, ShipmentUpdateInput } from '@/types/shipment'
 
@@ -120,8 +120,33 @@ export async function mockUpdateShipment(id: string, { orderIds }: ShipmentUpdat
   failIfSaveError()
   const current = findShipment(id)
   if (current.status === 'delivered') throw new Error('Хүргэгдсэн ачилтыг засах боломжгүй')
+  const currentOrders = await mockFetchShipmentOrders(id)
+  if (currentOrders.some((o) => o.status === 'handed-over' && !orderIds.includes(o.id))) {
+    throw new Error('Хүлээлцсэн захиалгыг ачилтаас хасах боломжгүй')
+  }
   const orders = await resolveOrders(current.market, orderIds, id)
   const updated: Shipment = { ...current, orderIds: orders.map((o) => o.id), ...calcShipmentTotals(orders) }
   shipmentsDb = shipmentsDb.map((s) => (s.id === id ? updated : s))
+  return updated
+}
+
+/** Ачилтад орсон захиалгууд (ачилтын дарааллаар). */
+export async function mockFetchShipmentOrders(id: string): Promise<Order[]> {
+  const orders = await mockFetchOrders()
+  const { orderIds } = findShipment(id)
+  return orderIds.flatMap((orderId) => orders.find((o) => o.id === orderId) ?? [])
+}
+
+/** Захиалгыг хүлээлцэнэ. Бүх захиалга хүлээлцэгдвэл ачилт "Хүргэгдсэн" болно. */
+export async function mockHandOverShipmentOrder(shipmentId: string, orderId: string): Promise<Order> {
+  await delay(200)
+  failIfSaveError()
+  const shipment = findShipment(shipmentId)
+  if (!shipment.orderIds.includes(orderId)) throw new Error('Захиалга энэ ачилтад ороогүй')
+  const updated = await mockUpdateOrderStatus(orderId, 'handed-over')
+  const orders = await mockFetchShipmentOrders(shipmentId)
+  if (orders.every((o) => o.status === 'handed-over')) {
+    shipmentsDb = shipmentsDb.map((s) => (s.id === shipmentId ? { ...s, status: 'delivered' } : s))
+  }
   return updated
 }

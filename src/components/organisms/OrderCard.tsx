@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react'
 import { LabeledTotal } from '@/components/molecules/LabeledTotal'
 import { OrderActions } from '@/components/molecules/OrderActions'
 import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { useHighlightScroll } from '@/hooks/useHighlightScroll'
 import { getCustomerLabel } from '@/lib/customers'
 import { formatDateTime } from '@/lib/format'
 import { ORDER_CARD_TEXT } from '@/lib/orderMessages'
@@ -29,13 +29,7 @@ export function OrderCard({
   className = '',
 }: OrderCardProps) {
   const { id, code, createdAt, status, customer, items } = order
-  const ref = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    if (!isHighlighted) return
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ref.current?.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' })
-  }, [isHighlighted])
+  const ref = useHighlightScroll<HTMLElement>(isHighlighted)
 
   return (
     <article

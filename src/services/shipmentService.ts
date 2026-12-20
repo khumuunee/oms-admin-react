@@ -6,7 +6,9 @@ import {
   mockFetchShipment,
   mockFetchShipmentMarkets,
   mockFetchShipments,
+  mockFetchShipmentOrders,
   mockFetchShippableOrders,
+  mockHandOverShipmentOrder,
   mockUpdateShipment,
 } from '@/services/mock/shipments.mock'
 
@@ -33,4 +35,12 @@ export function createShipment(input: ShipmentInput): Promise<Shipment> {
 
 export function updateShipment(id: string, input: ShipmentUpdateInput): Promise<Shipment> {
   return mockUpdateShipment(id, input) // → PUT /shipments/:id
+}
+
+export function getShipmentOrders(id: string): Promise<Order[]> {
+  return mockFetchShipmentOrders(id) // → GET /shipments/:id/orders
+}
+
+export function handOverShipmentOrder(shipmentId: string, orderId: string): Promise<Order> {
+  return mockHandOverShipmentOrder(shipmentId, orderId) // → POST /shipments/:id/orders/:orderId/hand-over
 }

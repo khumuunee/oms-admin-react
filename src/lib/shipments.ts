@@ -7,6 +7,7 @@ import type {
   Shipment,
   ShipmentFilterState,
   ShipmentMarketFilter,
+  ShipmentOrderItemRow,
   ShipmentProductTotal,
   ShipmentTotals,
   ShipmentView,
@@ -74,3 +75,18 @@ export const SHIPMENT_VIEW_OPTIONS: Option<ShipmentView>[] = [
   { value: 'orders', label: SHIPMENT_FORM_TEXT.viewOrders },
   { value: 'products', label: SHIPMENT_FORM_TEXT.viewProducts },
 ]
+
+/** Хүлээлцсэн (хүргэгдсэн) захиалгын тоо */
+export const countDeliveredOrders = (orders: Pick<Order, 'status'>[]) =>
+  orders.filter((o) => o.status === 'handed-over').length
+
+/** Захиалгын бараануудыг ангилалтай нь мөр болгоно. */
+export function toOrderItemRows(items: OrderItem[], products: Product[]): ShipmentOrderItemRow[] {
+  return items.map(({ productId, name, boxPrice, quantity }) => ({
+    productId,
+    name,
+    category: products.find((p) => p.id === productId)?.category ?? '',
+    boxes: quantity,
+    amount: boxPrice * quantity,
+  }))
+}

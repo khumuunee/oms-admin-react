@@ -13,6 +13,9 @@ export interface ShipmentOrderPickerProps {
   onToggle: (id: string) => void
   onEdit: (order: Order) => void
   readOnly?: boolean
+  /** Scroll хийж очоод тодруулах захиалгын id */
+  highlightId?: string
+  onHighlightEnd?: () => void
   className?: string
 }
 
@@ -23,6 +26,8 @@ export function ShipmentOrderPicker({
   onToggle,
   onEdit,
   readOnly = false,
+  highlightId,
+  onHighlightEnd,
   className = 'flex flex-col gap-2',
 }: ShipmentOrderPickerProps) {
   if (orders.length === 0) {
@@ -40,6 +45,8 @@ export function ShipmentOrderPicker({
           onToggle={onToggle}
           onEdit={onEdit}
           readOnly={readOnly}
+          isHighlighted={order.id === highlightId}
+          onHighlightEnd={onHighlightEnd}
         />
       ))}
     </div>

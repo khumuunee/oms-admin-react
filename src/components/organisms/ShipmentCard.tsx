@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Price } from '@/components/atoms/Price'
+import { useHighlightScroll } from '@/hooks/useHighlightScroll'
 import { formatDateTime } from '@/lib/format'
 import { SHIPMENT_CARD_TEXT } from '@/lib/shipmentMessages'
 import { buttonClasses } from '@/lib/styles'
@@ -9,17 +10,32 @@ export interface ShipmentCardProps {
   shipment: Shipment
   deliveryTo: string
   detailTo: string
+  /** Дэлгэцийн голд scroll хийж очоод хүрээг нь түр тодруулна. */
+  isHighlighted?: boolean
+  onHighlightEnd?: () => void
   className?: string
 }
 
 const actionClasses = 'w-full font-medium'
 
-export function ShipmentCard({ shipment, deliveryTo, detailTo, className = '' }: ShipmentCardProps) {
+export function ShipmentCard({
+  shipment,
+  deliveryTo,
+  detailTo,
+  isHighlighted = false,
+  onHighlightEnd,
+  className = '',
+}: ShipmentCardProps) {
+  const ref = useHighlightScroll<HTMLElement>(isHighlighted)
   const { code, createdAt, market, orderCount, productTypeCount, boxCount, totalAmount } = shipment
 
   return (
     <article
-      className={`flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${className}`}
+      ref={ref}
+      onAnimationEnd={onHighlightEnd}
+      className={`flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${
+        isHighlighted ? 'animate-card-highlight' : ''
+      } ${className}`}
     >
       <header className="flex items-center justify-between gap-2 text-xs tabular-nums">
         <span className="font-mono font-medium text-slate-500">#{code}</span>

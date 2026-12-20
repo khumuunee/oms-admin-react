@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Plus, Truck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { EmptyState } from '@/components/molecules/EmptyState'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { PageHeader } from '@/components/organisms/PageHeader'
@@ -12,11 +12,15 @@ import { useShipments } from '@/hooks/useShipments'
 import { EMPTY_SHIPMENTS, SHIPMENT_PAGE_TEXT } from '@/lib/shipmentMessages'
 import { shipmentCreatePath, shipmentDeliveryPath, shipmentDetailPath, toMarketOptions } from '@/lib/shipments'
 import { buttonClasses } from '@/lib/styles'
+import type { ShipmentsLocationState } from '@/types/shipment'
 
 export default function ShipmentsPage() {
   const { data: shipments = [], isPending, isError } = useShipments()
   const { filters, updateFilter, filtered } = useShipmentFilters(shipments)
   const marketOptions = useMemo(() => toMarketOptions(shipments), [shipments])
+  const navigate = useNavigate()
+  const { state } = useLocation()
+  const highlightId = (state as ShipmentsLocationState | null)?.highlightId
 
   return (
     <MainLayout
@@ -44,6 +48,9 @@ export default function ShipmentsPage() {
           shipments={filtered}
           getDeliveryPath={(s) => shipmentDeliveryPath(s.id)}
           getDetailPath={(s) => shipmentDetailPath(s.id)}
+          highlightId={highlightId}
+          // state-ийг цэвэрлэнэ: refresh / буцах үед дахин тодрохгүй
+          onHighlightEnd={() => navigate('.', { replace: true, state: null, preventScrollReset: true })}
           emptyState={
             shipments.length === 0 ? (
               <EmptyState icon={Truck} title={EMPTY_SHIPMENTS.title} description={EMPTY_SHIPMENTS.description} />

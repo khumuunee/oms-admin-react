@@ -9,6 +9,7 @@ import ProductCreatePage from '@/pages/ProductCreatePage'
 import ProductEditPage from '@/pages/ProductEditPage'
 import ProductsPage from '@/pages/ProductsPage'
 import ShipmentCreatePage from '@/pages/ShipmentCreatePage'
+import ShipmentDeliveryPage from '@/pages/ShipmentDeliveryPage'
 import ShipmentEditPage from '@/pages/ShipmentEditPage'
 import ShipmentsPage from '@/pages/ShipmentsPage'
 
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
       { path: '/shipments', element: <ShipmentsPage /> },
       { path: '/shipments/new', element: <ShipmentCreatePage /> },
       { path: '/shipments/:id', element: <ShipmentEditPage /> },
+      { path: '/shipments/:id/orders', element: <ShipmentDeliveryPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },

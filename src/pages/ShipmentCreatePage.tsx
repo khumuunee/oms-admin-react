@@ -14,6 +14,7 @@ import { EDIT_ORDER_TEXT } from '@/lib/orderMessages'
 import { SHIPMENT_CREATE_TEXT as T } from '@/lib/shipmentMessages'
 import { shipmentListPath } from '@/lib/shipments'
 import type { Order } from '@/types/order'
+import type { ShipmentsLocationState } from '@/types/shipment'
 
 const FORM_ID = 'create-shipment-form'
 
@@ -30,6 +31,8 @@ export default function ShipmentCreatePage() {
   const createShipment = useCreateShipment()
   const refreshShipments = useRefreshShipments()
   const [editOrder, setEditOrder] = useState<Order | null>(null)
+  // Засагдсан захиалга руу scroll хийж түр тодруулна.
+  const [highlightOrderId, setHighlightOrderId] = useState<string>()
 
   const orders = ordersQuery.data ?? []
   // Засварын дараа ачих боломжгүй болсон (ж: төлөв нь "Шинэ" болсон) захиалга сонголтоос автоматаар хасагдана.
@@ -43,17 +46,18 @@ export default function ShipmentCreatePage() {
     createShipment.mutate(
       { market, orderIds: selectedOrders.map((o) => o.id) },
       {
-        onSuccess: () => {
+        onSuccess: (saved) => {
           toast.success(T.success)
-          navigate(shipmentListPath)
+          navigate(shipmentListPath, { state: { highlightId: saved.id } satisfies ShipmentsLocationState })
         },
       },
     )
   }
 
-  const handleOrderSaved = () => {
+  const handleOrderSaved = (order: Order) => {
     toast.success(EDIT_ORDER_TEXT.success)
     setEditOrder(null)
+    setHighlightOrderId(order.id)
     refreshShipments()
   }
 
@@ -82,6 +86,8 @@ export default function ShipmentCreatePage() {
           products={productsQuery.data ?? []}
           ordersState={ordersState}
           onEditOrder={setEditOrder}
+        highlightOrderId={highlightOrderId}
+        onHighlightEnd={() => setHighlightOrderId(undefined)}
           onSubmit={submit}
         />
       )}

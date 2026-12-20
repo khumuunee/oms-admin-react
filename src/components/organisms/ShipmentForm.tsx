@@ -31,6 +31,9 @@ export interface ShipmentFormProps {
   products: Product[]
   ordersState: ShipmentOrdersState
   onEditOrder: (order: Order) => void
+  /** Scroll хийж очоод тодруулах захиалгын id (засагдсаны дараа) */
+  highlightOrderId?: string
+  onHighlightEnd?: () => void
   onSubmit: () => void
   /** Захыг солих боломжгүй (засах үед). */
   marketLocked?: boolean
@@ -50,6 +53,8 @@ export function ShipmentForm({
   products,
   ordersState,
   onEditOrder,
+  highlightOrderId,
+  onHighlightEnd,
   onSubmit,
   marketLocked = false,
   readOnly = false,
@@ -73,6 +78,8 @@ export function ShipmentForm({
         selectedIds={draft.selectedIds}
         onToggle={draft.toggleOrder}
         onEdit={onEditOrder}
+        highlightId={highlightOrderId}
+        onHighlightEnd={onHighlightEnd}
         readOnly={readOnly}
       />
     )
