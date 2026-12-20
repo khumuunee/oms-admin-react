@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export type BadgeVariant = 'count' | 'muted' | 'warning' | 'info' | 'success'
+export type BadgeVariant = 'count' | 'primary' | 'muted' | 'warning' | 'info' | 'success'
 
 export interface BadgeProps {
   children: ReactNode
@@ -12,6 +12,8 @@ const outlined = 'border text-[11px] leading-[14px] font-medium'
 
 const variantClasses: Record<BadgeVariant, string> = {
   count: 'bg-slate-200 text-slate-700 text-xs font-medium tabular-nums',
+  /** Цэнхэр тоолуур (ж: "3 сонгосон") */
+  primary: 'bg-blue-100 text-blue-800 text-xs font-medium tabular-nums',
   muted: `${outlined} border-slate-200 bg-slate-100 text-slate-700`,
   warning: `${outlined} border-amber-400 bg-amber-200 text-amber-950`,
   info: `${outlined} border-sky-400 bg-sky-200 text-sky-950`,

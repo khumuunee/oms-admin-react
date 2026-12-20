@@ -34,3 +34,73 @@ export const EMPTY_SHIPMENTS: EmptyStateContent = {
   title: 'Ачилт алга байна',
   description: '"Ачилт үүсгэх" товчоор шинэ ачилт нэмнэ үү.',
 }
+
+export const SHIPMENT_CREATE_TEXT = {
+  title: 'Ачилт үүсгэх',
+  backLabel: 'Ачилтын жагсаалт руу буцах',
+  loading: 'Ачаалж байна...',
+  loadError: 'Захын мэдээлэл ачаалахад алдаа гарлаа.',
+  submitLabel: 'Ачилт үүсгэх',
+  submittingLabel: 'Үүсгэж байна...',
+  success: 'Ачилт амжилттай үүслээ',
+  errorTitle: 'Ачилт үүссэнгүй',
+  error: 'Ачилт үүсгэхэд алдаа гарлаа. Дахин оролдоно уу.',
+  errorDismiss: 'Ойлголоо',
+} as const
+
+export const SHIPMENT_FORM_TEXT = {
+  marketLabel: 'Чиглэл / Зах',
+  stallSearchLabel: 'Лангуу хайх',
+  stallSearchPlaceholder: 'Лангууны дугаараар хайх (ж.нь: А-12)...',
+  ordersTitle: 'Захиалга сонгох',
+  ordersSectionLabel: 'Ачилтанд оруулах захиалгууд',
+  selectedSuffix: 'сонгосон',
+  viewLabel: 'Харах горим',
+  viewOrders: 'Захиалгаар',
+  viewProducts: 'Бараагаар',
+  ordersLoading: 'Захиалга ачаалж байна...',
+  ordersLoadError: 'Захиалга ачаалахад алдаа гарлаа.',
+} as const
+
+export const SHIPMENT_ORDER_TEXT = {
+  stallSuffix: 'лангуу',
+  boxesUnit: 'хайрцаг',
+  typesUnit: 'төрлийн бараа',
+  details: 'Дэлгэрэнгүй',
+  stallsLabel: 'Лангуу',
+} as const
+
+export const SHIPMENT_ORDER_DIALOG_TEXT = {
+  closeLabel: 'Хаах',
+  totalPrefix: 'Нийт:',
+  boxesUnit: 'хайрцаг',
+} as const
+
+export const SHIPMENT_SUMMARY_TEXT = {
+  title: 'Ачилтын хураангуй',
+  orders: 'Нийт захиалга',
+  ordersUnit: 'захиалга',
+  types: 'Нийт барааны төрөл',
+  typesUnit: 'төрөл',
+  boxes: 'Нийт хайрцаг',
+  boxesUnit: 'хайрцаг',
+  total: 'Нийт дүн',
+} as const
+
+/** Лангуугаар хайхад тохирох захиалга байхгүй үед */
+export const EMPTY_STALL_SEARCH: EmptyStateContent = {
+  title: 'Тохирох лангуу олдсонгүй',
+  description: 'Лангууны дугаараа өөрчлөөд дахин шалгана уу.',
+}
+
+/** Сонгосон захад ачилтанд оруулах захиалга байхгүй үед */
+export const EMPTY_SHIPPABLE_ORDERS: EmptyStateContent = {
+  title: 'Ачих захиалга алга',
+  description: 'Энэ захад ачилтанд ороогүй захиалга байхгүй байна.',
+}
+
+/** "Бараагаар" харагдацад сонгосон захиалга байхгүй үед */
+export const EMPTY_SELECTED_PRODUCTS: EmptyStateContent = {
+  title: 'Сонгосон захиалга алга',
+  description: '«Захиалгаар» хэсгээс ачилтанд оруулах захиалгаа сонгоно уу.',
+}

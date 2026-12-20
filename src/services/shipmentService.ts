@@ -1,7 +1,24 @@
-import type { Shipment } from '@/types/shipment'
+import type { Shipment, ShipmentInput, ShipmentOrder } from '@/types/shipment'
 // TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
-import { mockFetchShipments } from '@/services/mock/shipments.mock'
+import {
+  mockCreateShipment,
+  mockFetchShipmentMarkets,
+  mockFetchShipments,
+  mockFetchShippableOrders,
+} from '@/services/mock/shipments.mock'
 
 export function getShipments(): Promise<Shipment[]> {
   return mockFetchShipments() // → GET /shipments
+}
+
+export function getShipmentMarkets(): Promise<string[]> {
+  return mockFetchShipmentMarkets() // → GET /shipments/markets
+}
+
+export function getShippableOrders(market: string): Promise<ShipmentOrder[]> {
+  return mockFetchShippableOrders(market) // → GET /shipments/shippable-orders?market=
+}
+
+export function createShipment(input: ShipmentInput): Promise<Shipment> {
+  return mockCreateShipment(input) // → POST /shipments
 }

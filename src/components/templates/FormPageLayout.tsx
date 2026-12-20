@@ -12,6 +12,8 @@ export interface FormPageLayoutProps {
   formId?: string
   submitLabel: string
   isSubmitting?: boolean
+  /** Жишээ нь сонголт хийгээгүй үед товчийг идэвхгүй болгоно. */
+  submitDisabled?: boolean
   children: ReactNode
 }
 
@@ -23,6 +25,7 @@ export function FormPageLayout({
   formId,
   submitLabel,
   isSubmitting = false,
+  submitDisabled = false,
   children,
 }: FormPageLayoutProps) {
   return (
@@ -31,7 +34,7 @@ export function FormPageLayout({
       bottomNav={
         formId ? (
           <StickyActionBar>
-            <Button type="submit" form={formId} disabled={isSubmitting} className="h-12 w-full disabled:opacity-60">
+            <Button type="submit" form={formId} disabled={isSubmitting || submitDisabled} className="h-12 w-full disabled:opacity-60">
               {submitLabel}
             </Button>
           </StickyActionBar>
