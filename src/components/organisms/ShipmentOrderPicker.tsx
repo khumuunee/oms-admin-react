@@ -12,6 +12,7 @@ export interface ShipmentOrderPickerProps {
   selectedIds: string[]
   onToggle: (id: string) => void
   onEdit: (order: Order) => void
+  readOnly?: boolean
   className?: string
 }
 
@@ -21,6 +22,7 @@ export function ShipmentOrderPicker({
   selectedIds,
   onToggle,
   onEdit,
+  readOnly = false,
   className = 'flex flex-col gap-2',
 }: ShipmentOrderPickerProps) {
   if (orders.length === 0) {
@@ -37,6 +39,7 @@ export function ShipmentOrderPicker({
           selected={selectedIds.includes(order.id)}
           onToggle={onToggle}
           onEdit={onEdit}
+          readOnly={readOnly}
         />
       ))}
     </div>

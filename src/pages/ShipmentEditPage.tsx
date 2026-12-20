@@ -1,0 +1,118 @@
+import { useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
+import { StatusMessage } from '@/components/molecules/StatusMessage'
+import { AlertDialog } from '@/components/organisms/AlertDialog'
+import { OrderEditSheet } from '@/components/organisms/OrderEditSheet'
+import { ShipmentForm, type ShipmentOrdersState } from '@/components/organisms/ShipmentForm'
+import { FormPageLayout } from '@/components/templates/FormPageLayout'
+import { useCustomers } from '@/hooks/useCustomers'
+import { useProducts } from '@/hooks/useProducts'
+import { useShipmentDraft } from '@/hooks/useShipmentDraft'
+import { useRefreshShipments, useShipment, useShippableOrders, useUpdateShipment } from '@/hooks/useShipments'
+import { useToast } from '@/hooks/useToast'
+import { EDIT_ORDER_TEXT } from '@/lib/orderMessages'
+import { SHIPMENT_EDIT_TEXT as T } from '@/lib/shipmentMessages'
+import { shipmentListPath } from '@/lib/shipments'
+import type { Order } from '@/types/order'
+import type { Shipment } from '@/types/shipment'
+
+const FORM_ID = 'edit-shipment-form'
+
+export default function ShipmentEditPage() {
+  const { id = '' } = useParams()
+  const { data: shipment, isPending } = useShipment(id)
+
+  if (shipment) return <ShipmentEditor key={shipment.id} shipment={shipment} />
+
+  return (
+    <FormPageLayout title={T.title} backTo={shipmentListPath} backLabel={T.backLabel} submitLabel={T.submitLabel}>
+      {isPending ? <StatusMessage>{T.loading}</StatusMessage> : <StatusMessage tone="error">{T.loadError}</StatusMessage>}
+    </FormPageLayout>
+  )
+}
+
+interface ShipmentEditorProps {
+  shipment: Shipment
+}
+
+function ShipmentEditor({ shipment }: ShipmentEditorProps) {
+  const navigate = useNavigate()
+  const toast = useToast()
+  const draft = useShipmentDraft({ market: shipment.market, selectedIds: shipment.orderIds })
+  const ordersQuery = useShippableOrders(shipment.market, shipment.id)
+  const customersQuery = useCustomers()
+  const productsQuery = useProducts()
+  const updateShipment = useUpdateShipment()
+  const refreshShipments = useRefreshShipments()
+  const [editOrder, setEditOrder] = useState<Order | null>(null)
+
+  // Хүргэгдсэн ачилтыг зөвхөн харна.
+  const readOnly = shipment.status === 'delivered'
+  const orders = ordersQuery.data ?? []
+  const selectedOrders = orders.filter((o) => draft.selectedIds.includes(o.id))
+
+  const ordersState: ShipmentOrdersState =
+    ordersQuery.isPending || productsQuery.isPending ? 'loading' : ordersQuery.isError ? 'error' : 'ready'
+
+  const submit = () => {
+    if (readOnly || selectedOrders.length === 0) return
+    updateShipment.mutate(
+      { id: shipment.id, input: { orderIds: selectedOrders.map((o) => o.id) } },
+      {
+        onSuccess: () => {
+          toast.success(T.success)
+          navigate(shipmentListPath)
+        },
+      },
+    )
+  }
+
+  const handleOrderSaved = () => {
+    toast.success(EDIT_ORDER_TEXT.success)
+    setEditOrder(null)
+    refreshShipments()
+  }
+
+  return (
+    <FormPageLayout
+      title={readOnly ? T.viewTitle : T.title}
+      backTo={shipmentListPath}
+      backLabel={T.backLabel}
+      formId={readOnly ? undefined : FORM_ID}
+      submitLabel={updateShipment.isPending ? T.submittingLabel : T.submitLabel}
+      isSubmitting={updateShipment.isPending}
+      submitDisabled={selectedOrders.length === 0}
+    >
+      <ShipmentForm
+        id={FORM_ID}
+        draft={draft}
+        market={shipment.market}
+        marketOptions={[{ value: shipment.market, label: shipment.market }]}
+        orders={orders}
+        selectedOrders={selectedOrders}
+        products={productsQuery.data ?? []}
+        ordersState={ordersState}
+        onEditOrder={setEditOrder}
+        onSubmit={submit}
+        marketLocked
+        readOnly={readOnly}
+      />
+
+      <OrderEditSheet
+        order={customersQuery.data && productsQuery.data ? editOrder : null}
+        customers={customersQuery.data ?? []}
+        products={productsQuery.data ?? []}
+        onClose={() => setEditOrder(null)}
+        onSaved={handleOrderSaved}
+      />
+
+      <AlertDialog
+        open={updateShipment.isError}
+        title={T.errorTitle}
+        description={T.error}
+        dismissLabel={T.errorDismiss}
+        onClose={updateShipment.reset}
+      />
+    </FormPageLayout>
+  )
+}

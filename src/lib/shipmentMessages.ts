@@ -48,6 +48,20 @@ export const SHIPMENT_CREATE_TEXT = {
   errorDismiss: 'Ойлголоо',
 } as const
 
+export const SHIPMENT_EDIT_TEXT = {
+  title: 'Ачилт засах',
+  viewTitle: 'Ачилтын дэлгэрэнгүй',
+  backLabel: 'Ачилтын жагсаалт руу буцах',
+  loading: 'Ачаалж байна...',
+  loadError: 'Ачилтын мэдээлэл ачаалахад алдаа гарлаа.',
+  submitLabel: 'Хадгалах',
+  submittingLabel: 'Хадгалж байна...',
+  success: 'Ачилт амжилттай засагдлаа',
+  errorTitle: 'Хадгалж чадсангүй',
+  error: 'Ачилтыг засахад алдаа гарлаа. Дахин оролдоно уу.',
+  errorDismiss: 'Ойлголоо',
+} as const
+
 export const SHIPMENT_FORM_TEXT = {
   marketLabel: 'Чиглэл / Зах',
   stallSearchLabel: 'Лангуу хайх',

@@ -32,10 +32,14 @@ export interface ShipmentFormProps {
   ordersState: ShipmentOrdersState
   onEditOrder: (order: Order) => void
   onSubmit: () => void
+  /** Захыг солих боломжгүй (засах үед). */
+  marketLocked?: boolean
+  /** Зөвхөн харах: зах, захиалгын сонголт түгжигдэнэ (хүргэгдсэн ачилт). */
+  readOnly?: boolean
   className?: string
 }
 
-/** Ачилт үүсгэх форм. Төлөвийг `useShipmentDraft` эзэмшинэ. */
+/** Ачилт үүсгэх / засах форм. Төлөвийг `useShipmentDraft` эзэмшинэ. */
 export function ShipmentForm({
   id,
   draft,
@@ -47,6 +51,8 @@ export function ShipmentForm({
   ordersState,
   onEditOrder,
   onSubmit,
+  marketLocked = false,
+  readOnly = false,
   className = '',
 }: ShipmentFormProps) {
   const visibleOrders = filterShipmentOrders(orders, draft.search)
@@ -67,6 +73,7 @@ export function ShipmentForm({
         selectedIds={draft.selectedIds}
         onToggle={draft.toggleOrder}
         onEdit={onEditOrder}
+        readOnly={readOnly}
       />
     )
   }
@@ -74,7 +81,7 @@ export function ShipmentForm({
   return (
     <form id={id} onSubmit={handleSubmit} className={`flex flex-col gap-4 ${className}`}>
       <FormField label={T.marketLabel} htmlFor="shipment-market" required>
-        <SelectField id="shipment-market" value={market} options={marketOptions} onChange={draft.setMarket} label={T.marketLabel} />
+        <SelectField id="shipment-market" value={market} options={marketOptions} onChange={draft.setMarket} label={T.marketLabel} disabled={marketLocked || readOnly} />
       </FormField>
 
       <FormField label={T.stallSearchLabel} htmlFor="shipment-stall-search">

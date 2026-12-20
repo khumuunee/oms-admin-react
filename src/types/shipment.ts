@@ -15,6 +15,8 @@ export interface Shipment {
   /** Нийт дүн (₮) */
   totalAmount: number
   status: ShipmentStatus
+  /** Ачилтад орсон захиалгуудын id */
+  orderIds: string[]
 }
 
 /** `all` эсвэл захын нэр */
@@ -48,3 +50,6 @@ export interface ShipmentInput {
   market: string
   orderIds: string[]
 }
+
+/** Ачилт засах: зах түгжээтэй, зөвхөн захиалгууд солигдоно. */
+export type ShipmentUpdateInput = Pick<ShipmentInput, 'orderIds'>

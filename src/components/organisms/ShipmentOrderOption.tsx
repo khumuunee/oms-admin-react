@@ -11,11 +11,20 @@ export interface ShipmentOrderOptionProps {
   selected: boolean
   onToggle: (id: string) => void
   onEdit: (order: Order) => void
+  /** Сонголт түгжигдэж, "Засах" товч нуугдана (хүргэгдсэн ачилт). */
+  readOnly?: boolean
   className?: string
 }
 
 /** Ачилтанд оруулах эсэхийг сонгох захиалгын карт. */
-export function ShipmentOrderOption({ order, selected, onToggle, onEdit, className = '' }: ShipmentOrderOptionProps) {
+export function ShipmentOrderOption({
+  order,
+  selected,
+  onToggle,
+  onEdit,
+  readOnly = false,
+  className = '',
+}: ShipmentOrderOptionProps) {
   const { id, code, customer, items } = order
   const { stall, contactName, phone } = customer
   const inputId = `shipment-order-${id}`
@@ -26,7 +35,7 @@ export function ShipmentOrderOption({ order, selected, onToggle, onEdit, classNa
         selected ? 'border-blue-600' : 'border-slate-200'
       } ${className}`}
     >
-      <Checkbox id={inputId} checked={selected} onChange={() => onToggle(id)} className="mt-0.5" />
+      <Checkbox id={inputId} checked={selected} onChange={() => onToggle(id)} disabled={readOnly} className="mt-0.5 disabled:cursor-not-allowed" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <label htmlFor={inputId} className="flex cursor-pointer flex-col gap-1">
@@ -46,10 +55,12 @@ export function ShipmentOrderOption({ order, selected, onToggle, onEdit, classNa
           <span className="text-xs text-slate-500 tabular-nums">
             {countOrderBoxes(items)} {SHIPMENT_ORDER_TEXT.boxesUnit} • {items.length} {SHIPMENT_ORDER_TEXT.typesUnit}
           </span>
-          <Button variant="soft" size="sm" onClick={() => onEdit(order)}>
-            {SHIPMENT_ORDER_TEXT.edit}
-            <ChevronRight size={14} aria-hidden="true" />
-          </Button>
+          {!readOnly && (
+            <Button variant="soft" size="sm" onClick={() => onEdit(order)}>
+              {SHIPMENT_ORDER_TEXT.edit}
+              <ChevronRight size={14} aria-hidden="true" />
+            </Button>
+          )}
         </div>
       </div>
     </div>
