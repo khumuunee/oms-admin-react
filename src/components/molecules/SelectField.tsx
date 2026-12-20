@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, type LucideIcon } from 'lucide-react'
 import { Select } from '@/components/atoms/Select'
 import type { FieldTone } from '@/lib/styles'
 import type { Option } from '@/types/common'
@@ -11,6 +11,8 @@ export interface SelectFieldProps<T extends string> {
   id?: string
   required?: boolean
   tone?: FieldTone
+  /** Зүүн талд харагдах икон (ж: зах сонгоход `Store`). */
+  icon?: LucideIcon
   className?: string
 }
 
@@ -22,11 +24,22 @@ export function SelectField<T extends string>({
   id,
   required,
   tone,
+  icon: Icon,
   className = '',
 }: SelectFieldProps<T>) {
   return (
     <div className={`relative flex w-full items-center ${className}`}>
-      <Select value={value} options={options} onValueChange={onChange} aria-label={label} id={id} required={required} tone={tone} className="pr-10" />
+      {Icon && <Icon size={20} aria-hidden="true" className="pointer-events-none absolute left-3 text-slate-500" />}
+      <Select
+        value={value}
+        options={options}
+        onValueChange={onChange}
+        aria-label={label}
+        id={id}
+        required={required}
+        tone={tone}
+        className={`cursor-pointer pr-10 ${Icon ? 'pl-10' : ''}`}
+      />
       <ChevronDown
         size={18}
         aria-hidden="true"

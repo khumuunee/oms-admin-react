@@ -8,6 +8,7 @@ import OrdersPage from '@/pages/OrdersPage'
 import ProductCreatePage from '@/pages/ProductCreatePage'
 import ProductEditPage from '@/pages/ProductEditPage'
 import ProductsPage from '@/pages/ProductsPage'
+import ShipmentsPage from '@/pages/ShipmentsPage'
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ export const router = createBrowserRouter([
       { path: '/products', element: <ProductsPage /> },
       { path: '/products/new', element: <ProductCreatePage /> },
       { path: '/products/:id', element: <ProductEditPage /> },
+      { path: '/shipments', element: <ShipmentsPage /> },
       { path: '*', element: <NotFound /> },
     ],
   },
