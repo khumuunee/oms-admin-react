@@ -12,7 +12,8 @@ import type { ShipmentDraft } from '@/hooks/useShipmentDraft'
 import { SHIPMENT_FORM_TEXT as T } from '@/lib/shipmentMessages'
 import { aggregateShipmentProducts, calcShipmentTotals, filterShipmentOrders, SHIPMENT_VIEW_OPTIONS } from '@/lib/shipments'
 import type { Option } from '@/types/common'
-import type { ShipmentOrder } from '@/types/shipment'
+import type { Order } from '@/types/order'
+import type { Product } from '@/types/product'
 
 export type ShipmentOrdersState = 'loading' | 'error' | 'ready'
 
@@ -23,9 +24,13 @@ export interface ShipmentFormProps {
   market: string
   marketOptions: Option<string>[]
   /** Сонгосон захын бүх ачих захиалга */
-  orders: ShipmentOrder[]
+  orders: Order[]
+  /** Ачилтад сонгогдсон (одоо ч ачих боломжтой) захиалгууд */
+  selectedOrders: Order[]
+  /** "Бараагаар" харагдацад ангиллыг авах каталог */
+  products: Product[]
   ordersState: ShipmentOrdersState
-  onShowDetails: (order: ShipmentOrder) => void
+  onEditOrder: (order: Order) => void
   onSubmit: () => void
   className?: string
 }
@@ -37,12 +42,13 @@ export function ShipmentForm({
   market,
   marketOptions,
   orders,
+  selectedOrders,
+  products,
   ordersState,
-  onShowDetails,
+  onEditOrder,
   onSubmit,
   className = '',
 }: ShipmentFormProps) {
-  const selectedOrders = orders.filter((o) => draft.selectedIds.includes(o.id))
   const visibleOrders = filterShipmentOrders(orders, draft.search)
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -53,14 +59,14 @@ export function ShipmentForm({
   const renderSelection = () => {
     if (ordersState === 'loading') return <StatusMessage>{T.ordersLoading}</StatusMessage>
     if (ordersState === 'error') return <StatusMessage tone="error">{T.ordersLoadError}</StatusMessage>
-    if (draft.view === 'products') return <ShipmentProductBreakdown products={aggregateShipmentProducts(selectedOrders)} />
+    if (draft.view === 'products') return <ShipmentProductBreakdown products={aggregateShipmentProducts(selectedOrders, products)} />
     return (
       <ShipmentOrderPicker
         orders={visibleOrders}
         isSearching={draft.search.trim() !== ''}
         selectedIds={draft.selectedIds}
         onToggle={draft.toggleOrder}
-        onShowDetails={onShowDetails}
+        onEdit={onEditOrder}
       />
     )
   }

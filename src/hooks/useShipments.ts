@@ -26,6 +26,12 @@ export function useShippableOrders(market: string) {
   })
 }
 
+/** Захиалга засагдсаны дараа ачих захиалга, ачилтын жагсаалтыг дахин ачаална. */
+export function useRefreshShipments() {
+  const queryClient = useQueryClient()
+  return () => queryClient.invalidateQueries({ queryKey: shipmentKeys.all })
+}
+
 /** Амжилттай бол ачилтын жагсаалт болон ачих захиалгуудыг дахин ачаална. */
 export function useCreateShipment() {
   const queryClient = useQueryClient()

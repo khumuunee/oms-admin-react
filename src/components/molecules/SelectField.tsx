@@ -10,6 +10,7 @@ export interface SelectFieldProps<T extends string> {
   label: string
   id?: string
   required?: boolean
+  disabled?: boolean
   tone?: FieldTone
   /** Зүүн талд харагдах икон (ж: зах сонгоход `Store`). */
   icon?: LucideIcon
@@ -23,6 +24,7 @@ export function SelectField<T extends string>({
   label,
   id,
   required,
+  disabled,
   tone,
   icon: Icon,
   className = '',
@@ -37,8 +39,9 @@ export function SelectField<T extends string>({
         aria-label={label}
         id={id}
         required={required}
+        disabled={disabled}
         tone={tone}
-        className={`cursor-pointer pr-10 ${Icon ? 'pl-10' : ''}`}
+        className={`cursor-pointer pr-10 disabled:cursor-not-allowed disabled:opacity-60 ${Icon ? 'pl-10' : ''}`}
       />
       <ChevronDown
         size={18}

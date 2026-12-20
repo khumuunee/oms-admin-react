@@ -2,16 +2,16 @@ import { Store, Truck } from 'lucide-react'
 import { EmptyState } from '@/components/molecules/EmptyState'
 import { ShipmentOrderOption } from '@/components/organisms/ShipmentOrderOption'
 import { EMPTY_SHIPPABLE_ORDERS, EMPTY_STALL_SEARCH } from '@/lib/shipmentMessages'
-import type { ShipmentOrder } from '@/types/shipment'
+import type { Order } from '@/types/order'
 
 export interface ShipmentOrderPickerProps {
   /** Хайлтаар шүүгдсэн захиалгууд */
-  orders: ShipmentOrder[]
+  orders: Order[]
   /** Хайлт хийгдсэн эсэх — хоосон үед аль төлөвийг харуулахыг шийднэ. */
   isSearching: boolean
   selectedIds: string[]
   onToggle: (id: string) => void
-  onShowDetails: (order: ShipmentOrder) => void
+  onEdit: (order: Order) => void
   className?: string
 }
 
@@ -20,7 +20,7 @@ export function ShipmentOrderPicker({
   isSearching,
   selectedIds,
   onToggle,
-  onShowDetails,
+  onEdit,
   className = 'flex flex-col gap-2',
 }: ShipmentOrderPickerProps) {
   if (orders.length === 0) {
@@ -36,7 +36,7 @@ export function ShipmentOrderPicker({
           order={order}
           selected={selectedIds.includes(order.id)}
           onToggle={onToggle}
-          onShowDetails={onShowDetails}
+          onEdit={onEdit}
         />
       ))}
     </div>

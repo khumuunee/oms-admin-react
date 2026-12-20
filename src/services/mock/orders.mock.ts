@@ -71,6 +71,59 @@ export const MOCK_ORDERS: Order[] = [
       { ...rashaan, quantity: 10 },
     ],
   },
+  {
+    id: 'o-2043',
+    code: 'Z-2043',
+    createdAt: '2026-12-11T16:30:00+08:00',
+    status: 'confirmed',
+    customer: MOCK_CUSTOMERS[9],
+    items: [
+      { ...aaruul, quantity: 2 },
+      { ...chocolate, quantity: 3 },
+      { ...cleaner, quantity: 2 },
+    ],
+  },
+  {
+    id: 'o-2042',
+    code: 'Z-2042',
+    createdAt: '2026-12-11T10:10:00+08:00',
+    status: 'confirmed',
+    customer: MOCK_CUSTOMERS[3],
+    items: [{ ...chocolate, quantity: 5 }],
+  },
+  {
+    id: 'o-2041',
+    code: 'Z-2041',
+    createdAt: '2026-12-10T15:45:00+08:00',
+    status: 'confirmed',
+    customer: MOCK_CUSTOMERS[5],
+    items: [
+      { ...aaruul, quantity: 3 },
+      { ...rashaan, quantity: 6 },
+    ],
+  },
+  {
+    id: 'o-2040',
+    code: 'Z-2040',
+    createdAt: '2026-12-10T09:20:00+08:00',
+    status: 'confirmed',
+    customer: MOCK_CUSTOMERS[6],
+    items: [
+      { ...cleaner, quantity: 4 },
+      { ...rashaan, quantity: 8 },
+    ],
+  },
+  {
+    id: 'o-2039',
+    code: 'Z-2039',
+    createdAt: '2026-12-09T13:00:00+08:00',
+    status: 'confirmed',
+    customer: MOCK_CUSTOMERS[7],
+    items: [
+      { ...chocolate, quantity: 2 },
+      { ...aaruul, quantity: 1 },
+    ],
+  },
 ]
 
 // --- In-memory "сервер" ---------------------------------------------------

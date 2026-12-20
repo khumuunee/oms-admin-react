@@ -17,6 +17,10 @@ export interface OrderFormProps {
   orderCode?: string
   /** Зөвхөн харах горим: бүх талбар түгжигдэнэ. */
   readOnly?: boolean
+  /** Харилцагч (зах, лангуу)-г түгжинэ. */
+  lockCustomer?: boolean
+  /** Захиалгын төлөвийг түгжинэ. */
+  lockStatus?: boolean
   className?: string
 }
 
@@ -29,6 +33,8 @@ export function OrderForm({
   lines,
   orderCode,
   readOnly = false,
+  lockCustomer = false,
+  lockStatus = false,
   className = '',
 }: OrderFormProps) {
   const [isPickerOpen, setIsPickerOpen] = useState(false)
@@ -42,12 +48,14 @@ export function OrderForm({
           selected={customer}
           onSelect={draft.setCustomerId}
           orderCode={orderCode}
+          locked={lockCustomer}
         />
         <OrderDetailsSection
           status={draft.status}
           onStatusChange={draft.setStatus}
           note={draft.note}
           onNoteChange={draft.setNote}
+          statusLocked={lockStatus}
         />
         <OrderItemsSection
           lines={lines}

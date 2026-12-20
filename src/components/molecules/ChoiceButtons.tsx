@@ -5,6 +5,7 @@ export interface ChoiceButtonsProps<T extends string> {
   options: Option<T>[]
   onChange: (value: T) => void
   label: string
+  disabled?: boolean
   className?: string
 }
 
@@ -14,6 +15,7 @@ export function ChoiceButtons<T extends string>({
   options,
   onChange,
   label,
+  disabled = false,
   className = '',
 }: ChoiceButtonsProps<T>) {
   return (
@@ -30,11 +32,12 @@ export function ChoiceButtons<T extends string>({
             key={option.value}
             type="button"
             aria-pressed={selected}
+            disabled={disabled}
             onClick={() => onChange(option.value)}
-            className={`min-h-10 rounded-lg border px-1 py-1 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 focus-visible:outline-none ${
+            className={`min-h-10 rounded-lg border px-1 py-1 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
               selected
                 ? 'border-blue-600 bg-blue-600 text-white'
-                : 'border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200'
+                : 'border-slate-200 bg-slate-100 text-slate-700 enabled:hover:bg-slate-200'
             }`}
           >
             {option.label}

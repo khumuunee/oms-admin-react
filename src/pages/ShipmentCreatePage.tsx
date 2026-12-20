@@ -2,15 +2,18 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { AlertDialog } from '@/components/organisms/AlertDialog'
+import { OrderEditSheet } from '@/components/organisms/OrderEditSheet'
 import { ShipmentForm, type ShipmentOrdersState } from '@/components/organisms/ShipmentForm'
-import { ShipmentOrderDialog } from '@/components/organisms/ShipmentOrderDialog'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
+import { useCustomers } from '@/hooks/useCustomers'
+import { useProducts } from '@/hooks/useProducts'
 import { useShipmentDraft } from '@/hooks/useShipmentDraft'
-import { useCreateShipment, useShipmentMarkets, useShippableOrders } from '@/hooks/useShipments'
+import { useCreateShipment, useRefreshShipments, useShipmentMarkets, useShippableOrders } from '@/hooks/useShipments'
 import { useToast } from '@/hooks/useToast'
+import { EDIT_ORDER_TEXT } from '@/lib/orderMessages'
 import { SHIPMENT_CREATE_TEXT as T } from '@/lib/shipmentMessages'
 import { shipmentListPath } from '@/lib/shipments'
-import type { ShipmentOrder } from '@/types/shipment'
+import type { Order } from '@/types/order'
 
 const FORM_ID = 'create-shipment-form'
 
@@ -22,15 +25,23 @@ export default function ShipmentCreatePage() {
   const markets = marketsQuery.data ?? []
   const market = draft.market || (markets[0] ?? '')
   const ordersQuery = useShippableOrders(market)
+  const customersQuery = useCustomers()
+  const productsQuery = useProducts()
   const createShipment = useCreateShipment()
-  const [detailOrder, setDetailOrder] = useState<ShipmentOrder | null>(null)
+  const refreshShipments = useRefreshShipments()
+  const [editOrder, setEditOrder] = useState<Order | null>(null)
 
-  const ordersState: ShipmentOrdersState = ordersQuery.isPending ? 'loading' : ordersQuery.isError ? 'error' : 'ready'
+  const orders = ordersQuery.data ?? []
+  // Засварын дараа ачих боломжгүй болсон (ж: төлөв нь "Шинэ" болсон) захиалга сонголтоос автоматаар хасагдана.
+  const selectedOrders = orders.filter((o) => draft.selectedIds.includes(o.id))
+
+  const ordersState: ShipmentOrdersState =
+    ordersQuery.isPending || productsQuery.isPending ? 'loading' : ordersQuery.isError ? 'error' : 'ready'
 
   const submit = () => {
-    if (draft.selectedIds.length === 0) return
+    if (selectedOrders.length === 0) return
     createShipment.mutate(
-      { market, orderIds: draft.selectedIds },
+      { market, orderIds: selectedOrders.map((o) => o.id) },
       {
         onSuccess: () => {
           toast.success(T.success)
@@ -38,6 +49,12 @@ export default function ShipmentCreatePage() {
         },
       },
     )
+  }
+
+  const handleOrderSaved = () => {
+    toast.success(EDIT_ORDER_TEXT.success)
+    setEditOrder(null)
+    refreshShipments()
   }
 
   return (
@@ -48,7 +65,7 @@ export default function ShipmentCreatePage() {
       formId={marketsQuery.isSuccess ? FORM_ID : undefined}
       submitLabel={createShipment.isPending ? T.submittingLabel : T.submitLabel}
       isSubmitting={createShipment.isPending}
-      submitDisabled={draft.selectedIds.length === 0}
+      submitDisabled={selectedOrders.length === 0}
     >
       {marketsQuery.isPending ? (
         <StatusMessage>{T.loading}</StatusMessage>
@@ -60,14 +77,22 @@ export default function ShipmentCreatePage() {
           draft={draft}
           market={market}
           marketOptions={markets.map((m) => ({ value: m, label: m }))}
-          orders={ordersQuery.data ?? []}
+          orders={orders}
+          selectedOrders={selectedOrders}
+          products={productsQuery.data ?? []}
           ordersState={ordersState}
-          onShowDetails={setDetailOrder}
+          onEditOrder={setEditOrder}
           onSubmit={submit}
         />
       )}
 
-      <ShipmentOrderDialog order={detailOrder} onClose={() => setDetailOrder(null)} />
+      <OrderEditSheet
+        order={customersQuery.data && productsQuery.data ? editOrder : null}
+        customers={customersQuery.data ?? []}
+        products={productsQuery.data ?? []}
+        onClose={() => setEditOrder(null)}
+        onSaved={handleOrderSaved}
+      />
 
       <AlertDialog
         open={createShipment.isError}

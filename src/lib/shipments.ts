@@ -1,10 +1,12 @@
 import { SHIPMENT_FILTER_TEXT, SHIPMENT_FORM_TEXT } from '@/lib/shipmentMessages'
+import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
 import type { Option } from '@/types/common'
+import type { Order, OrderItem } from '@/types/order'
+import type { Product } from '@/types/product'
 import type {
   Shipment,
   ShipmentFilterState,
   ShipmentMarketFilter,
-  ShipmentOrder,
   ShipmentProductTotal,
   ShipmentTotals,
   ShipmentView,
@@ -30,28 +32,29 @@ export const shipmentDeliveryPath = (id: string) => `/shipments/${id}/orders`
 
 export const shipmentListPath = '/shipments'
 
-export function calcOrderTotals({ items }: Pick<ShipmentOrder, 'items'>): Omit<ShipmentTotals, 'orderCount'> {
+const countProductTypes = (items: Pick<OrderItem, 'productId'>[]) => new Set(items.map((i) => i.productId)).size
+
+/** Сонгосон захиалгуудын нийлбэр. Барааны төрлийг давхардалгүй тоолно. */
+export function calcShipmentTotals(orders: Pick<Order, 'items'>[]): ShipmentTotals {
+  const items = orders.flatMap((o) => o.items)
   return {
-    productTypeCount: new Set(items.map((i) => i.productId)).size,
-    boxCount: items.reduce((sum, i) => sum + i.boxes, 0),
-    totalAmount: items.reduce((sum, i) => sum + i.amount, 0),
+    orderCount: orders.length,
+    productTypeCount: countProductTypes(items),
+    boxCount: countOrderBoxes(items),
+    totalAmount: calcOrderTotal(items),
   }
 }
 
-/** Сонгосон захиалгуудын нийлбэр. Барааны төрлийг давхардалгүй тоолно. */
-export function calcShipmentTotals(orders: Pick<ShipmentOrder, 'items'>[]): ShipmentTotals {
-  return { orderCount: orders.length, ...calcOrderTotals({ items: orders.flatMap((o) => o.items) }) }
-}
-
-/** Сонгосон захиалгуудын барааг нэрээр нь нэгтгэнэ ("Бараагаар" харагдац). */
-export function aggregateShipmentProducts(orders: ShipmentOrder[]): ShipmentProductTotal[] {
+/** Сонгосон захиалгуудын барааг нэгтгэнэ ("Бараагаар" харагдац). Ангиллыг каталогоос авна. */
+export function aggregateShipmentProducts(orders: Order[], products: Product[]): ShipmentProductTotal[] {
   const map = new Map<string, ShipmentProductTotal>()
-  for (const { stall, items } of orders) {
-    for (const { productId, name, category, boxes, amount } of items) {
+  for (const { customer, items } of orders) {
+    for (const { productId, name, boxPrice, quantity } of items) {
+      const category = products.find((p) => p.id === productId)?.category ?? ''
       const row = map.get(productId) ?? { productId, name, category, boxes: 0, amount: 0, stalls: [] }
-      row.boxes += boxes
-      row.amount += amount
-      if (!row.stalls.includes(stall)) row.stalls.push(stall)
+      row.boxes += quantity
+      row.amount += boxPrice * quantity
+      if (!row.stalls.includes(customer.stall)) row.stalls.push(customer.stall)
       map.set(productId, row)
     }
   }
@@ -59,11 +62,11 @@ export function aggregateShipmentProducts(orders: ShipmentOrder[]): ShipmentProd
 }
 
 /** Лангуу, дугаар, холбогдох хүн, утсаар хайна. */
-export function filterShipmentOrders(orders: ShipmentOrder[], search: string): ShipmentOrder[] {
+export function filterShipmentOrders(orders: Order[], search: string): Order[] {
   const query = search.trim().toLowerCase()
   if (!query) return orders
-  return orders.filter((o) =>
-    [o.stall, o.code, o.contactName, o.phone].some((field) => field.toLowerCase().includes(query)),
+  return orders.filter(({ code, customer }) =>
+    [customer.stall, code, customer.contactName, customer.phone].some((field) => field.toLowerCase().includes(query)),
   )
 }
 

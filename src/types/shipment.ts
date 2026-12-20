@@ -24,31 +24,6 @@ export interface ShipmentFilterState {
   market: ShipmentMarketFilter
 }
 
-/** Ачилтанд оруулж болох захиалгын нэг бараа */
-export interface ShipmentOrderItem {
-  productId: string
-  name: string
-  category: string
-  /** Хайрцагны тоо */
-  boxes: number
-  /** Дүн (₮) */
-  amount: number
-}
-
-/** Ачилт үүсгэхэд сонгох захиалга */
-export interface ShipmentOrder {
-  id: string
-  /** ж: "ЗХ-1042" */
-  code: string
-  market: string
-  /** ж: "А-12" */
-  stall: string
-  contactName: string
-  /** ж: "9911-4520" */
-  phone: string
-  items: ShipmentOrderItem[]
-}
-
 /** Захиалга / ачилтын нийлбэр үзүүлэлт */
 export interface ShipmentTotals {
   orderCount: number

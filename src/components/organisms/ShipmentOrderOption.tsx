@@ -3,21 +3,21 @@ import { Button } from '@/components/atoms/Button'
 import { Checkbox } from '@/components/atoms/Checkbox'
 import { Price } from '@/components/atoms/Price'
 import { SHIPMENT_ORDER_TEXT } from '@/lib/shipmentMessages'
-import { calcOrderTotals } from '@/lib/shipments'
-import type { ShipmentOrder } from '@/types/shipment'
+import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
+import type { Order } from '@/types/order'
 
 export interface ShipmentOrderOptionProps {
-  order: ShipmentOrder
+  order: Order
   selected: boolean
   onToggle: (id: string) => void
-  onShowDetails: (order: ShipmentOrder) => void
+  onEdit: (order: Order) => void
   className?: string
 }
 
 /** Ачилтанд оруулах эсэхийг сонгох захиалгын карт. */
-export function ShipmentOrderOption({ order, selected, onToggle, onShowDetails, className = '' }: ShipmentOrderOptionProps) {
-  const { id, code, stall, contactName, phone } = order
-  const { boxCount, productTypeCount, totalAmount } = calcOrderTotals(order)
+export function ShipmentOrderOption({ order, selected, onToggle, onEdit, className = '' }: ShipmentOrderOptionProps) {
+  const { id, code, customer, items } = order
+  const { stall, contactName, phone } = customer
   const inputId = `shipment-order-${id}`
 
   return (
@@ -32,7 +32,7 @@ export function ShipmentOrderOption({ order, selected, onToggle, onShowDetails, 
         <label htmlFor={inputId} className="flex cursor-pointer flex-col gap-1">
           <span className="flex items-center justify-between gap-2">
             <span className="font-mono text-xs font-medium text-slate-500 tabular-nums">#{code}</span>
-            <Price amount={totalAmount} />
+            <Price amount={calcOrderTotal(items)} />
           </span>
           <span className="text-[15px] leading-snug font-semibold text-slate-900">
             {stall} {SHIPMENT_ORDER_TEXT.stallSuffix}
@@ -44,10 +44,10 @@ export function ShipmentOrderOption({ order, selected, onToggle, onShowDetails, 
 
         <div className="flex items-center justify-between gap-2 pt-1">
           <span className="text-xs text-slate-500 tabular-nums">
-            {boxCount} {SHIPMENT_ORDER_TEXT.boxesUnit} • {productTypeCount} {SHIPMENT_ORDER_TEXT.typesUnit}
+            {countOrderBoxes(items)} {SHIPMENT_ORDER_TEXT.boxesUnit} • {items.length} {SHIPMENT_ORDER_TEXT.typesUnit}
           </span>
-          <Button variant="soft" size="sm" onClick={() => onShowDetails(order)}>
-            {SHIPMENT_ORDER_TEXT.details}
+          <Button variant="soft" size="sm" onClick={() => onEdit(order)}>
+            {SHIPMENT_ORDER_TEXT.edit}
             <ChevronRight size={14} aria-hidden="true" />
           </Button>
         </div>

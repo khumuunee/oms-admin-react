@@ -99,3 +99,7 @@ export const ADD_ORDER_ITEM_TEXT = {
   boxUnit: 'хайрцаг',
   empty: 'Тохирох бараа олдсонгүй.',
 } as const
+
+export const ORDER_EDIT_SHEET_TEXT = {
+  closeLabel: 'Хаах',
+} as const

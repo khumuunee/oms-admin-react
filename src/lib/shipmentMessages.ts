@@ -66,14 +66,8 @@ export const SHIPMENT_ORDER_TEXT = {
   stallSuffix: 'лангуу',
   boxesUnit: 'хайрцаг',
   typesUnit: 'төрлийн бараа',
-  details: 'Дэлгэрэнгүй',
+  edit: 'Засах',
   stallsLabel: 'Лангуу',
-} as const
-
-export const SHIPMENT_ORDER_DIALOG_TEXT = {
-  closeLabel: 'Хаах',
-  totalPrefix: 'Нийт:',
-  boxesUnit: 'хайрцаг',
 } as const
 
 export const SHIPMENT_SUMMARY_TEXT = {
@@ -96,7 +90,7 @@ export const EMPTY_STALL_SEARCH: EmptyStateContent = {
 /** Сонгосон захад ачилтанд оруулах захиалга байхгүй үед */
 export const EMPTY_SHIPPABLE_ORDERS: EmptyStateContent = {
   title: 'Ачих захиалга алга',
-  description: 'Энэ захад ачилтанд ороогүй захиалга байхгүй байна.',
+  description: 'Энэ захад ачилтанд ороогүй баталгаажсан захиалга байхгүй байна.',
 }
 
 /** "Бараагаар" харагдацад сонгосон захиалга байхгүй үед */

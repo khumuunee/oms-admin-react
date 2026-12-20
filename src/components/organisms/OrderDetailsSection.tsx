@@ -12,6 +12,8 @@ export interface OrderDetailsSectionProps {
   onStatusChange: (status: OrderStatus) => void
   note: string
   onNoteChange: (note: string) => void
+  /** Төлөвийг солих боломжгүй (ж: ачилтын дотроос засах үед). */
+  statusLocked?: boolean
   className?: string
 }
 
@@ -21,6 +23,7 @@ export function OrderDetailsSection({
   onStatusChange,
   note,
   onNoteChange,
+  statusLocked = false,
   className = '',
 }: OrderDetailsSectionProps) {
   const noteId = useId()
@@ -37,6 +40,7 @@ export function OrderDetailsSection({
           options={ORDER_STATUS_CHOICES}
           onChange={onStatusChange}
           label={ORDER_DETAILS_TEXT.statusLabel}
+          disabled={statusLocked}
         />
       </div>
 
