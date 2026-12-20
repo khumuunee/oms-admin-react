@@ -9,13 +9,26 @@ import type {
   ShipmentMarketFilter,
   ShipmentOrderItemRow,
   ShipmentProductTotal,
+  ShipmentStatus,
+  ShipmentStatusFilter,
   ShipmentTotals,
   ShipmentView,
 } from '@/types/shipment'
 
 export const ALL_MARKETS = 'all'
 
-export const INITIAL_SHIPMENT_FILTERS: ShipmentFilterState = { market: ALL_MARKETS }
+export const SHIPMENT_STATUS_LABELS: Record<ShipmentStatus, string> = {
+  new: 'Шинэ',
+  'in-progress': 'Хүргэж байна',
+  delivered: 'Хүргэгдсэн',
+}
+
+export const SHIPMENT_STATUS_OPTIONS: Option<ShipmentStatusFilter>[] = [
+  { value: 'all', label: SHIPMENT_FILTER_TEXT.allStatuses },
+  ...(Object.keys(SHIPMENT_STATUS_LABELS) as ShipmentStatus[]).map((s) => ({ value: s, label: SHIPMENT_STATUS_LABELS[s] })),
+]
+
+export const INITIAL_SHIPMENT_FILTERS: ShipmentFilterState = { market: ALL_MARKETS, status: 'all' }
 
 /** Ачилтуудын захын нэрээс давхардалгүй сонголт үүсгэнэ ("Бүх зах" эхэндээ). */
 export function toMarketOptions(shipments: Shipment[]): Option<ShipmentMarketFilter>[] {
@@ -23,8 +36,10 @@ export function toMarketOptions(shipments: Shipment[]): Option<ShipmentMarketFil
   return [{ value: ALL_MARKETS, label: SHIPMENT_FILTER_TEXT.allMarkets }, ...markets.map((m) => ({ value: m, label: m }))]
 }
 
-export function filterShipments(shipments: Shipment[], { market }: ShipmentFilterState): Shipment[] {
-  return market === ALL_MARKETS ? shipments : shipments.filter((s) => s.market === market)
+export function filterShipments(shipments: Shipment[], { market, status }: ShipmentFilterState): Shipment[] {
+  return shipments.filter(
+    (s) => (market === ALL_MARKETS || s.market === market) && (status === 'all' || s.status === status),
+  )
 }
 
 export const shipmentCreatePath = '/shipments/new'

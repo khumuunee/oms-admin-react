@@ -11,17 +11,19 @@ export interface PageHeaderProps {
   /** Өгвөл зүүн талд буцах товч гарч, гарчиг голлоно (дэд хуудсанд). */
   backTo?: string
   backLabel?: string
+  /** Буцах линкээр дамжуулах router state (ж: жагсаалтад тодруулах id) */
+  backState?: unknown
   /** `backTo`-той хамт өгвөл гарчиг зүүн талдаа, доороо тайлбартай харагдана. */
   subtitle?: string
 }
 
-export function PageHeader({ title, badge, action, backTo, backLabel = 'Буцах', subtitle }: PageHeaderProps) {
+export function PageHeader({ title, badge, action, backTo, backLabel = 'Буцах', backState, subtitle }: PageHeaderProps) {
   if (backTo && subtitle) {
     return (
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-3">
           <div className="flex min-w-0 items-center gap-2">
-            <Link to={backTo} aria-label={backLabel} className={`${iconButtonClasses('ghost')} border border-slate-200`}>
+            <Link to={backTo} state={backState} aria-label={backLabel} className={`${iconButtonClasses('ghost')} border border-slate-200`}>
               <ArrowLeft size={18} aria-hidden="true" />
             </Link>
             <div className="flex min-w-0 flex-col">
@@ -39,7 +41,7 @@ export function PageHeader({ title, badge, action, backTo, backLabel = 'Буца
     return (
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-[40px_1fr_40px] items-center gap-2 px-4 py-3">
-          <Link to={backTo} aria-label={backLabel} className={iconButtonClasses('ghost')}>
+          <Link to={backTo} state={backState} aria-label={backLabel} className={iconButtonClasses('ghost')}>
             <ArrowLeft size={22} aria-hidden="true" />
           </Link>
           <h1 className="truncate text-center text-lg font-bold tracking-tight text-slate-900">{title}</h1>

@@ -16,6 +16,7 @@ import { countOrderBoxes } from '@/lib/orders'
 import { SHIPMENT_DELIVERY_TEXT as T, SHIPMENT_HANDOVER_TEXT, SHIPMENT_ORDER_TEXT } from '@/lib/shipmentMessages'
 import { countDeliveredOrders, filterShipmentOrders, shipmentListPath } from '@/lib/shipments'
 import type { Order } from '@/types/order'
+import type { ShipmentsLocationState } from '@/types/shipment'
 
 export default function ShipmentDeliveryPage() {
   const { id = '' } = useParams()
@@ -76,7 +77,13 @@ export default function ShipmentDeliveryPage() {
   }
 
   return (
-    <MainLayout header={<PageHeader title={T.title} backTo={shipmentListPath} backLabel={T.backLabel} />} bottomNav={null}>
+    <MainLayout header={<PageHeader
+          title={T.title}
+          backTo={shipmentListPath}
+          backLabel={T.backLabel}
+          // Жагсаалт руу буцахад энэ ачилт руу scroll хийж тодруулна.
+          backState={{ highlightId: id } satisfies ShipmentsLocationState}
+        />} bottomNav={null}>
       <div className="flex flex-col gap-4">{renderContent()}</div>
 
       <ShipmentHandoverDialog

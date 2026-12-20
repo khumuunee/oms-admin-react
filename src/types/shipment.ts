@@ -1,4 +1,9 @@
-export type ShipmentStatus = 'new' | 'delivered'
+/**
+ * - `new`         — нэг ч захиалга хүлээлцээгүй
+ * - `in-progress` — зарим захиалга хүлээлцсэн
+ * - `delivered`   — бүх захиалга хүлээлцсэн (засах боломжгүй)
+ */
+export type ShipmentStatus = 'new' | 'in-progress' | 'delivered'
 
 /** Ачилтын жагсаалт руу буцахдаа дамжуулах router state */
 export interface ShipmentsLocationState {
@@ -28,8 +33,11 @@ export interface Shipment {
 /** `all` эсвэл захын нэр */
 export type ShipmentMarketFilter = string
 
+export type ShipmentStatusFilter = 'all' | ShipmentStatus
+
 export interface ShipmentFilterState {
   market: ShipmentMarketFilter
+  status: ShipmentStatusFilter
 }
 
 /** Захиалга / ачилтын нийлбэр үзүүлэлт */

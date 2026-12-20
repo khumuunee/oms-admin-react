@@ -8,6 +8,8 @@ export interface FormPageLayoutProps {
   title: string
   backTo: string
   backLabel?: string
+  /** Буцах линкээр дамжуулах router state (ж: жагсаалтад тодруулах id) */
+  backState?: unknown
   /** Доод "Хадгалах" товчийг холбох `<form id>`. Өгөхгүй бол товч харагдахгүй. */
   formId?: string
   submitLabel: string
@@ -22,6 +24,7 @@ export function FormPageLayout({
   title,
   backTo,
   backLabel,
+  backState,
   formId,
   submitLabel,
   isSubmitting = false,
@@ -30,7 +33,7 @@ export function FormPageLayout({
 }: FormPageLayoutProps) {
   return (
     <MainLayout
-      header={<PageHeader title={title} backTo={backTo} backLabel={backLabel} />}
+      header={<PageHeader title={title} backTo={backTo} backLabel={backLabel} backState={backState} />}
       bottomNav={
         formId ? (
           <StickyActionBar>

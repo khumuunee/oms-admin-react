@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Price } from '@/components/atoms/Price'
+import { ShipmentStatusBadge } from '@/components/molecules/ShipmentStatusBadge'
 import { useHighlightScroll } from '@/hooks/useHighlightScroll'
 import { formatDateTime } from '@/lib/format'
 import { SHIPMENT_CARD_TEXT } from '@/lib/shipmentMessages'
@@ -27,7 +28,7 @@ export function ShipmentCard({
   className = '',
 }: ShipmentCardProps) {
   const ref = useHighlightScroll<HTMLElement>(isHighlighted)
-  const { code, createdAt, market, orderCount, productTypeCount, boxCount, totalAmount } = shipment
+  const { code, createdAt, market, status, orderCount, productTypeCount, boxCount, totalAmount } = shipment
 
   return (
     <article
@@ -45,7 +46,10 @@ export function ShipmentCard({
       </header>
 
       <div className="flex min-w-0 flex-col gap-1">
-        <h2 className="text-[15px] leading-snug font-semibold text-slate-900">{market}</h2>
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="min-w-0 truncate text-[15px] leading-snug font-semibold text-slate-900">{market}</h2>
+          <ShipmentStatusBadge status={status} />
+        </div>
         <p className="text-xs text-slate-500 tabular-nums">
           {orderCount} {SHIPMENT_CARD_TEXT.ordersUnit} • {productTypeCount} {SHIPMENT_CARD_TEXT.typesUnit}
         </p>

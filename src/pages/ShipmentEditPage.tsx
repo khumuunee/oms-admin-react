@@ -18,6 +18,9 @@ import type { Shipment, ShipmentsLocationState } from '@/types/shipment'
 
 const FORM_ID = 'edit-shipment-form'
 
+/** Жагсаалт руу буцахад энэ ачилт руу scroll хийж тодруулна. */
+const backStateFor = (id: string): ShipmentsLocationState => ({ highlightId: id })
+
 export default function ShipmentEditPage() {
   const { id = '' } = useParams()
   const { data: shipment, isPending } = useShipment(id)
@@ -25,7 +28,13 @@ export default function ShipmentEditPage() {
   if (shipment) return <ShipmentEditor key={shipment.id} shipment={shipment} />
 
   return (
-    <FormPageLayout title={T.title} backTo={shipmentListPath} backLabel={T.backLabel} submitLabel={T.submitLabel}>
+    <FormPageLayout
+      title={T.title}
+      backTo={shipmentListPath}
+      backLabel={T.backLabel}
+      backState={backStateFor(id)}
+      submitLabel={T.submitLabel}
+    >
       {isPending ? <StatusMessage>{T.loading}</StatusMessage> : <StatusMessage tone="error">{T.loadError}</StatusMessage>}
     </FormPageLayout>
   )
@@ -81,6 +90,7 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
       title={readOnly ? T.viewTitle : T.title}
       backTo={shipmentListPath}
       backLabel={T.backLabel}
+      backState={backStateFor(shipment.id)}
       formId={readOnly ? undefined : FORM_ID}
       submitLabel={updateShipment.isPending ? T.submittingLabel : T.submitLabel}
       isSubmitting={updateShipment.isPending}

@@ -10,7 +10,13 @@ import { MainLayout } from '@/components/templates/MainLayout'
 import { useShipmentFilters } from '@/hooks/useShipmentFilters'
 import { useShipments } from '@/hooks/useShipments'
 import { EMPTY_SHIPMENTS, SHIPMENT_PAGE_TEXT } from '@/lib/shipmentMessages'
-import { shipmentCreatePath, shipmentDeliveryPath, shipmentDetailPath, toMarketOptions } from '@/lib/shipments'
+import {
+  SHIPMENT_STATUS_OPTIONS,
+  shipmentCreatePath,
+  shipmentDeliveryPath,
+  shipmentDetailPath,
+  toMarketOptions,
+} from '@/lib/shipments'
 import { buttonClasses } from '@/lib/styles'
 import type { ShipmentsLocationState } from '@/types/shipment'
 
@@ -37,7 +43,7 @@ export default function ShipmentsPage() {
         />
       }
     >
-      <ShipmentFilters filters={filters} onChange={updateFilter} marketOptions={marketOptions} />
+      <ShipmentFilters filters={filters} onChange={updateFilter} marketOptions={marketOptions} statusOptions={SHIPMENT_STATUS_OPTIONS} />
 
       {isPending ? (
         <StatusMessage>{SHIPMENT_PAGE_TEXT.loading}</StatusMessage>

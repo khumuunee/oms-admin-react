@@ -32,7 +32,7 @@ const toShipment = ({ number, orderIds, ...rest }: ShipmentSeed, orders: Order[]
 
 const SEEDS: ShipmentSeed[] = [
   { number: 2409, market: 'Хархорин', createdAt: '2026-12-20T09:15:00+08:00', status: 'new', orderIds: ['o-2042'] },
-  { number: 2408, market: 'Нарантуул 1', createdAt: '2026-12-19T16:40:00+08:00', status: 'new', orderIds: ['o-2041'] },
+  { number: 2408, market: 'Нарантуул 1', createdAt: '2026-12-19T16:40:00+08:00', status: 'new', orderIds: ['o-2041', 'o-2040'] },
   { number: 2407, market: 'Дүнжингарав', createdAt: '2026-12-18T11:05:00+08:00', status: 'delivered', orderIds: ['o-2046'] },
   { number: 2406, market: 'Бөмбөгөр шинэ', createdAt: '2026-12-17T14:30:00+08:00', status: 'delivered', orderIds: ['o-2044'] },
 ]
@@ -137,7 +137,7 @@ export async function mockFetchShipmentOrders(id: string): Promise<Order[]> {
   return orderIds.flatMap((orderId) => orders.find((o) => o.id === orderId) ?? [])
 }
 
-/** Захиалгыг хүлээлцэнэ. Бүх захиалга хүлээлцэгдвэл ачилт "Хүргэгдсэн" болно. */
+/** Захиалгыг хүлээлцэнэ. Ачилт "Хүргэж байна", бүгд хүлээлцэгдвэл "Хүргэгдсэн" болно. */
 export async function mockHandOverShipmentOrder(shipmentId: string, orderId: string): Promise<Order> {
   await delay(200)
   failIfSaveError()
@@ -145,8 +145,7 @@ export async function mockHandOverShipmentOrder(shipmentId: string, orderId: str
   if (!shipment.orderIds.includes(orderId)) throw new Error('Захиалга энэ ачилтад ороогүй')
   const updated = await mockUpdateOrderStatus(orderId, 'handed-over')
   const orders = await mockFetchShipmentOrders(shipmentId)
-  if (orders.every((o) => o.status === 'handed-over')) {
-    shipmentsDb = shipmentsDb.map((s) => (s.id === shipmentId ? { ...s, status: 'delivered' } : s))
-  }
+  const status: ShipmentStatus = orders.every((o) => o.status === 'handed-over') ? 'delivered' : 'in-progress'
+  shipmentsDb = shipmentsDb.map((s) => (s.id === shipmentId ? { ...s, status } : s))
   return updated
 }

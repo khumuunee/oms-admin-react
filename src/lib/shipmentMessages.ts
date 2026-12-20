@@ -12,6 +12,8 @@ export const SHIPMENT_FILTER_TEXT = {
   sectionLabel: 'Захаар хайх',
   marketLabel: 'Зах сонгох',
   allMarkets: 'Бүх зах',
+  statusLabel: 'Ачилтын төлөв шүүлтүүр',
+  allStatuses: 'Бүгд',
 } as const
 
 export const SHIPMENT_CARD_TEXT = {
@@ -26,7 +28,7 @@ export const SHIPMENT_CARD_TEXT = {
 /** Шүүлтүүрт тохирох ачилт байхгүй үед */
 export const EMPTY_FILTERED_SHIPMENTS: EmptyStateContent = {
   title: 'Тохирох ачилт олдсонгүй',
-  description: 'Өөр зах сонгоод дахин шалгана уу.',
+  description: 'Өөр зах эсвэл төлөв сонгоод дахин шалгана уу.',
 }
 
 /** Огт ачилт үүсээгүй үед */
