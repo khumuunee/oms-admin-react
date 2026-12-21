@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Logo } from '@/components/atoms/Logo'
+import { brandSurfaceClasses } from '@/lib/styles'
 
 export interface AuthLayoutProps {
   /** Логоны доорх уриа */
@@ -15,7 +16,7 @@ export interface AuthLayoutProps {
 export function AuthLayout({ tagline, title, description, compact = false, children }: AuthLayoutProps) {
   return (
     <main
-      className={`flex min-h-dvh transition-[padding,gap] duration-250 ease-out motion-reduce:transition-none flex-col items-center justify-center bg-[#0e2745] bg-[radial-gradient(circle_at_50%_15%,rgb(37_99_235/0.35),transparent_60%)] px-4 font-sans text-slate-900 antialiased ${
+      className={`flex min-h-dvh transition-[padding,gap] duration-250 ease-out motion-reduce:transition-none flex-col items-center justify-center ${brandSurfaceClasses} px-4 font-sans text-slate-900 antialiased ${
         compact ? 'gap-3 pt-3 pb-74' : 'gap-6 py-8'
       }`}
     >

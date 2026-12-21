@@ -32,7 +32,7 @@ export const fieldToneClasses: Record<FieldTone, string> = {
   muted: 'bg-slate-100',
 }
 
-export type IconButtonVariant = 'ghost' | 'soft' | 'muted' | 'outline' | 'stepper' | 'danger'
+export type IconButtonVariant = 'ghost' | 'soft' | 'muted' | 'outline' | 'stepper' | 'danger' | 'onDark'
 /** `wide`: картын доод мөрийн намхан, өргөн үйлдлийн товч */
 export type IconButtonSize = 'md' | 'lg' | 'wide'
 
@@ -43,6 +43,8 @@ const iconVariantClasses: Record<IconButtonVariant, string> = {
   outline: 'border border-slate-600 bg-slate-100 text-slate-900 hover:bg-slate-200',
   stepper: 'border border-slate-200 bg-slate-100 text-slate-900 hover:bg-slate-200',
   danger: 'text-slate-500 hover:bg-red-100 hover:text-red-800',
+  /** Хар хөх (`brandSurfaceClasses`) дэвсгэр дээр */
+  onDark: 'bg-white/10 text-white hover:bg-white/20 focus-visible:ring-white!',
 }
 
 const iconSizeClasses: Record<IconButtonSize, string> = {
@@ -54,6 +56,10 @@ const iconSizeClasses: Record<IconButtonSize, string> = {
 /** Зөвхөн икон бүхий дөрвөлжин товч (button эсвэл Link-д). */
 export const iconButtonClasses = (variant: IconButtonVariant = 'ghost', size: IconButtonSize = 'md') =>
   `inline-flex shrink-0 items-center justify-center transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:cursor-not-allowed disabled:opacity-50 ${iconVariantClasses[variant]} ${iconSizeClasses[size]}`
+
+/** Логоны хар хөх дэвсгэр (нэвтрэх хуудас, хэрэглэгчийн цэсний толгой). */
+export const brandSurfaceClasses =
+  'bg-[#0e2745] bg-[radial-gradient(circle_at_50%_15%,rgb(37_99_235/0.35),transparent_60%)]'
 
 /** Цагаан карт (форм доторх бүлэг, тохиргооны мөр). */
 export const cardClasses = 'rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]'

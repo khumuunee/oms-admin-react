@@ -3,11 +3,13 @@ import { LogOut, UserRound, X } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Button } from '@/components/atoms/Button'
 import { IconButton } from '@/components/atoms/IconButton'
+import { Logo } from '@/components/atoms/Logo'
 import { ConfirmDialog } from '@/components/organisms/ConfirmDialog'
 import { Modal } from '@/components/organisms/Modal'
 import { useLogout, useSession } from '@/hooks/useAuth'
 import { USER_MENU_TEXT } from '@/lib/authMessages'
 import { formatPhone } from '@/lib/phone'
+import { brandSurfaceClasses } from '@/lib/styles'
 import { USER_MENU_ITEMS } from '@/lib/userMenu'
 import type { FromLocationState } from '@/types/auth'
 
@@ -29,14 +31,21 @@ export function UserMenu() {
 
       <Modal open={open} onClose={() => setOpen(false)} labelledBy="user-menu-name" placement="left">
         <div className="flex h-full flex-col">
-          <div className="flex items-start justify-between gap-2 border-b border-slate-200 p-4">
-            <div className="min-w-0">
-              <h2 id="user-menu-name" className="truncate text-base font-bold text-slate-900">
+          <div className={`relative flex shrink-0 flex-col items-center gap-4 px-4 pt-6 pb-5 text-center ${brandSurfaceClasses}`}>
+            <Logo className="w-16" />
+            <div className="w-full min-w-0">
+              <h2 id="user-menu-name" className="truncate text-base font-bold text-white">
                 {session.user.name}
               </h2>
-              <p className="text-sm text-slate-500">{formatPhone(session.user.phone)}</p>
+              <p className="text-sm text-blue-100">{formatPhone(session.user.phone)}</p>
             </div>
-            <IconButton icon={X} label={USER_MENU_TEXT.close} variant="muted" onClick={() => setOpen(false)} />
+            <IconButton
+              icon={X}
+              label={USER_MENU_TEXT.close}
+              variant="onDark"
+              onClick={() => setOpen(false)}
+              className="absolute top-3 right-3"
+            />
           </div>
 
           <nav aria-label={USER_MENU_TEXT.navLabel} className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-2">
