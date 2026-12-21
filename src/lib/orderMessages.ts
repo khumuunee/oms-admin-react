@@ -72,8 +72,18 @@ export const ORDER_CUSTOMER_TEXT = {
 export const ORDER_DETAILS_TEXT = {
   sectionLabel: 'Төлөв ба тэмдэглэл',
   statusLabel: 'Захиалгын төлөв',
+  paymentLabel: 'Төлбөрийн нөхцөл',
   noteLabel: 'Хүргэлтийн тэмдэглэл (заавал биш)',
   notePlaceholder: 'Жишээ: Агуулахын 2-р хаалгаар буулгана',
+} as const
+
+export const HANDOVER_PAYMENT_TEXT = {
+  title: 'Та төлбөрөө авсан уу?',
+  description: 'Энэ захиалга «Шууд төлөх» нөхцөлтэй байна.',
+  totalLabel: 'Нийт дүн',
+  paid: 'Тийм',
+  credit: 'Зээлээр болгох',
+  closeLabel: 'Хаах',
 } as const
 
 export const ORDER_ITEMS_TEXT = {

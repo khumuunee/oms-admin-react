@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { useOrderDraft } from '@/hooks/useOrderDraft'
 import { useUpdateOrder } from '@/hooks/useOrders'
 import { ORDER_NEXT_STEPS, draftToOrderInput, orderToDraftValues, toOrderLines } from '@/lib/orderForm'
+import { needsHandoverPayment } from '@/lib/orders'
 import type { Customer } from '@/types/customer'
-import type { Order, OrderNextStep } from '@/types/order'
+import type { HandoverPayment, Order, OrderNextStep } from '@/types/order'
 import type { Product } from '@/types/product'
 
 export interface UseOrderEditorOptions {
@@ -17,6 +19,8 @@ export interface UseOrderEditorOptions {
 export function useOrderEditor({ order, customers, products, onSaved }: UseOrderEditorOptions) {
   const updateOrder = useUpdateOrder()
   const draft = useOrderDraft(orderToDraftValues(order))
+  // Төлбөрийн асуултын хариуг хүлээж буй хадгалалт
+  const [pendingHandover, setPendingHandover] = useState<{ step?: OrderNextStep } | null>(null)
 
   // Хүлээлцсэн захиалгыг зөвхөн харна (засах бол эхлээд жагсаалтаас "Буцаах").
   const readOnly = order.status === 'handed-over'
@@ -26,14 +30,40 @@ export function useOrderEditor({ order, customers, products, onSaved }: UseOrder
   const lines = toOrderLines(draft.items, products, order.items)
   const nextStep = ORDER_NEXT_STEPS[order.status]
 
-  /** Формын өөрчлөлтийг хадгална; `step` өгвөл төлөвийг нь хамт шилжүүлнэ. */
-  const submit = (step?: OrderNextStep) => {
+  /**
+   * Формын өөрчлөлтийг хадгална; `step` өгвөл төлөвийг нь хамт шилжүүлнэ.
+   * «Шууд төлөх» захиалгыг хүлээлцэхэд эхлээд төлбөрийг асууна (`answerHandover`).
+   */
+  const submit = (step?: OrderNextStep, payment?: HandoverPayment) => {
     if (lines.length === 0) return
+    const status = step?.status ?? draft.status
+    const paymentStatus = payment ?? draft.paymentStatus
+    if (needsHandoverPayment(status, paymentStatus)) {
+      setPendingHandover({ step })
+      return
+    }
     updateOrder.mutate(
-      { id: order.id, input: draftToOrderInput({ note: draft.note, status: step?.status ?? draft.status }, customer.id, lines) },
+      { id: order.id, input: draftToOrderInput({ note: draft.note, status, paymentStatus }, customer.id, lines) },
       { onSuccess: (saved) => onSaved(saved, step) },
     )
   }
 
-  return { draft, readOnly, allCustomers, customer, lines, nextStep, submit, updateOrder }
+  const answerHandover = (payment: HandoverPayment) => {
+    setPendingHandover(null)
+    submit(pendingHandover?.step, payment)
+  }
+
+  return {
+    draft,
+    readOnly,
+    allCustomers,
+    customer,
+    lines,
+    nextStep,
+    submit,
+    updateOrder,
+    isHandoverPaymentOpen: pendingHandover !== null,
+    answerHandover,
+    cancelHandover: () => setPendingHandover(null),
+  }
 }

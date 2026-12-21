@@ -10,6 +10,8 @@ import NotFound from '@/pages/NotFound'
 import OrderCreatePage from '@/pages/OrderCreatePage'
 import OrderEditPage from '@/pages/OrderEditPage'
 import OrdersPage from '@/pages/OrdersPage'
+import PaymentDetailPage from '@/pages/PaymentDetailPage'
+import PaymentsPage from '@/pages/PaymentsPage'
 import ProductCreatePage from '@/pages/ProductCreatePage'
 import ProductEditPage from '@/pages/ProductEditPage'
 import ProductsPage from '@/pages/ProductsPage'
@@ -39,6 +41,8 @@ export const router = createBrowserRouter([
           { path: '/shipments/new', element: <ShipmentCreatePage /> },
           { path: '/shipments/:id', element: <ShipmentEditPage /> },
           { path: '/shipments/:id/orders', element: <ShipmentDeliveryPage /> },
+          { path: '/payments', element: <PaymentsPage /> },
+          { path: '/payments/:id', element: <PaymentDetailPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/profile/pin', element: <ChangePinPage /> },
           { path: '/privacy', element: <InfoPage content={PRIVACY_CONTENT} /> },

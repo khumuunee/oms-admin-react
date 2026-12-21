@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
+import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDialog'
 import { OrderFilters } from '@/components/organisms/OrderFilters'
 import { OrderList } from '@/components/organisms/OrderList'
 import { PageHeader } from '@/components/organisms/PageHeader'
@@ -9,9 +11,9 @@ import { useOrderFilters } from '@/hooks/useOrderFilters'
 import { useOrders, useUpdateOrderStatus } from '@/hooks/useOrders'
 import { useToast } from '@/hooks/useToast'
 import { ORDER_PAGE_TEXT } from '@/lib/orderMessages'
-import { ORDER_STATUS_OPTIONS } from '@/lib/orders'
+import { calcOrderTotal, needsHandoverPayment, ORDER_STATUS_OPTIONS } from '@/lib/orders'
 import { buttonClasses } from '@/lib/styles'
-import type { OrdersLocationState, OrderStatus } from '@/types/order'
+import type { HandoverPayment, OrdersLocationState, OrderStatus } from '@/types/order'
 
 const orderDetailPath = (id: string) => `/orders/${id}`
 
@@ -24,8 +26,18 @@ export default function OrdersPage() {
   const { state } = useLocation()
   const highlightId = (state as OrdersLocationState | null)?.highlightId
 
-  const changeStatus = (id: string, status: OrderStatus) => {
-    updateStatus.mutateAsync({ id, status }).catch(() => toast.error(ORDER_PAGE_TEXT.statusError))
+  // Хүлээлцэхийн өмнө төлбөрийг нь асууж буй захиалга
+  const [handoverOrderId, setHandoverOrderId] = useState<string | null>(null)
+  const handoverOrder = orders.find((o) => o.id === handoverOrderId)
+
+  const changeStatus = (id: string, status: OrderStatus, payment?: HandoverPayment) => {
+    const order = orders.find((o) => o.id === id)
+    if (!payment && order && needsHandoverPayment(status, order.paymentStatus)) {
+      setHandoverOrderId(id)
+      return
+    }
+    setHandoverOrderId(null)
+    updateStatus.mutateAsync({ id, status, payment }).catch(() => toast.error(ORDER_PAGE_TEXT.statusError))
   }
 
   return (
@@ -60,6 +72,18 @@ export default function OrdersPage() {
           updatingId={updateStatus.isPending ? updateStatus.variables.id : undefined}
         />
       )}
+
+      <HandoverPaymentDialog
+        summary={
+          handoverOrder && {
+            code: handoverOrder.code,
+            customer: handoverOrder.customer,
+            totalAmount: calcOrderTotal(handoverOrder.items),
+          }
+        }
+        onAnswer={(payment) => handoverOrder && changeStatus(handoverOrder.id, 'handed-over', payment)}
+        onClose={() => setHandoverOrderId(null)}
+      />
     </MainLayout>
   )
 }

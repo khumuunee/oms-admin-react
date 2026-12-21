@@ -11,7 +11,7 @@ import type {
 } from '@/types/order'
 import type { Product } from '@/types/product'
 
-export const EMPTY_ORDER_DRAFT: OrderDraftValues = { customerId: '', status: 'new', note: '', items: [] }
+export const EMPTY_ORDER_DRAFT: OrderDraftValues = { customerId: '', status: 'new', paymentStatus: 'direct', note: '', items: [] }
 
 /** Засах хуудасны доод товчоор хийх дараагийн алхам. Хүлээлцсэн захиалгад байхгүй. */
 export const ORDER_NEXT_STEPS: Partial<Record<OrderStatus, OrderNextStep>> = {
@@ -19,10 +19,11 @@ export const ORDER_NEXT_STEPS: Partial<Record<OrderStatus, OrderNextStep>> = {
   confirmed: { status: 'handed-over', label: ORDER_CARD_TEXT.handOver, success: 'Захиалга амжилттай хүлээлцлээ' },
 }
 
-export function orderToDraftValues({ customer, status, note = '', items }: Order): OrderDraftValues {
+export function orderToDraftValues({ customer, status, paymentStatus, note = '', items }: Order): OrderDraftValues {
   return {
     customerId: customer.id,
     status,
+    paymentStatus,
     note,
     items: items.map(({ productId, quantity }) => ({ productId, quantity })),
   }
@@ -55,13 +56,14 @@ export function toOrderLines(
 }
 
 export function draftToOrderInput(
-  { status, note }: Pick<OrderDraftValues, 'status' | 'note'>,
+  { status, paymentStatus, note }: Pick<OrderDraftValues, 'status' | 'paymentStatus' | 'note'>,
   customerId: string,
   lines: OrderLine[],
 ): OrderInput {
   return {
     customerId,
     status,
+    paymentStatus,
     note: note.trim() || undefined,
     items: lines.map(({ productId, quantity }) => ({ productId, quantity })),
   }

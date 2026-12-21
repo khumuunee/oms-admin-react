@@ -2,6 +2,20 @@ import type { Customer } from '@/types/customer'
 
 export type OrderStatus = 'new' | 'confirmed' | 'handed-over'
 
+/**
+ * - `direct`        — шууд төлнө, мөнгийг хараахан аваагүй
+ * - `paid`          — төлбөрийг авсан
+ * - `credit`        — зээлээр авсан, төлөгдөөгүй
+ * - `credit-closed` — зээлийн төлбөрийн хүсэлт батлагдсан (зөвхөн «Төлбөр» хэсгээс тавигдана)
+ */
+export type OrderPaymentStatus = 'direct' | 'paid' | 'credit' | 'credit-closed'
+
+/** Формоос сонгож болох төлбөрийн нөхцөл */
+export type OrderPaymentChoice = Exclude<OrderPaymentStatus, 'credit-closed'>
+
+/** «Шууд төлөх» захиалгыг хүлээлцэх үед өгөх хариулт */
+export type HandoverPayment = Extract<OrderPaymentStatus, 'paid' | 'credit'>
+
 export interface OrderItem {
   productId: string
   name: string
@@ -18,6 +32,7 @@ export interface Order {
   /** ISO 8601 */
   createdAt: string
   status: OrderStatus
+  paymentStatus: OrderPaymentStatus
   customer: Customer
   items: OrderItem[]
   /** Хүргэлтийн тэмдэглэл */
@@ -58,6 +73,7 @@ export interface OrderLine extends OrderItem {
 export interface OrderDraftValues {
   customerId: string
   status: OrderStatus
+  paymentStatus: OrderPaymentStatus
   note: string
   items: OrderItemInput[]
 }
@@ -66,6 +82,7 @@ export interface OrderDraftValues {
 export interface OrderInput {
   customerId: string
   status: OrderStatus
+  paymentStatus: OrderPaymentStatus
   note?: string
   items: OrderItemInput[]
 }

@@ -10,7 +10,7 @@ import { calcShipmentTotals } from '@/lib/shipments'
 import { MOCK_CUSTOMERS } from '@/services/mock/customers.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
 import { MOCK_ORDERS, mockFetchOrders, mockUpdateOrderStatus } from '@/services/mock/orders.mock'
-import type { Order } from '@/types/order'
+import type { HandoverPayment, Order } from '@/types/order'
 import type { Shipment, ShipmentInput, ShipmentStatus, ShipmentUpdateInput } from '@/types/shipment'
 
 interface ShipmentSeed {
@@ -138,12 +138,16 @@ export async function mockFetchShipmentOrders(id: string): Promise<Order[]> {
 }
 
 /** Захиалгыг хүлээлцэнэ. Ачилт "Хүргэж байна", бүгд хүлээлцэгдвэл "Хүргэгдсэн" болно. */
-export async function mockHandOverShipmentOrder(shipmentId: string, orderId: string): Promise<Order> {
+export async function mockHandOverShipmentOrder(
+  shipmentId: string,
+  orderId: string,
+  payment?: HandoverPayment,
+): Promise<Order> {
   await delay(200)
   failIfSaveError()
   const shipment = findShipment(shipmentId)
   if (!shipment.orderIds.includes(orderId)) throw new Error('Захиалга энэ ачилтад ороогүй')
-  const updated = await mockUpdateOrderStatus(orderId, 'handed-over')
+  const updated = await mockUpdateOrderStatus(orderId, 'handed-over', payment)
   const orders = await mockFetchShipmentOrders(shipmentId)
   const status: ShipmentStatus = orders.every((o) => o.status === 'handed-over') ? 'delivered' : 'in-progress'
   shipmentsDb = shipmentsDb.map((s) => (s.id === shipmentId ? { ...s, status } : s))

@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { AlertDialog } from '@/components/organisms/AlertDialog'
+import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDialog'
 import { OrderForm } from '@/components/organisms/OrderForm'
 import { OrderSummaryBar } from '@/components/organisms/OrderSummaryBar'
 import { OrderFormLayout } from '@/components/templates/OrderFormLayout'
@@ -11,6 +12,7 @@ import { useProducts } from '@/hooks/useProducts'
 import { useToast } from '@/hooks/useToast'
 import { formatDateTime } from '@/lib/format'
 import { EDIT_ORDER_TEXT } from '@/lib/orderMessages'
+import { calcOrderTotal } from '@/lib/orders'
 import type { Customer } from '@/types/customer'
 import type { Order, OrdersLocationState } from '@/types/order'
 import type { Product } from '@/types/product'
@@ -52,7 +54,19 @@ interface OrderEditorProps {
 function OrderEditor({ order, customers, products }: OrderEditorProps) {
   const navigate = useNavigate()
   const toast = useToast()
-  const { draft, readOnly, allCustomers, customer, lines, nextStep, submit, updateOrder } = useOrderEditor({
+  const {
+    draft,
+    readOnly,
+    allCustomers,
+    customer,
+    lines,
+    nextStep,
+    submit,
+    updateOrder,
+    isHandoverPaymentOpen,
+    answerHandover,
+    cancelHandover,
+  } = useOrderEditor({
     order,
     customers,
     products,
@@ -88,6 +102,12 @@ function OrderEditor({ order, customers, products }: OrderEditorProps) {
         orderCode={order.code}
         readOnly={readOnly}
         className={nextStep && 'pb-6'} // хоёр мөр болсон доод хэсэгт сүүлийн товч халхлагдахгүй
+      />
+
+      <HandoverPaymentDialog
+        summary={isHandoverPaymentOpen ? { code: order.code, customer, totalAmount: calcOrderTotal(lines) } : undefined}
+        onAnswer={answerHandover}
+        onClose={cancelHandover}
       />
 
       <AlertDialog

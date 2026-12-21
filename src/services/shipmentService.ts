@@ -1,4 +1,4 @@
-import type { Order } from '@/types/order'
+import type { HandoverPayment, Order } from '@/types/order'
 import type { Shipment, ShipmentInput, ShipmentUpdateInput } from '@/types/shipment'
 // TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
 import {
@@ -41,6 +41,10 @@ export function getShipmentOrders(id: string): Promise<Order[]> {
   return mockFetchShipmentOrders(id) // → GET /shipments/:id/orders
 }
 
-export function handOverShipmentOrder(shipmentId: string, orderId: string): Promise<Order> {
-  return mockHandOverShipmentOrder(shipmentId, orderId) // → POST /shipments/:id/orders/:orderId/hand-over
+export function handOverShipmentOrder(
+  shipmentId: string,
+  orderId: string,
+  payment?: HandoverPayment,
+): Promise<Order> {
+  return mockHandOverShipmentOrder(shipmentId, orderId, payment) // → POST /shipments/:id/orders/:orderId/hand-over { paymentStatus? }
 }

@@ -1,7 +1,15 @@
 import { getCustomerLabel } from '@/lib/customers'
 import { formatDateTime, toDigits } from '@/lib/format'
 import type { Option } from '@/types/common'
-import type { Order, OrderFilterState, OrderItem, OrderStatus, OrderStatusFilter } from '@/types/order'
+import type {
+  Order,
+  OrderFilterState,
+  OrderItem,
+  OrderPaymentChoice,
+  OrderPaymentStatus,
+  OrderStatus,
+  OrderStatusFilter,
+} from '@/types/order'
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   new: 'Шинэ',
@@ -20,6 +28,24 @@ export const ORDER_STATUS_OPTIONS: Option<OrderStatusFilter>[] = [
   { value: 'all', label: 'Бүгд' },
   ...ORDER_STATUS_CHOICES,
 ]
+
+export const ORDER_PAYMENT_LABELS: Record<OrderPaymentStatus, string> = {
+  direct: 'Шууд төлөх',
+  paid: 'Төлбөр төлөгдсөн',
+  credit: 'Зээлээр авсан',
+  'credit-closed': 'Зээл хаагдсан',
+}
+
+/** Захиалгын формд сонгох төлбөрийн нөхцөл */
+export const ORDER_PAYMENT_CHOICES: Option<OrderPaymentChoice>[] = [
+  { value: 'direct', label: ORDER_PAYMENT_LABELS.direct },
+  { value: 'paid', label: ORDER_PAYMENT_LABELS.paid },
+  { value: 'credit', label: 'Зээлээр авах' },
+]
+
+/** «Шууд төлөх» захиалгыг хүлээлцэхийн өмнө мөнгөө авсан эсэхийг асууна. */
+export const needsHandoverPayment = (status: OrderStatus, paymentStatus: OrderPaymentStatus) =>
+  status === 'handed-over' && paymentStatus === 'direct'
 
 export const MIN_ITEM_QUANTITY = 1
 export const MAX_ITEM_QUANTITY = 999

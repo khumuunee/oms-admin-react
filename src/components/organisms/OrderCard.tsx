@@ -1,5 +1,6 @@
 import { LabeledTotal } from '@/components/molecules/LabeledTotal'
 import { OrderActions } from '@/components/molecules/OrderActions'
+import { OrderPaymentBadge } from '@/components/molecules/OrderPaymentBadge'
 import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
 import { useHighlightScroll } from '@/hooks/useHighlightScroll'
 import { getCustomerLabel } from '@/lib/customers'
@@ -28,7 +29,7 @@ export function OrderCard({
   onHighlightEnd,
   className = '',
 }: OrderCardProps) {
-  const { id, code, createdAt, status, customer, items } = order
+  const { id, code, createdAt, status, paymentStatus, customer, items } = order
   const ref = useHighlightScroll<HTMLElement>(isHighlighted)
 
   return (
@@ -39,14 +40,17 @@ export function OrderCard({
         isHighlighted ? 'animate-card-highlight' : ''
       } ${className}`}
     >
-      <header className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2 text-xs tabular-nums">
+      <header className="flex items-start justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2 pt-1 text-xs tabular-nums">
           <span className="font-mono font-medium text-slate-900">#{code}</span>
           <time dateTime={createdAt} className="text-slate-500">
             {formatDateTime(createdAt)}
           </time>
         </div>
-        <OrderStatusBadge status={status} />
+        <div className="flex shrink-0 flex-col items-end gap-1">
+          <OrderStatusBadge status={status} />
+          <OrderPaymentBadge status={paymentStatus} />
+        </div>
       </header>
 
       <div className="flex flex-col gap-1">

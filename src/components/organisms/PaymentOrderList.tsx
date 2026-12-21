@@ -1,0 +1,37 @@
+import { Price } from '@/components/atoms/Price'
+import { formatDateTime } from '@/lib/format'
+import { PAYMENT_DETAIL_TEXT as T } from '@/lib/paymentMessages'
+import type { PaymentOrder } from '@/types/payment'
+
+export interface PaymentOrderListProps {
+  orders: PaymentOrder[]
+  className?: string
+}
+
+/** Төлбөрийн хүсэлтэд багтсан захиалгууд. */
+export function PaymentOrderList({ orders, className = '' }: PaymentOrderListProps) {
+  return (
+    <section aria-label={T.ordersTitle} className={`flex flex-col gap-2 ${className}`}>
+      <h2 className="text-sm font-semibold text-slate-900">{T.ordersTitle}</h2>
+      <ul className="flex flex-col gap-2">
+        {orders.map(({ orderId, code, createdAt, boxCount, productTypeCount, amount }) => (
+          <li
+            key={orderId}
+            className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-[0_1px_2px_rgba(15,23,42,0.04)]"
+          >
+            <div className="flex min-w-0 flex-col gap-1 text-xs text-slate-500 tabular-nums">
+              <span className="flex flex-wrap items-center gap-x-2">
+                <span className="font-mono font-medium text-slate-900">#{code}</span>
+                <time dateTime={createdAt}>{formatDateTime(createdAt)}</time>
+              </span>
+              <span>
+                {boxCount} {T.boxesUnit} • {productTypeCount} {T.typesUnit}
+              </span>
+            </div>
+            <Price amount={amount} className="shrink-0 text-[15px] leading-5 font-semibold text-slate-900" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}

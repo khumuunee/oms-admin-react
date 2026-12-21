@@ -8,10 +8,18 @@
  *  - `?mock=save-error`   — захиалга үүсгэх / засах API алдаа буцаана
  *  - `?mock=status-error` — төлөв өөрчлөх API алдаа буцаана
  */
+import { needsHandoverPayment } from '@/lib/orders'
 import { MOCK_CUSTOMERS } from '@/services/mock/customers.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
 import { mockFetchProducts } from '@/services/mock/products.mock'
-import type { Order, OrderInput, OrderItem, OrderStatus } from '@/types/order'
+import type {
+  HandoverPayment,
+  Order,
+  OrderInput,
+  OrderItem,
+  OrderPaymentStatus,
+  OrderStatus,
+} from '@/types/order'
 
 const aaruul = { productId: 'p-001', name: 'Хатаасан ааруул 500гр', boxPrice: 180_000 }
 const rashaan = { productId: 'p-002', name: 'Сэлэнгэ рашаан 1.5л', boxPrice: 24_000 }
@@ -24,6 +32,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2048',
     createdAt: '2026-12-15T09:42:00+08:00',
     status: 'new',
+    paymentStatus: 'direct',
     customer: MOCK_CUSTOMERS[0],
     items: [
       { ...aaruul, quantity: 3 },
@@ -35,6 +44,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2047',
     createdAt: '2026-12-15T08:55:00+08:00',
     status: 'new',
+    paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[1],
     items: [
       { ...cleaner, quantity: 6 },
@@ -46,6 +56,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2046',
     createdAt: '2026-12-14T17:15:00+08:00',
     status: 'handed-over',
+    paymentStatus: 'paid',
     customer: MOCK_CUSTOMERS[2],
     items: [{ ...aaruul, quantity: 4 }],
   },
@@ -54,6 +65,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2045',
     createdAt: '2026-12-14T14:20:00+08:00',
     status: 'confirmed',
+    paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[3],
     items: [
       { ...rashaan, quantity: 10 },
@@ -65,6 +77,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2044',
     createdAt: '2026-12-12T11:05:00+08:00',
     status: 'handed-over',
+    paymentStatus: 'credit-closed',
     customer: MOCK_CUSTOMERS[4],
     items: [
       { ...chocolate, quantity: 2 },
@@ -76,6 +89,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2043',
     createdAt: '2026-12-11T16:30:00+08:00',
     status: 'confirmed',
+    paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[9],
     items: [
       { ...aaruul, quantity: 2 },
@@ -88,6 +102,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2042',
     createdAt: '2026-12-11T10:10:00+08:00',
     status: 'confirmed',
+    paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[3],
     items: [{ ...chocolate, quantity: 5 }],
   },
@@ -96,6 +111,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2041',
     createdAt: '2026-12-10T15:45:00+08:00',
     status: 'confirmed',
+    paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[5],
     items: [
       { ...aaruul, quantity: 3 },
@@ -107,6 +123,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2040',
     createdAt: '2026-12-10T09:20:00+08:00',
     status: 'confirmed',
+    paymentStatus: 'direct',
     customer: MOCK_CUSTOMERS[6],
     items: [
       { ...cleaner, quantity: 4 },
@@ -118,6 +135,7 @@ export const MOCK_ORDERS: Order[] = [
     code: 'Z-2039',
     createdAt: '2026-12-09T13:00:00+08:00',
     status: 'confirmed',
+    paymentStatus: 'direct',
     customer: MOCK_CUSTOMERS[7],
     items: [
       { ...chocolate, quantity: 2 },
@@ -145,12 +163,37 @@ export async function mockFetchOrder(id: string): Promise<Order> {
   return order
 }
 
-export async function mockUpdateOrderStatus(id: string, status: OrderStatus): Promise<Order> {
+/**
+ * Хадгалах төлбөрийн төлөв. Хаагдсан зээл өөрчлөгдөхгүй, зээлийг зөвхөн төлбөрийн хүсэлт хаана,
+ * «Шууд төлөх» захиалга төлбөрийн хариултгүйгээр хүлээлцэгдэхгүй.
+ */
+function resolvePaymentStatus(
+  status: OrderStatus,
+  requested: OrderPaymentStatus,
+  current?: OrderPaymentStatus,
+): OrderPaymentStatus {
+  if (current === 'credit-closed') return current
+  if (requested === 'credit-closed') throw new Error('Зээлийг зөвхөн төлбөрийн хүсэлтээр хаана')
+  if (needsHandoverPayment(status, requested)) throw new Error('Төлбөр авсан эсэхийг сонгоогүй байна')
+  return requested
+}
+
+/** Төлбөрийн хүсэлт батлагдахад доторх зээлийн захиалгуудыг хаана. */
+export function mockCloseOrderCredits(ids: string[]): void {
+  db = db.map((o) => (ids.includes(o.id) && o.paymentStatus === 'credit' ? { ...o, paymentStatus: 'credit-closed' } : o))
+}
+
+export async function mockUpdateOrderStatus(
+  id: string,
+  status: OrderStatus,
+  payment?: HandoverPayment,
+): Promise<Order> {
   await delay(150)
   if (hasMockFlag('status-error')) throw new Error('Mock: төлөв өөрчлөхөд алдаа')
   const order = db.find((o) => o.id === id)
   if (!order) throw new Error(`Захиалга олдсонгүй: ${id}`)
-  const updated: Order = { ...order, status }
+  const paymentStatus = resolvePaymentStatus(status, payment ?? order.paymentStatus, order.paymentStatus)
+  const updated: Order = { ...order, status, paymentStatus }
   db = db.map((o) => (o.id === id ? updated : o))
   return updated
 }
@@ -174,7 +217,7 @@ async function resolveItems(items: OrderInput['items'], originalItems: OrderItem
 
 export async function mockUpdateOrder(
   id: string,
-  { customerId, status, note, items }: OrderInput,
+  { customerId, status, paymentStatus, note, items }: OrderInput,
 ): Promise<Order> {
   await delay(250)
   if (hasMockFlag('save-error')) throw new Error('Mock: захиалга засахад алдаа')
@@ -183,12 +226,19 @@ export async function mockUpdateOrder(
   const customer = MOCK_CUSTOMERS.find((c) => c.id === customerId)
   if (!customer) throw new Error(`Харилцагч олдсонгүй: ${customerId}`)
 
-  const updated: Order = { ...order, customer, status, note, items: await resolveItems(items, order.items) }
+  const updated: Order = {
+    ...order,
+    customer,
+    status,
+    paymentStatus: resolvePaymentStatus(status, paymentStatus, order.paymentStatus),
+    note,
+    items: await resolveItems(items, order.items),
+  }
   db = db.map((o) => (o.id === id ? updated : o))
   return updated
 }
 
-export async function mockCreateOrder({ customerId, status, note, items }: OrderInput): Promise<Order> {
+export async function mockCreateOrder({ customerId, status, paymentStatus, note, items }: OrderInput): Promise<Order> {
   await delay(250)
   if (hasMockFlag('save-error')) throw new Error('Mock: захиалга үүсгэхэд алдаа')
   const customer = MOCK_CUSTOMERS.find((c) => c.id === customerId)
@@ -202,6 +252,7 @@ export async function mockCreateOrder({ customerId, status, note, items }: Order
     code: `Z-${number}`,
     createdAt: new Date().toISOString(),
     status,
+    paymentStatus: resolvePaymentStatus(status, paymentStatus),
     customer,
     items: orderItems,
     note,

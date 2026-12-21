@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { AlertDialog } from '@/components/organisms/AlertDialog'
+import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDialog'
 import { OrderForm } from '@/components/organisms/OrderForm'
 import { OrderSummaryBar } from '@/components/organisms/OrderSummaryBar'
 import { OrderFormLayout } from '@/components/templates/OrderFormLayout'
@@ -11,7 +13,8 @@ import { useProducts } from '@/hooks/useProducts'
 import { useToast } from '@/hooks/useToast'
 import { draftToOrderInput, toOrderLines } from '@/lib/orderForm'
 import { CREATE_ORDER_TEXT } from '@/lib/orderMessages'
-import type { OrdersLocationState } from '@/types/order'
+import { calcOrderTotal, needsHandoverPayment } from '@/lib/orders'
+import type { HandoverPayment, OrdersLocationState } from '@/types/order'
 
 const LIST_PATH = '/orders'
 
@@ -23,6 +26,7 @@ export default function OrderCreatePage() {
   const { data: orderCode } = useNextOrderCode()
   const createOrder = useCreateOrder()
   const draft = useOrderDraft()
+  const [isHandoverPaymentOpen, setIsHandoverPaymentOpen] = useState(false)
 
   const customers = customersQuery.data ?? []
   const products = productsQuery.data ?? []
@@ -31,9 +35,16 @@ export default function OrderCreatePage() {
   const isReady = !isPending && productsQuery.data !== undefined && customer !== undefined
   const lines = toOrderLines(draft.items, products)
 
-  const submit = () => {
+  /** «Шууд төлөх» захиалгыг «Хүлээлцсэн» төлөвтэй үүсгэхэд эхлээд төлбөрийг асууна. */
+  const submit = (payment?: HandoverPayment) => {
     if (!customer || lines.length === 0) return
-    createOrder.mutate(draftToOrderInput(draft, customer.id, lines), {
+    const paymentStatus = payment ?? draft.paymentStatus
+    if (needsHandoverPayment(draft.status, paymentStatus)) {
+      setIsHandoverPaymentOpen(true)
+      return
+    }
+    setIsHandoverPaymentOpen(false)
+    createOrder.mutate(draftToOrderInput({ ...draft, paymentStatus }, customer.id, lines), {
       onSuccess: (order) => {
         toast.success(CREATE_ORDER_TEXT.success)
         navigate(LIST_PATH, { state: { highlightId: order.id } satisfies OrdersLocationState })
@@ -53,7 +64,7 @@ export default function OrderCreatePage() {
           <OrderSummaryBar
             lines={lines}
             submitLabel={createOrder.isPending ? CREATE_ORDER_TEXT.submittingLabel : CREATE_ORDER_TEXT.submitLabel}
-            onSubmit={submit}
+            onSubmit={() => submit()}
             disabled={lines.length === 0 || createOrder.isPending}
           />
         )
@@ -73,6 +84,14 @@ export default function OrderCreatePage() {
           orderCode={orderCode}
         />
       )}
+
+      <HandoverPaymentDialog
+        summary={
+          isHandoverPaymentOpen && customer ? { code: orderCode, customer, totalAmount: calcOrderTotal(lines) } : undefined
+        }
+        onAnswer={submit}
+        onClose={() => setIsHandoverPaymentOpen(false)}
+      />
 
       <AlertDialog
         open={createOrder.isError}

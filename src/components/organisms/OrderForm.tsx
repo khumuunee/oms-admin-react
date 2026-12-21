@@ -53,6 +53,8 @@ export function OrderForm({
         <OrderDetailsSection
           status={draft.status}
           onStatusChange={draft.setStatus}
+          paymentStatus={draft.paymentStatus}
+          onPaymentStatusChange={draft.setPaymentStatus}
           note={draft.note}
           onNoteChange={draft.setNote}
           statusLocked={lockStatus}

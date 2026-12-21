@@ -4,6 +4,7 @@ import { FormField } from '@/components/molecules/FormField'
 import { SearchBar } from '@/components/molecules/SearchBar'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { AlertDialog } from '@/components/organisms/AlertDialog'
+import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDialog'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { ShipmentDeliveryOrderList } from '@/components/organisms/ShipmentDeliveryOrderList'
 import { ShipmentDeliverySummary } from '@/components/organisms/ShipmentDeliverySummary'
@@ -12,10 +13,10 @@ import { MainLayout } from '@/components/templates/MainLayout'
 import { useProducts } from '@/hooks/useProducts'
 import { useHandOverShipmentOrder, useShipment, useShipmentOrders } from '@/hooks/useShipments'
 import { useToast } from '@/hooks/useToast'
-import { countOrderBoxes } from '@/lib/orders'
+import { calcOrderTotal, countOrderBoxes, needsHandoverPayment } from '@/lib/orders'
 import { SHIPMENT_DELIVERY_TEXT as T, SHIPMENT_HANDOVER_TEXT, SHIPMENT_ORDER_TEXT } from '@/lib/shipmentMessages'
 import { countDeliveredOrders, filterShipmentOrders, shipmentListPath } from '@/lib/shipments'
-import type { Order } from '@/types/order'
+import type { HandoverPayment, Order } from '@/types/order'
 import type { ShipmentsLocationState } from '@/types/shipment'
 
 export default function ShipmentDeliveryPage() {
@@ -28,6 +29,7 @@ export default function ShipmentDeliveryPage() {
   const [search, setSearch] = useState('')
   // Захиалгыг id-аар хадгалж, хүлээлцсэний дараа шинэ төлөвийг cache-ээс авна.
   const [openOrderId, setOpenOrderId] = useState<string | null>(null)
+  const [isPaymentOpen, setIsPaymentOpen] = useState(false)
   // Хүлээлцсэн захиалга руу scroll хийж түр тодруулна.
   const [highlightOrderId, setHighlightOrderId] = useState<string>()
 
@@ -35,9 +37,14 @@ export default function ShipmentDeliveryPage() {
   const orders = ordersQuery.data ?? []
   const openOrder = orders.find((o) => o.id === openOrderId) ?? null
 
-  const handleHandOver = (order: Order) => {
+  const handleHandOver = (order: Order, payment?: HandoverPayment) => {
+    if (!payment && needsHandoverPayment('handed-over', order.paymentStatus)) {
+      setIsPaymentOpen(true)
+      return
+    }
+    setIsPaymentOpen(false)
     handOver.mutate(
-      { shipmentId: id, orderId: order.id },
+      { shipmentId: id, orderId: order.id, payment },
       {
         onSuccess: () => {
           setOpenOrderId(null)
@@ -92,6 +99,16 @@ export default function ShipmentDeliveryPage() {
         isHandingOver={handOver.isPending}
         onHandOver={handleHandOver}
         onClose={() => setOpenOrderId(null)}
+      />
+
+      <HandoverPaymentDialog
+        summary={
+          isPaymentOpen && openOrder
+            ? { code: openOrder.code, customer: openOrder.customer, totalAmount: calcOrderTotal(openOrder.items) }
+            : undefined
+        }
+        onAnswer={(payment) => openOrder && handleHandOver(openOrder, payment)}
+        onClose={() => setIsPaymentOpen(false)}
       />
 
       <AlertDialog

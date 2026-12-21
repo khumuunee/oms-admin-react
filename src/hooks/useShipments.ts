@@ -10,6 +10,7 @@ import {
   handOverShipmentOrder,
   updateShipment,
 } from '@/services/shipmentService'
+import type { HandoverPayment } from '@/types/order'
 import type { ShipmentInput, ShipmentUpdateInput } from '@/types/shipment'
 
 export const shipmentKeys = {
@@ -80,13 +81,16 @@ export function useShipmentOrders(id: string) {
 interface HandOverOrderVars {
   shipmentId: string
   orderId: string
+  /** «Шууд төлөх» захиалгад заавал */
+  payment?: HandoverPayment
 }
 
 /** Амжилттай бол ачилт болон захиалгын cache-ийг дахин ачаална. */
 export function useHandOverShipmentOrder() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ shipmentId, orderId }: HandOverOrderVars) => handOverShipmentOrder(shipmentId, orderId),
+    mutationFn: ({ shipmentId, orderId, payment }: HandOverOrderVars) =>
+      handOverShipmentOrder(shipmentId, orderId, payment),
     onSuccess: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: shipmentKeys.all }),

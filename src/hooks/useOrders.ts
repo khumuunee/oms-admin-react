@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
 import { createOrder, getNextOrderCode, getOrder, getOrders, updateOrder, updateOrderStatus } from '@/services/orderService'
-import type { Order, OrderInput, OrderStatus } from '@/types/order'
+import type { HandoverPayment, Order, OrderInput, OrderStatus } from '@/types/order'
 
 export const orderKeys = {
   all: ['orders'] as const,
@@ -32,6 +32,8 @@ function syncOrderInList(queryClient: QueryClient, order: Order) {
 interface UpdateOrderStatusVars {
   id: string
   status: OrderStatus
+  /** «Шууд төлөх» захиалгыг хүлээлцэх үед заавал */
+  payment?: HandoverPayment
 }
 
 /**
@@ -41,7 +43,7 @@ interface UpdateOrderStatusVars {
 export function useUpdateOrderStatus() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ id, status }: UpdateOrderStatusVars) => updateOrderStatus(id, status),
+    mutationFn: ({ id, status, payment }: UpdateOrderStatusVars) => updateOrderStatus(id, status, payment),
     onSuccess: (order) => syncOrderInList(queryClient, order),
   })
 }
