@@ -1,9 +1,9 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState } from 'react'
 import { Button } from '@/components/atoms/Button'
 import { FieldError } from '@/components/molecules/FieldError'
 import { PinInput } from '@/components/molecules/PinInput'
+import { NumPad } from '@/components/organisms/NumPad'
 import { useLogin } from '@/hooks/useAuth'
-import { AuthError } from '@/lib/authError'
 import { LOGIN_TEXT, getAuthErrorText } from '@/lib/authMessages'
 import { PIN_LENGTH } from '@/lib/pin'
 
@@ -13,60 +13,58 @@ export interface LoginPinFormProps {
   onChangePhone: () => void
 }
 
-/** Амжилттай бол session үүсч, `LoginPage` өөрөө дараагийн хуудас руу шилжинэ. */
+/** 4 дэх цифр дээр автоматаар шалгана. Амжилттай бол `LoginPage` өөрөө дараагийн хуудас руу шилжинэ. */
 export function LoginPinForm({ phone, remember, onChangePhone }: LoginPinFormProps) {
   const [pin, setPin] = useState('')
+  const [padOpen, setPadOpen] = useState(true)
+  const inputRef = useRef<HTMLInputElement>(null)
   const login = useLogin()
   const error = getAuthErrorText(login.error)
 
-  const submit = (value: string) => {
-    if (value.length !== PIN_LENGTH || login.isPending) return
-    login.mutate(
-      { phone, pin: value, remember },
-      {
-        // Сүлжээний алдаанд PIN-г үлдээж, товчоор дахин оролдох боломж өгнө.
-        onError: (err) => {
-          if (err instanceof AuthError) setPin('')
-        },
-      },
-    )
-  }
-
   const changePin = (value: string) => {
+    if (login.isPending) return
     login.reset()
     setPin(value)
-    submit(value)
+    if (value.length === PIN_LENGTH) {
+      login.mutate({ phone, pin: value, remember }, { onError: () => setPin('') })
+    }
   }
 
   return (
-    <form
-      onSubmit={(e: FormEvent) => {
-        e.preventDefault()
-        submit(pin)
-      }}
-      className="flex flex-col gap-4"
-    >
+    <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-2 text-center">
         <label htmlFor="login-pin" className="sr-only">
           {LOGIN_TEXT.pinLabel}
         </label>
         <PinInput
           id="login-pin"
+          ref={inputRef}
           value={pin}
           onChange={changePin}
+          onFocus={() => setPadOpen(true)}
+          onBlur={() => setPadOpen(false)}
           errorId={error ? 'login-pin-error' : undefined}
           readOnly={login.isPending}
           autoFocus
         />
         <FieldError id="login-pin-error">{error}</FieldError>
+        {login.isPending && (
+          <p role="status" className="text-sm text-slate-500">
+            {LOGIN_TEXT.checking}
+          </p>
+        )}
       </div>
-      <Button type="submit" disabled={pin.length !== PIN_LENGTH || login.isPending} className="h-12 w-full disabled:opacity-60">
-        {login.isPending ? LOGIN_TEXT.checking : LOGIN_TEXT.submit}
-      </Button>
-      <Button variant="secondary" onClick={onChangePhone} disabled={login.isPending} className="h-11 w-full">
+      <Button variant="soft" onClick={onChangePhone} disabled={login.isPending} className="w-full">
         {LOGIN_TEXT.changePhone}
       </Button>
       <p className="text-center text-xs text-slate-500">{LOGIN_TEXT.forgotPin}</p>
-    </form>
+
+      <NumPad
+        open={padOpen}
+        onDigit={(digit) => changePin(pin + digit)}
+        onDelete={() => changePin(pin.slice(0, -1))}
+        onClose={() => inputRef.current?.blur()}
+      />
+    </div>
   )
 }

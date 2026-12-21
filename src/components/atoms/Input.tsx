@@ -1,8 +1,9 @@
-import type { InputHTMLAttributes } from 'react'
+import type { InputHTMLAttributes, Ref } from 'react'
 import { fieldClasses, fieldToneClasses, type FieldTone } from '@/lib/styles'
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   tone?: FieldTone
+  ref?: Ref<HTMLInputElement>
 }
 
 export function Input({ tone = 'white', className = '', ...props }: InputProps) {

@@ -14,6 +14,7 @@ export default function LoginPage() {
   const nextPath = useBackPath()
   const [phone, setPhone] = useState(getRememberedPhone)
   const [remember, setRemember] = useState(phone !== '')
+  const [phonePadOpen, setPhonePadOpen] = useState(false)
   const [step, setStep] = useState<'phone' | 'pin'>('phone')
 
   if (session) return <Navigate to={nextPath} replace />
@@ -23,6 +24,7 @@ export default function LoginPage() {
       <AuthLayout
         tagline={LOGIN_TEXT.tagline}
         title={LOGIN_TEXT.pinTitle}
+        compact
         description={
           <>
             <span className="font-semibold text-slate-900">{formatPhone(phone)}</span> {LOGIN_TEXT.pinDescription}
@@ -35,12 +37,19 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout tagline={LOGIN_TEXT.tagline} title={LOGIN_TEXT.phoneTitle} description={LOGIN_TEXT.phoneDescription}>
+    <AuthLayout
+      tagline={LOGIN_TEXT.tagline}
+      title={LOGIN_TEXT.phoneTitle}
+      description={LOGIN_TEXT.phoneDescription}
+      compact={phonePadOpen}
+    >
       <LoginPhoneForm
         phone={phone}
         onPhoneChange={setPhone}
         remember={remember}
         onRememberChange={setRemember}
+        padOpen={phonePadOpen}
+        onPadOpenChange={setPhonePadOpen}
         onVerified={() => setStep('pin')}
       />
     </AuthLayout>
