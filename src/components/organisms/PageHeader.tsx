@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Badge } from '@/components/atoms/Badge'
+import { UserMenu } from '@/components/organisms/UserMenu'
 import { iconButtonClasses } from '@/lib/styles'
 
 export interface PageHeaderProps {
@@ -54,11 +55,14 @@ export function PageHeader({ title, badge, action, backTo, backLabel = 'Буца
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-3 md:px-6 md:py-4">
-        <div className="flex min-w-0 items-center gap-2">
-          <h1 className="font-headline text-lg font-bold tracking-tight whitespace-nowrap text-slate-900 md:text-[22px]">
-            {title}
-          </h1>
-          {badge && <Badge>{badge}</Badge>}
+        <div className="flex min-w-0 items-center gap-3">
+          <UserMenu />
+          <div className="flex min-w-0 flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:gap-2">
+            <h1 className="max-w-full truncate font-headline text-lg leading-6 font-bold tracking-tight text-slate-900 md:text-[22px]">
+              {title}
+            </h1>
+            {badge && <Badge>{badge}</Badge>}
+          </div>
         </div>
         {action}
       </div>

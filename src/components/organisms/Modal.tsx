@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
-export type ModalPlacement = 'center' | 'bottom'
+export type ModalPlacement = 'center' | 'bottom' | 'left'
 
 export interface ModalProps {
   open: boolean
@@ -8,7 +8,7 @@ export interface ModalProps {
   /** Гарчгийн элементийн id (aria-labelledby) */
   labelledBy: string
   children: ReactNode
-  /** `bottom`: дэлгэцийн доод талаас гарах bottom sheet */
+  /** `bottom`: дэлгэцийн доод талаас гарах bottom sheet, `left`: зүүн талаас гулсах цэс */
   placement?: ModalPlacement
   className?: string
 }
@@ -16,6 +16,7 @@ export interface ModalProps {
 const placementClasses: Record<ModalPlacement, string> = {
   center: 'm-auto w-[calc(100%-2rem)] max-w-sm rounded-2xl border',
   bottom: 'mx-auto mt-auto mb-0 w-full max-w-lg rounded-t-2xl border-t',
+  left: 'my-0 mr-auto ml-0 h-dvh max-h-none w-80 max-w-[85vw] rounded-r-2xl border-r transition-transform duration-200 ease-out motion-reduce:transition-none starting:open:-translate-x-full',
 }
 
 /** `<dialog>` дээр суурилсан нийтлэг pop-up. Нээх/хаах нь эцэг компонентын state-ээр. */
