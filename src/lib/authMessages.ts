@@ -61,6 +61,8 @@ export const PROFILE_TEXT = {
 } as const
 
 export const USER_MENU_TEXT = {
+  version: 'OMS beta 0.1',
+  copyright: `© ${new Date().getFullYear()} OMS. Бүх эрх хуулиар хамгаалагдсан.`,
   open: 'Хэрэглэгчийн цэс нээх',
   close: 'Цэс хаах',
   navLabel: 'Хэрэглэгчийн цэс',

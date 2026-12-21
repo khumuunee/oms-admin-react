@@ -65,6 +65,10 @@ export function UserMenu() {
               <LogOut size={18} aria-hidden="true" />
               {USER_MENU_TEXT.logout}
             </Button>
+            <div className="mt-3 text-center text-xs text-slate-500">
+              <p className="font-medium">{USER_MENU_TEXT.version}</p>
+              <p>{USER_MENU_TEXT.copyright}</p>
+            </div>
           </div>
         </div>
       </Modal>

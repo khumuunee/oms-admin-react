@@ -1,26 +1,33 @@
-import { useState } from 'react'
+import { useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { FilterChips } from '@/components/molecules/FilterChips'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { PageHeader } from '@/components/organisms/PageHeader'
+import { PaymentFilters } from '@/components/organisms/PaymentFilters'
 import { PaymentList } from '@/components/organisms/PaymentList'
 import { MainLayout } from '@/components/templates/MainLayout'
+import { usePaymentFilters } from '@/hooks/usePaymentFilters'
 import { usePayments } from '@/hooks/usePayments'
 import { EMPTY_FILTERED_PAYMENTS, EMPTY_PAYMENTS, PAYMENT_PAGE_TEXT as T } from '@/lib/paymentMessages'
-import { filterPayments, PAYMENT_STATUS_OPTIONS, paymentDetailPath } from '@/lib/payments'
-import type { PaymentsLocationState, PaymentStatusFilter } from '@/types/payment'
+import { PAYMENT_STATUS_OPTIONS, paymentDetailPath } from '@/lib/payments'
+import { toMarketOptions } from '@/lib/shipments'
+import type { PaymentsLocationState } from '@/types/payment'
 
 export default function PaymentsPage() {
   const { data: payments = [], isPending, isError } = usePayments()
-  const [status, setStatus] = useState<PaymentStatusFilter>('all')
+  const { filters, updateFilter, filtered } = usePaymentFilters(payments)
+  const marketOptions = useMemo(() => toMarketOptions(payments.map((p) => p.customer)), [payments])
   const navigate = useNavigate()
   const { state } = useLocation()
   const highlightId = (state as PaymentsLocationState | null)?.highlightId
-  const filtered = filterPayments(payments, status)
 
   return (
     <MainLayout header={<PageHeader title={T.title} badge={`${filtered.length} ${T.countSuffix}`} />}>
-      <FilterChips value={status} options={PAYMENT_STATUS_OPTIONS} onChange={setStatus} label={T.statusLabel} />
+      <PaymentFilters
+        filters={filters}
+        onChange={updateFilter}
+        marketOptions={marketOptions}
+        statusOptions={PAYMENT_STATUS_OPTIONS}
+      />
 
       {isPending ? (
         <StatusMessage>{T.loading}</StatusMessage>

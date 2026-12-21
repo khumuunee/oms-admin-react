@@ -30,9 +30,9 @@ export const SHIPMENT_STATUS_OPTIONS: Option<ShipmentStatusFilter>[] = [
 
 export const INITIAL_SHIPMENT_FILTERS: ShipmentFilterState = { market: ALL_MARKETS, status: 'all' }
 
-/** Ачилтуудын захын нэрээс давхардалгүй сонголт үүсгэнэ ("Бүх зах" эхэндээ). */
-export function toMarketOptions(shipments: Shipment[]): Option<ShipmentMarketFilter>[] {
-  const markets = [...new Set(shipments.map((s) => s.market))]
+/** Захын нэрсээс давхардалгүй сонголт үүсгэнэ ("Бүх зах" эхэндээ). */
+export function toMarketOptions(items: Pick<Shipment, 'market'>[]): Option<ShipmentMarketFilter>[] {
+  const markets = [...new Set(items.map((i) => i.market))]
   return [{ value: ALL_MARKETS, label: SHIPMENT_FILTER_TEXT.allMarkets }, ...markets.map((m) => ({ value: m, label: m }))]
 }
 

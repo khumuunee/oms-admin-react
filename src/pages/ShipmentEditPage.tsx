@@ -54,7 +54,7 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
   const updateShipment = useUpdateShipment()
   const refreshShipments = useRefreshShipments()
   const [editOrder, setEditOrder] = useState<Order | null>(null)
-  // Засагдсан захиалга руу scroll хийж түр тодруулна.
+  // Засаад эсвэл зүгээр хаасан захиалга руу scroll хийж түр тодруулна.
   const [highlightOrderId, setHighlightOrderId] = useState<string>()
 
   // Хүргэгдсэн ачилтыг зөвхөн харна.
@@ -78,10 +78,14 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
     )
   }
 
+  const closeOrder = (order: Order | null) => {
+    setEditOrder(null)
+    setHighlightOrderId(order?.id)
+  }
+
   const handleOrderSaved = (order: Order) => {
     toast.success(EDIT_ORDER_TEXT.success)
-    setEditOrder(null)
-    setHighlightOrderId(order.id)
+    closeOrder(order)
     refreshShipments()
   }
 
@@ -117,7 +121,7 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
         order={customersQuery.data && productsQuery.data ? editOrder : null}
         customers={customersQuery.data ?? []}
         products={productsQuery.data ?? []}
-        onClose={() => setEditOrder(null)}
+        onClose={() => closeOrder(editOrder)}
         onSaved={handleOrderSaved}
       />
 

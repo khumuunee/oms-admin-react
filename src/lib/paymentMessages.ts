@@ -3,9 +3,15 @@ import type { AddOptionDialogContent, EmptyStateContent } from '@/types/common'
 export const PAYMENT_PAGE_TEXT = {
   title: 'Төлбөр',
   countSuffix: 'хүсэлт',
-  statusLabel: 'Төлбөрийн төлөв шүүлтүүр',
   loading: 'Ачаалж байна...',
   loadError: 'Төлбөр ачаалахад алдаа гарлаа.',
+} as const
+
+export const PAYMENT_FILTER_TEXT = {
+  sectionLabel: 'Хайлт ба шүүлтүүр',
+  marketLabel: 'Зах сонгох',
+  searchPlaceholder: 'Лангуу, утас, нэр, хүсэлтийн дугаар',
+  statusLabel: 'Төлбөрийн төлөв шүүлтүүр',
 } as const
 
 export const PAYMENT_CARD_TEXT = {
@@ -18,7 +24,7 @@ export const PAYMENT_CARD_TEXT = {
 /** Шүүлтүүрт тохирох хүсэлт байхгүй үед */
 export const EMPTY_FILTERED_PAYMENTS: EmptyStateContent = {
   title: 'Тохирох төлбөр олдсонгүй',
-  description: 'Өөр төлөв сонгоод дахин шалгана уу.',
+  description: 'Хайлт, зах эсвэл төлөвөө өөрчлөөд дахин шалгана уу.',
 }
 
 /** Огт хүсэлт ирээгүй үед */

@@ -31,7 +31,7 @@ export default function ShipmentCreatePage() {
   const createShipment = useCreateShipment()
   const refreshShipments = useRefreshShipments()
   const [editOrder, setEditOrder] = useState<Order | null>(null)
-  // Засагдсан захиалга руу scroll хийж түр тодруулна.
+  // Засаад эсвэл зүгээр хаасан захиалга руу scroll хийж түр тодруулна.
   const [highlightOrderId, setHighlightOrderId] = useState<string>()
 
   const orders = ordersQuery.data ?? []
@@ -54,10 +54,14 @@ export default function ShipmentCreatePage() {
     )
   }
 
+  const closeOrder = (order: Order | null) => {
+    setEditOrder(null)
+    setHighlightOrderId(order?.id)
+  }
+
   const handleOrderSaved = (order: Order) => {
     toast.success(EDIT_ORDER_TEXT.success)
-    setEditOrder(null)
-    setHighlightOrderId(order.id)
+    closeOrder(order)
     refreshShipments()
   }
 
@@ -86,8 +90,8 @@ export default function ShipmentCreatePage() {
           products={productsQuery.data ?? []}
           ordersState={ordersState}
           onEditOrder={setEditOrder}
-        highlightOrderId={highlightOrderId}
-        onHighlightEnd={() => setHighlightOrderId(undefined)}
+          highlightOrderId={highlightOrderId}
+          onHighlightEnd={() => setHighlightOrderId(undefined)}
           onSubmit={submit}
         />
       )}
@@ -96,7 +100,7 @@ export default function ShipmentCreatePage() {
         order={customersQuery.data && productsQuery.data ? editOrder : null}
         customers={customersQuery.data ?? []}
         products={productsQuery.data ?? []}
-        onClose={() => setEditOrder(null)}
+        onClose={() => closeOrder(editOrder)}
         onSaved={handleOrderSaved}
       />
 

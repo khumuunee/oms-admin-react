@@ -1,5 +1,5 @@
-import { getCustomerLabel } from '@/lib/customers'
-import { formatDateTime, toDigits } from '@/lib/format'
+import { getCustomerLabel, matchesPhone } from '@/lib/customers'
+import { formatDateTime } from '@/lib/format'
 import type { Option } from '@/types/common'
 import type {
   Order,
@@ -76,8 +76,7 @@ function matchesSearch({ code, createdAt, customer, items }: Order, query: strin
   ]
     .join('\n')
     .toLowerCase()
-  const isPhoneLike = /^\+?[\d\s-]+$/.test(query)
-  return text.includes(query) || (isPhoneLike && toDigits(customer.phone).includes(toDigits(query)))
+  return text.includes(query) || matchesPhone(customer.phone, query)
 }
 
 export function filterOrders(orders: Order[], { search, status }: OrderFilterState): Order[] {

@@ -30,12 +30,17 @@ export default function ShipmentDeliveryPage() {
   // Захиалгыг id-аар хадгалж, хүлээлцсэний дараа шинэ төлөвийг cache-ээс авна.
   const [openOrderId, setOpenOrderId] = useState<string | null>(null)
   const [isPaymentOpen, setIsPaymentOpen] = useState(false)
-  // Хүлээлцсэн захиалга руу scroll хийж түр тодруулна.
+  // Хүлээлцсэн эсвэл дэлгэрэнгүйг нь хаасан захиалга руу scroll хийж түр тодруулна.
   const [highlightOrderId, setHighlightOrderId] = useState<string>()
 
   const shipment = shipmentQuery.data
   const orders = ordersQuery.data ?? []
   const openOrder = orders.find((o) => o.id === openOrderId) ?? null
+
+  const closeOrder = (orderId?: string) => {
+    setOpenOrderId(null)
+    setHighlightOrderId(orderId)
+  }
 
   const handleHandOver = (order: Order, payment?: HandoverPayment) => {
     if (!payment && needsHandoverPayment('handed-over', order.paymentStatus)) {
@@ -47,8 +52,7 @@ export default function ShipmentDeliveryPage() {
       { shipmentId: id, orderId: order.id, payment },
       {
         onSuccess: () => {
-          setOpenOrderId(null)
-          setHighlightOrderId(order.id)
+          closeOrder(order.id)
           const { stall } = order.customer
           toast.success(
             `${SHIPMENT_HANDOVER_TEXT.success}: #${order.code} • ${stall} ${SHIPMENT_ORDER_TEXT.stallSuffix} • ${countOrderBoxes(order.items)} ${SHIPMENT_HANDOVER_TEXT.boxesUnit}`,
@@ -98,7 +102,7 @@ export default function ShipmentDeliveryPage() {
         products={productsQuery.data ?? []}
         isHandingOver={handOver.isPending}
         onHandOver={handleHandOver}
-        onClose={() => setOpenOrderId(null)}
+        onClose={() => closeOrder(openOrder?.id)}
       />
 
       <HandoverPaymentDialog
