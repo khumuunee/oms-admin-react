@@ -9,11 +9,12 @@ import { PIN_LENGTH } from '@/lib/pin'
 
 export interface LoginPinFormProps {
   phone: string
+  remember: boolean
   onChangePhone: () => void
 }
 
 /** Амжилттай бол session үүсч, `LoginPage` өөрөө дараагийн хуудас руу шилжинэ. */
-export function LoginPinForm({ phone, onChangePhone }: LoginPinFormProps) {
+export function LoginPinForm({ phone, remember, onChangePhone }: LoginPinFormProps) {
   const [pin, setPin] = useState('')
   const login = useLogin()
   const error = getAuthErrorText(login.error)
@@ -21,7 +22,7 @@ export function LoginPinForm({ phone, onChangePhone }: LoginPinFormProps) {
   const submit = (value: string) => {
     if (value.length !== PIN_LENGTH || login.isPending) return
     login.mutate(
-      { phone, pin: value },
+      { phone, pin: value, remember },
       {
         // Сүлжээний алдаанд PIN-г үлдээж, товчоор дахин оролдох боломж өгнө.
         onError: (err) => {

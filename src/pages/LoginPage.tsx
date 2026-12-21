@@ -7,11 +7,13 @@ import { useSession } from '@/hooks/useAuth'
 import { useBackPath } from '@/hooks/useBackPath'
 import { LOGIN_TEXT } from '@/lib/authMessages'
 import { formatPhone } from '@/lib/phone'
+import { getRememberedPhone } from '@/lib/rememberedPhone'
 
 export default function LoginPage() {
   const session = useSession()
   const nextPath = useBackPath()
-  const [phone, setPhone] = useState('')
+  const [phone, setPhone] = useState(getRememberedPhone)
+  const [remember, setRemember] = useState(phone !== '')
   const [step, setStep] = useState<'phone' | 'pin'>('phone')
 
   if (session) return <Navigate to={nextPath} replace />
@@ -19,7 +21,7 @@ export default function LoginPage() {
   if (step === 'pin') {
     return (
       <AuthLayout
-        brand={LOGIN_TEXT.brand}
+        tagline={LOGIN_TEXT.tagline}
         title={LOGIN_TEXT.pinTitle}
         description={
           <>
@@ -27,14 +29,20 @@ export default function LoginPage() {
           </>
         }
       >
-        <LoginPinForm phone={phone} onChangePhone={() => setStep('phone')} />
+        <LoginPinForm phone={phone} remember={remember} onChangePhone={() => setStep('phone')} />
       </AuthLayout>
     )
   }
 
   return (
-    <AuthLayout brand={LOGIN_TEXT.brand} title={LOGIN_TEXT.phoneTitle} description={LOGIN_TEXT.phoneDescription}>
-      <LoginPhoneForm phone={phone} onPhoneChange={setPhone} onVerified={() => setStep('pin')} />
+    <AuthLayout tagline={LOGIN_TEXT.tagline} title={LOGIN_TEXT.phoneTitle} description={LOGIN_TEXT.phoneDescription}>
+      <LoginPhoneForm
+        phone={phone}
+        onPhoneChange={setPhone}
+        remember={remember}
+        onRememberChange={setRemember}
+        onVerified={() => setStep('pin')}
+      />
     </AuthLayout>
   )
 }

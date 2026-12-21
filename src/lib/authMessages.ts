@@ -2,7 +2,7 @@ import { AuthError } from '@/lib/authError'
 import type { AuthErrorCode } from '@/types/auth'
 
 const AUTH_ERROR_TEXT: Record<AuthErrorCode, string> = {
-  'phone-not-found': 'Энэ утасны дугаар бүртгэлгүй байна.',
+  'phone-not-found': 'Бүртгэлгүй дугаар байна. Та эхлээд бүртгүүлнэ үү.',
   'wrong-pin': 'PIN код буруу байна.',
   locked: 'Олон удаа буруу оруулсан тул түр түгжигдлээ. 5 минутын дараа дахин оролдоно уу.',
 }
@@ -13,11 +13,12 @@ export function getAuthErrorText(error: Error | null): string | undefined {
 }
 
 export const LOGIN_TEXT = {
-  brand: 'OMS Admin',
+  tagline: 'Захиалга, нийлүүлэлтийн систем',
   phoneTitle: 'Нэвтрэх',
   phoneDescription: 'Бүртгэлтэй утасны дугаараа оруулна уу.',
   phoneLabel: 'Утасны дугаар',
   phonePlaceholder: '9911-2233',
+  remember: 'Намайг сана',
   submit: 'Нэвтрэх',
   checking: 'Шалгаж байна...',
   pinTitle: 'PIN код оруулах',

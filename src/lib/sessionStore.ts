@@ -15,27 +15,41 @@ function isSession(value: unknown): value is Session {
 /** Эвдэрсэн эсвэл байхгүй утгыг нэвтрээгүй гэж үзнэ. */
 function readSession(): Session | null {
   try {
-    const value: unknown = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null')
+    const raw = sessionStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(STORAGE_KEY)
+    const value: unknown = JSON.parse(raw ?? 'null')
     return isSession(value) ? value : null
   } catch {
     return null
   }
 }
 
-/** Нэвтрэлтийн глобал store. Browser (tab) хаах хүртэл `sessionStorage`-д хадгална. */
+/**
+ * Нэвтрэлтийн глобал store. "Намайг сана" сонгосон бол `localStorage`-д (гарах хүртэл),
+ * үгүй бол `sessionStorage`-д (browser хаах хүртэл) хадгална.
+ */
 let session = readSession()
 const listeners = new Set<() => void>()
 
-function update(next: Session | null) {
+const emit = () => listeners.forEach((listener) => listener())
+
+function update(next: Session | null, remember = false) {
   session = next
   try {
-    if (next) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next))
-    else sessionStorage.removeItem(STORAGE_KEY)
+    sessionStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(STORAGE_KEY)
+    if (next) (remember ? localStorage : sessionStorage).setItem(STORAGE_KEY, JSON.stringify(next))
   } catch {
     // Storage хаалттай бол зөвхөн санах ойд хадгална.
   }
-  listeners.forEach((listener) => listener())
+  emit()
 }
+
+// Өөр tab-д нэвтрэх / гарахад энэ tab-ыг дагуулна (`key` null: storage бүхэлдээ цэвэрлэгдсэн).
+window.addEventListener('storage', (e) => {
+  if (e.key !== STORAGE_KEY && e.key !== null) return
+  session = readSession()
+  emit()
+})
 
 export const sessionStore = {
   subscribe(listener: () => void) {
@@ -45,6 +59,6 @@ export const sessionStore = {
     }
   },
   getSnapshot: () => session,
-  set: (next: Session) => update(next),
+  set: (next: Session, remember: boolean) => update(next, remember),
   clear: () => update(null),
 }
