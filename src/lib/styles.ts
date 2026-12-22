@@ -32,11 +32,13 @@ export const fieldToneClasses: Record<FieldTone, string> = {
   muted: 'bg-slate-100',
 }
 
-export type IconButtonVariant = 'ghost' | 'soft' | 'muted' | 'outline' | 'stepper' | 'danger' | 'onDark'
+export type IconButtonVariant = 'primary' | 'ghost' | 'soft' | 'muted' | 'outline' | 'stepper' | 'danger' | 'onDark'
 /** `wide`: картын доод мөрийн намхан, өргөн үйлдлийн товч */
 export type IconButtonSize = 'md' | 'lg' | 'wide'
 
 const iconVariantClasses: Record<IconButtonVariant, string> = {
+  /** Хуудасны толгойн "шинээр үүсгэх" товч */
+  primary: 'bg-blue-600 text-white hover:bg-blue-800 focus-visible:ring-offset-2',
   ghost: 'bg-white text-slate-900 hover:bg-slate-100',
   soft: 'bg-blue-100 text-blue-800 hover:bg-blue-600 hover:text-white',
   muted: 'bg-slate-100 text-slate-900 hover:bg-slate-200',

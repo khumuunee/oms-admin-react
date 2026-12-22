@@ -6,7 +6,7 @@ export type OrderStatus = 'new' | 'confirmed' | 'handed-over'
  * - `direct`        — шууд төлнө, мөнгийг хараахан аваагүй
  * - `paid`          — төлбөрийг авсан
  * - `credit`        — зээлээр авсан, төлөгдөөгүй
- * - `credit-closed` — зээлийн төлбөрийн хүсэлт батлагдсан (зөвхөн «Төлбөр» хэсгээс тавигдана)
+ * - `credit-closed` — зээлийн төлбөрийн хүсэлт батлагдсан (зөвхөн «Тооцоо» хэсгээс тавигдана)
  */
 export type OrderPaymentStatus = 'direct' | 'paid' | 'credit' | 'credit-closed'
 

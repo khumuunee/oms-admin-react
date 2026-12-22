@@ -34,7 +34,7 @@ export const EMPTY_FILTERED_SHIPMENTS: EmptyStateContent = {
 /** Огт ачилт үүсээгүй үед */
 export const EMPTY_SHIPMENTS: EmptyStateContent = {
   title: 'Ачилт алга байна',
-  description: '"Ачилт үүсгэх" товчоор шинэ ачилт нэмнэ үү.',
+  description: 'Баруун дээд булангийн товчоор шинэ ачилт нэмнэ үү.',
 }
 
 export const SHIPMENT_CREATE_TEXT = {

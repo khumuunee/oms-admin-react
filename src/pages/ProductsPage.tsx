@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Plus } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
-import { Button } from '@/components/atoms/Button'
+import { PackagePlus } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { EmptyCatalog } from '@/components/organisms/EmptyCatalog'
 import { ConfirmDialog } from '@/components/organisms/ConfirmDialog'
@@ -14,6 +13,7 @@ import { useToast } from '@/hooks/useToast'
 import { useDeleteProduct, useProductCategories, useProducts, useToggleProductStock } from '@/hooks/useProducts'
 import { PRODUCT_DELETE_TEXT } from '@/lib/productMessages'
 import { STOCK_FILTER_OPTIONS, toCategoryOptions } from '@/lib/productFilters'
+import { iconButtonClasses } from '@/lib/styles'
 import type { Product } from '@/types/product'
 
 const productDetailPath = (id: string) => `/products/${id}`
@@ -52,10 +52,14 @@ export default function ProductsPage() {
           title="Бараа бүртгэл"
           badge={`${products.length} бараа`}
           action={
-            <Button onClick={openAddProduct}>
-              <Plus size={16} aria-hidden="true" />
-              Бараа нэмэх
-            </Button>
+            <Link
+              to="/products/new"
+              aria-label="Бараа нэмэх"
+              title="Бараа нэмэх"
+              className={iconButtonClasses('primary', 'lg')}
+            >
+              <PackagePlus size={22} aria-hidden="true" />
+            </Link>
           }
         />
       }

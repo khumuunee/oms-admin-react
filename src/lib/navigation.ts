@@ -5,6 +5,6 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   { label: 'Захиалга', to: '/orders', icon: ReceiptText },
   { label: 'Бараа', to: '/products', icon: Package },
   { label: 'Ачилт', to: '/shipments', icon: Truck },
-  { label: 'Төлбөр', to: '/payments', icon: Wallet },
+  { label: 'Тооцоо', to: '/payments', icon: Wallet },
   { label: 'Харилцагч', to: '/customers', icon: Users },
 ]

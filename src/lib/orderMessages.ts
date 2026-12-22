@@ -3,7 +3,7 @@ import type { EmptyStateContent } from '@/types/common'
 export const ORDER_PAGE_TEXT = {
   title: 'Захиалга',
   countSuffix: 'захиалга',
-  createLabel: 'Захиалга',
+  createLabel: 'Захиалга үүсгэх',
   loading: 'Ачаалж байна...',
   loadError: 'Захиалга ачаалахад алдаа гарлаа.',
   statusError: 'Захиалгын төлөв өөрчлөхөд алдаа гарлаа. Дахин оролдоно уу.',

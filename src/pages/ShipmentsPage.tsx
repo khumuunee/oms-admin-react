@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Plus, Truck } from 'lucide-react'
+import { Truck } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { EmptyState } from '@/components/molecules/EmptyState'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
@@ -17,7 +17,7 @@ import {
   shipmentDetailPath,
   toMarketOptions,
 } from '@/lib/shipments'
-import { buttonClasses } from '@/lib/styles'
+import { iconButtonClasses } from '@/lib/styles'
 import type { ShipmentsLocationState } from '@/types/shipment'
 
 export default function ShipmentsPage() {
@@ -35,9 +35,16 @@ export default function ShipmentsPage() {
           title={SHIPMENT_PAGE_TEXT.title}
           badge={`${filtered.length} ${SHIPMENT_PAGE_TEXT.countSuffix}`}
           action={
-            <Link to={shipmentCreatePath} className={buttonClasses('primary')}>
-              <Plus size={16} aria-hidden="true" />
-              {SHIPMENT_PAGE_TEXT.createLabel}
+            <Link
+              to={shipmentCreatePath}
+              aria-label={SHIPMENT_PAGE_TEXT.createLabel}
+              title={SHIPMENT_PAGE_TEXT.createLabel}
+              className={iconButtonClasses('primary', 'lg')}
+            >
+              {/* Lucide-д "truck-plus" байхгүй тул баруун дээд буланд нь нэмэх тэмдэг зурав (viewBox-ийг дээш 2 нэгж шилжүүлж зай гаргасан). */}
+              <Truck size={22} viewBox="0 -2 24 24" aria-hidden="true">
+                <path d="M19.5 -0.5v5M17 2h5" />
+              </Truck>
             </Link>
           }
         />

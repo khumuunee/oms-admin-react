@@ -1,7 +1,7 @@
 import type { AddOptionDialogContent, EmptyStateContent } from '@/types/common'
 
 export const PAYMENT_PAGE_TEXT = {
-  title: 'Төлбөр',
+  title: 'Тооцоо',
   countSuffix: 'хүсэлт',
   loading: 'Ачаалж байна...',
   loadError: 'Төлбөр ачаалахад алдаа гарлаа.',

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { FilePlus } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDialog'
@@ -12,7 +12,7 @@ import { useOrders, useUpdateOrderStatus } from '@/hooks/useOrders'
 import { useToast } from '@/hooks/useToast'
 import { ORDER_PAGE_TEXT } from '@/lib/orderMessages'
 import { calcOrderTotal, needsHandoverPayment, ORDER_STATUS_OPTIONS } from '@/lib/orders'
-import { buttonClasses } from '@/lib/styles'
+import { iconButtonClasses } from '@/lib/styles'
 import type { HandoverPayment, OrdersLocationState, OrderStatus } from '@/types/order'
 
 const orderDetailPath = (id: string) => `/orders/${id}`
@@ -47,9 +47,13 @@ export default function OrdersPage() {
           title={ORDER_PAGE_TEXT.title}
           badge={`${filtered.length} ${ORDER_PAGE_TEXT.countSuffix}`}
           action={
-            <Link to="/orders/new" className={buttonClasses('primary')}>
-              <Plus size={16} aria-hidden="true" />
-              {ORDER_PAGE_TEXT.createLabel}
+            <Link
+              to="/orders/new"
+              aria-label={ORDER_PAGE_TEXT.createLabel}
+              title={ORDER_PAGE_TEXT.createLabel}
+              className={iconButtonClasses('primary', 'lg')}
+            >
+              <FilePlus size={22} aria-hidden="true" />
             </Link>
           }
         />
