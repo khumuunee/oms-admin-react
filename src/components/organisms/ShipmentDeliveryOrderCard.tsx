@@ -2,6 +2,7 @@ import { ChevronRight } from 'lucide-react'
 import { Button } from '@/components/atoms/Button'
 import { Price } from '@/components/atoms/Price'
 import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { PrintSlipButton } from '@/components/molecules/PrintSlipButton'
 import { useHighlightScroll } from '@/hooks/useHighlightScroll'
 import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
 import { SHIPMENT_DELIVERY_TEXT as T, SHIPMENT_ORDER_TEXT } from '@/lib/shipmentMessages'
@@ -10,6 +11,8 @@ import type { Order } from '@/types/order'
 export interface ShipmentDeliveryOrderCardProps {
   order: Order
   onOpen: (order: Order) => void
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: (order: Order) => void
   /** Дэлгэцийн голд scroll хийж очоод хүрээг нь түр тодруулна. */
   isHighlighted?: boolean
   onHighlightEnd?: () => void
@@ -20,6 +23,7 @@ export interface ShipmentDeliveryOrderCardProps {
 export function ShipmentDeliveryOrderCard({
   order,
   onOpen,
+  onPrint,
   isHighlighted = false,
   onHighlightEnd,
   className = '',
@@ -56,10 +60,13 @@ export function ShipmentDeliveryOrderCard({
         <span className="text-xs text-slate-500 tabular-nums">
           {countOrderBoxes(items)} {T.boxesUnit} • {items.length} {T.typesUnit}
         </span>
-        <Button variant="soft" size="sm" onClick={() => onOpen(order)} className="shrink-0 whitespace-nowrap">
-          {T.details}
-          <ChevronRight size={14} aria-hidden="true" />
-        </Button>
+        <div className="flex shrink-0 items-center gap-1">
+          <PrintSlipButton onClick={() => onPrint(order)} />
+          <Button variant="soft" size="sm" onClick={() => onOpen(order)} className="h-8">
+            {T.details}
+            <ChevronRight size={14} aria-hidden="true" />
+          </Button>
+        </div>
       </div>
     </article>
   )

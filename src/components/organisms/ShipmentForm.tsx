@@ -31,6 +31,8 @@ export interface ShipmentFormProps {
   products: Product[]
   ordersState: ShipmentOrdersState
   onEditOrder: (order: Order) => void
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrintOrder: (order: Order) => void
   /** Scroll хийж очоод тодруулах захиалгын id (засагдсаны дараа) */
   highlightOrderId?: string
   onHighlightEnd?: () => void
@@ -53,6 +55,7 @@ export function ShipmentForm({
   products,
   ordersState,
   onEditOrder,
+  onPrintOrder,
   highlightOrderId,
   onHighlightEnd,
   onSubmit,
@@ -78,6 +81,7 @@ export function ShipmentForm({
         selectedIds={draft.selectedIds}
         onToggle={draft.toggleOrder}
         onEdit={onEditOrder}
+        onPrint={onPrintOrder}
         highlightId={highlightOrderId}
         onHighlightEnd={onHighlightEnd}
         readOnly={readOnly}

@@ -5,6 +5,7 @@ import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDialog'
 import { OrderFilters } from '@/components/organisms/OrderFilters'
 import { OrderList } from '@/components/organisms/OrderList'
+import { OrderSlipDialog } from '@/components/organisms/OrderSlipDialog'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { MainLayout } from '@/components/templates/MainLayout'
 import { useOrderFilters } from '@/hooks/useOrderFilters'
@@ -14,7 +15,7 @@ import { ORDER_PAGE_TEXT } from '@/lib/orderMessages'
 import { orderReportPath } from '@/lib/orderReport'
 import { calcOrderTotal, needsHandoverPayment, ORDER_STATUS_OPTIONS } from '@/lib/orders'
 import { iconButtonClasses } from '@/lib/styles'
-import type { HandoverPayment, OrdersLocationState, OrderStatus } from '@/types/order'
+import type { HandoverPayment, Order, OrdersLocationState, OrderStatus } from '@/types/order'
 
 const orderDetailPath = (id: string) => `/orders/${id}`
 
@@ -30,6 +31,9 @@ export default function OrdersPage() {
   // Хүлээлцэхийн өмнө төлбөрийг нь асууж буй захиалга
   const [handoverOrderId, setHandoverOrderId] = useState<string | null>(null)
   const handoverOrder = orders.find((o) => o.id === handoverOrderId)
+
+  // Падааныг нь хэвлэх гэж буй захиалга
+  const [slipOrder, setSlipOrder] = useState<Order | null>(null)
 
   const changeStatus = (id: string, status: OrderStatus, payment?: HandoverPayment) => {
     const order = orders.find((o) => o.id === id)
@@ -81,6 +85,7 @@ export default function OrdersPage() {
           orders={filtered}
           getDetailPath={(o) => orderDetailPath(o.id)}
           onStatusChange={changeStatus}
+          onPrint={setSlipOrder}
           highlightId={highlightId}
           // state-ийг цэвэрлэнэ: refresh / буцах үед дахин тодрохгүй
           onHighlightEnd={() => navigate('.', { replace: true, state: null, preventScrollReset: true })}
@@ -99,6 +104,8 @@ export default function OrdersPage() {
         onAnswer={(payment) => handoverOrder && changeStatus(handoverOrder.id, 'handed-over', payment)}
         onClose={() => setHandoverOrderId(null)}
       />
+
+      <OrderSlipDialog order={slipOrder} onClose={() => setSlipOrder(null)} />
     </MainLayout>
   )
 }

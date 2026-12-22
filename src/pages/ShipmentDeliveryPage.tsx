@@ -5,6 +5,7 @@ import { SearchBar } from '@/components/molecules/SearchBar'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { AlertDialog } from '@/components/organisms/AlertDialog'
 import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDialog'
+import { OrderSlipDialog } from '@/components/organisms/OrderSlipDialog'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { ShipmentDeliveryOrderList } from '@/components/organisms/ShipmentDeliveryOrderList'
 import { ShipmentDeliverySummary } from '@/components/organisms/ShipmentDeliverySummary'
@@ -32,6 +33,9 @@ export default function ShipmentDeliveryPage() {
   const [isPaymentOpen, setIsPaymentOpen] = useState(false)
   // Хүлээлцсэн эсвэл дэлгэрэнгүйг нь хаасан захиалга руу scroll хийж түр тодруулна.
   const [highlightOrderId, setHighlightOrderId] = useState<string>()
+
+  // Падааныг нь хэвлэх гэж буй захиалга
+  const [slipOrder, setSlipOrder] = useState<Order | null>(null)
 
   const shipment = shipmentQuery.data
   const orders = ordersQuery.data ?? []
@@ -80,6 +84,7 @@ export default function ShipmentDeliveryPage() {
         </FormField>
 
         <ShipmentDeliveryOrderList orders={filterShipmentOrders(orders, search)} onOpen={(o) => setOpenOrderId(o.id)}
+          onPrint={setSlipOrder}
           highlightId={highlightOrderId}
           onHighlightEnd={() => setHighlightOrderId(undefined)}
         />
@@ -122,6 +127,8 @@ export default function ShipmentDeliveryPage() {
         dismissLabel={SHIPMENT_HANDOVER_TEXT.errorDismiss}
         onClose={handOver.reset}
       />
+
+      <OrderSlipDialog order={slipOrder} onClose={() => setSlipOrder(null)} />
     </MainLayout>
   )
 }

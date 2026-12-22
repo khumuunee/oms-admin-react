@@ -15,6 +15,8 @@ export interface OrderReportSummaryProps {
   orders: Order[]
   /** Барааны ангиллыг авах каталог */
   products: Product[]
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: (order: Order) => void
   className?: string
 }
 
@@ -24,7 +26,7 @@ type Detail = 'orders' | 'products'
  * mobile: борлуулалт бүтэн өргөн, доор нь 2 карт · md+: нэг мөрөнд.
  * Захиалга, барааны картыг дарахад задаргаа нь цонхонд харагдана.
  */
-export function OrderReportSummary({ orders, products, className = '' }: OrderReportSummaryProps) {
+export function OrderReportSummary({ orders, products, onPrint, className = '' }: OrderReportSummaryProps) {
   const [detail, setDetail] = useState<Detail | null>(null)
   const totals = useMemo(() => calcShipmentTotals(orders), [orders])
   const productTotals = useMemo(() => aggregateShipmentProducts(orders, products), [orders, products])
@@ -51,7 +53,7 @@ export function OrderReportSummary({ orders, products, className = '' }: OrderRe
 
       <ReportDetailDialog open={detail === 'orders'} title={T.orders} subtitle={`${orderCount} • ${boxes}`} onClose={closeDetail}>
         {orders.map((order) => (
-          <ReportOrderRow key={order.id} order={order} className="shrink-0" />
+          <ReportOrderRow key={order.id} order={order} onPrint={onPrint} className="shrink-0" />
         ))}
       </ReportDetailDialog>
 

@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { AlertDialog } from '@/components/organisms/AlertDialog'
 import { OrderEditSheet } from '@/components/organisms/OrderEditSheet'
+import { OrderSlipDialog } from '@/components/organisms/OrderSlipDialog'
 import { ShipmentForm, type ShipmentOrdersState } from '@/components/organisms/ShipmentForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
 import { useCustomers } from '@/hooks/useCustomers'
@@ -53,6 +54,8 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
   const productsQuery = useProducts()
   const updateShipment = useUpdateShipment()
   const refreshShipments = useRefreshShipments()
+  // Падааныг нь хэвлэх гэж буй захиалга
+  const [slipOrder, setSlipOrder] = useState<Order | null>(null)
   const [editOrder, setEditOrder] = useState<Order | null>(null)
   // Засаад эсвэл зүгээр хаасан захиалга руу scroll хийж түр тодруулна.
   const [highlightOrderId, setHighlightOrderId] = useState<string>()
@@ -110,12 +113,15 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
         products={productsQuery.data ?? []}
         ordersState={ordersState}
         onEditOrder={setEditOrder}
+        onPrintOrder={setSlipOrder}
         highlightOrderId={highlightOrderId}
         onHighlightEnd={() => setHighlightOrderId(undefined)}
         onSubmit={submit}
         marketLocked
         readOnly={readOnly}
       />
+
+      <OrderSlipDialog order={slipOrder} onClose={() => setSlipOrder(null)} />
 
       <OrderEditSheet
         order={customersQuery.data && productsQuery.data ? editOrder : null}

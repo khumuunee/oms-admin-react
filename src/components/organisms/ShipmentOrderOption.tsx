@@ -3,6 +3,7 @@ import { Button } from '@/components/atoms/Button'
 import { Checkbox } from '@/components/atoms/Checkbox'
 import { Price } from '@/components/atoms/Price'
 import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { PrintSlipButton } from '@/components/molecules/PrintSlipButton'
 import { useHighlightScroll } from '@/hooks/useHighlightScroll'
 import { SHIPMENT_ORDER_TEXT } from '@/lib/shipmentMessages'
 import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
@@ -13,6 +14,8 @@ export interface ShipmentOrderOptionProps {
   selected: boolean
   onToggle: (id: string) => void
   onEdit: (order: Order) => void
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: (order: Order) => void
   /**
    * Сонголт түгжигдэж, "Засах" товч нуугдана (хүргэгдсэн ачилт).
    * Хүлээлцсэн захиалгын сонголт үүнээс үл хамааран үргэлж түгжээтэй.
@@ -30,6 +33,7 @@ export function ShipmentOrderOption({
   selected,
   onToggle,
   onEdit,
+  onPrint,
   readOnly = false,
   isHighlighted = false,
   onHighlightEnd,
@@ -73,12 +77,15 @@ export function ShipmentOrderOption({
           <span className="text-xs text-slate-500 tabular-nums">
             {countOrderBoxes(items)} {SHIPMENT_ORDER_TEXT.boxesUnit} • {items.length} {SHIPMENT_ORDER_TEXT.typesUnit}
           </span>
-          {!readOnly && (
-            <Button variant="soft" size="sm" onClick={() => onEdit(order)}>
-              {SHIPMENT_ORDER_TEXT.edit}
-              <ChevronRight size={14} aria-hidden="true" />
-            </Button>
-          )}
+          <div className="flex shrink-0 items-center gap-1">
+            <PrintSlipButton onClick={() => onPrint(order)} />
+            {!readOnly && (
+              <Button variant="soft" size="sm" onClick={() => onEdit(order)} className="h-8">
+                {SHIPMENT_ORDER_TEXT.edit}
+                <ChevronRight size={14} aria-hidden="true" />
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     </div>

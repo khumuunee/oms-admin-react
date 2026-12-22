@@ -1,6 +1,7 @@
 import { Price } from '@/components/atoms/Price'
 import { OrderPaymentBadge } from '@/components/molecules/OrderPaymentBadge'
 import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { PrintSlipButton } from '@/components/molecules/PrintSlipButton'
 import { getCustomerLabel } from '@/lib/customers'
 import { formatDateTime } from '@/lib/format'
 import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
@@ -9,11 +10,13 @@ import type { Order } from '@/types/order'
 
 export interface ReportOrderRowProps {
   order: Order
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: (order: Order) => void
   className?: string
 }
 
 /** Тайлангийн захиалгын мөр (зөвхөн харах). */
-export function ReportOrderRow({ order, className = '' }: ReportOrderRowProps) {
+export function ReportOrderRow({ order, onPrint, className = '' }: ReportOrderRowProps) {
   const { code, createdAt, status, paymentStatus, customer, items } = order
 
   return (
@@ -40,7 +43,10 @@ export function ReportOrderRow({ order, className = '' }: ReportOrderRowProps) {
         <span className="text-xs text-slate-500 tabular-nums">
           {countOrderBoxes(items)} {T.boxesUnit} • {items.length} {T.typesUnit}
         </span>
-        <Price amount={calcOrderTotal(items)} className="shrink-0 text-[15px] leading-5 font-semibold text-slate-900" />
+        <div className="flex shrink-0 items-center gap-2">
+          <Price amount={calcOrderTotal(items)} className="text-[15px] leading-5 font-semibold text-slate-900" />
+          <PrintSlipButton onClick={() => onPrint(order)} />
+        </div>
       </div>
     </div>
   )

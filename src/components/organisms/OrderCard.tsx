@@ -13,6 +13,8 @@ export interface OrderCardProps {
   order: Order
   detailTo: string
   onStatusChange: (id: string, status: OrderStatus) => void
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: (order: Order) => void
   isUpdating?: boolean
   /** Дэлгэцийн голд scroll хийж очоод хүрээг нь түр тодруулна. */
   isHighlighted?: boolean
@@ -24,6 +26,7 @@ export function OrderCard({
   order,
   detailTo,
   onStatusChange,
+  onPrint,
   isUpdating = false,
   isHighlighted = false,
   onHighlightEnd,
@@ -75,6 +78,7 @@ export function OrderCard({
           status={status}
           detailTo={detailTo}
           onStatusChange={(next) => onStatusChange(id, next)}
+          onPrint={() => onPrint(order)}
           disabled={isUpdating}
         />
       </footer>

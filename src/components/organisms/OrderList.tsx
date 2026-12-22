@@ -8,6 +8,8 @@ export interface OrderListProps {
   orders: Order[]
   getDetailPath: (order: Order) => string
   onStatusChange: (id: string, status: OrderStatus) => void
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: (order: Order) => void
   /** Төлөв нь яг одоо солигдож буй захиалгын id */
   updatingId?: string
   /** Scroll хийж очоод тодруулах захиалгын id */
@@ -20,6 +22,7 @@ export function OrderList({
   orders,
   getDetailPath,
   onStatusChange,
+  onPrint,
   updatingId,
   highlightId,
   onHighlightEnd,
@@ -43,6 +46,7 @@ export function OrderList({
           order={order}
           detailTo={getDetailPath(order)}
           onStatusChange={onStatusChange}
+          onPrint={onPrint}
           isUpdating={order.id === updatingId}
           isHighlighted={order.id === highlightId}
           onHighlightEnd={onHighlightEnd}

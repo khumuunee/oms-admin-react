@@ -1,6 +1,7 @@
 import { Check, Eye, Pencil, Truck, Undo2, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { IconButton } from '@/components/atoms/IconButton'
+import { PrintSlipButton } from '@/components/molecules/PrintSlipButton'
 import { ORDER_CARD_TEXT } from '@/lib/orderMessages'
 import { iconButtonClasses } from '@/lib/styles'
 import type { OrderStatus } from '@/types/order'
@@ -9,6 +10,8 @@ export interface OrderActionsProps {
   status: OrderStatus
   detailTo: string
   onStatusChange: (status: OrderStatus) => void
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: () => void
   /** Төлөв солигдож байх үед товчнуудыг түгжинэ. */
   disabled?: boolean
   className?: string
@@ -34,6 +37,7 @@ export function OrderActions({
   status,
   detailTo,
   onStatusChange,
+  onPrint,
   disabled = false,
   className = '',
 }: OrderActionsProps) {
@@ -46,6 +50,7 @@ export function OrderActions({
       <Link to={detailTo} aria-label={linkLabel} title={linkLabel} className={iconButtonClasses('outline', 'wide')}>
         <LinkIcon size={16} aria-hidden="true" />
       </Link>
+      <PrintSlipButton onClick={onPrint} />
       {statusActions[status].map(({ label, icon, next }) => (
         <IconButton
           key={next}

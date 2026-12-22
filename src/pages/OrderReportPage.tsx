@@ -1,7 +1,8 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { OrderReportFilters } from '@/components/organisms/OrderReportFilters'
 import { OrderReportSummary } from '@/components/organisms/OrderReportSummary'
+import { OrderSlipDialog } from '@/components/organisms/OrderSlipDialog'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { MainLayout } from '@/components/templates/MainLayout'
 import { useCustomers } from '@/hooks/useCustomers'
@@ -12,6 +13,7 @@ import { formatMonthDay } from '@/lib/format'
 import { toCustomerOptions, toProductOptions } from '@/lib/orderReport'
 import { ORDER_REPORT_TEXT as T } from '@/lib/reportMessages'
 import { toMarketOptions } from '@/lib/shipments'
+import type { Order } from '@/types/order'
 
 const LIST_PATH = '/orders'
 
@@ -25,6 +27,9 @@ export default function OrderReportPage() {
   const queries = [ordersQuery, customersQuery, productsQuery]
 
   const { filters, applied, dateError, filtered, updateFilter, search, reset } = useOrderReport(orders)
+
+  // Падааныг нь хэвлэх гэж буй захиалга
+  const [slipOrder, setSlipOrder] = useState<Order | null>(null)
 
   const marketOptions = useMemo(() => toMarketOptions(customers), [customers])
   const customerOptions = useMemo(() => toCustomerOptions(customers, filters.market), [customers, filters.market])
@@ -58,9 +63,16 @@ export default function OrderReportPage() {
             productOptions={productOptions}
             dateError={dateError}
           />
-          <OrderReportSummary orders={filtered} products={products} />
+          <OrderReportSummary
+            orders={filtered}
+            products={products}
+            // Бараагаар шүүсэн захиалга дутуу мөртэй тул падаанд бүтэн захиалгыг авна
+            onPrint={({ id }) => setSlipOrder(orders.find((o) => o.id === id) ?? null)}
+          />
         </>
       )}
+
+      <OrderSlipDialog order={slipOrder} onClose={() => setSlipOrder(null)} />
     </MainLayout>
   )
 }

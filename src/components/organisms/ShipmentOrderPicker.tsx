@@ -12,6 +12,8 @@ export interface ShipmentOrderPickerProps {
   selectedIds: string[]
   onToggle: (id: string) => void
   onEdit: (order: Order) => void
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: (order: Order) => void
   readOnly?: boolean
   /** Scroll хийж очоод тодруулах захиалгын id */
   highlightId?: string
@@ -25,6 +27,7 @@ export function ShipmentOrderPicker({
   selectedIds,
   onToggle,
   onEdit,
+  onPrint,
   readOnly = false,
   highlightId,
   onHighlightEnd,
@@ -44,6 +47,7 @@ export function ShipmentOrderPicker({
           selected={selectedIds.includes(order.id)}
           onToggle={onToggle}
           onEdit={onEdit}
+          onPrint={onPrint}
           readOnly={readOnly}
           isHighlighted={order.id === highlightId}
           onHighlightEnd={onHighlightEnd}

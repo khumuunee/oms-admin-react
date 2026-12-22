@@ -7,13 +7,22 @@ import type { Order } from '@/types/order'
 export interface ShipmentDeliveryOrderListProps {
   orders: Order[]
   onOpen: (order: Order) => void
+  /** Падаан хэвлэх цонхыг нээнэ. */
+  onPrint: (order: Order) => void
   /** Scroll хийж очоод тодруулах захиалгын id */
   highlightId?: string
   onHighlightEnd?: () => void
   className?: string
 }
 
-export function ShipmentDeliveryOrderList({ orders, onOpen, highlightId, onHighlightEnd, className = '' }: ShipmentDeliveryOrderListProps) {
+export function ShipmentDeliveryOrderList({
+  orders,
+  onOpen,
+  onPrint,
+  highlightId,
+  onHighlightEnd,
+  className = '',
+}: ShipmentDeliveryOrderListProps) {
   return (
     <section aria-label={T.ordersTitle} className={`flex flex-col gap-2 ${className}`}>
       <h2 className="text-sm font-semibold text-slate-900">{T.ordersTitle}</h2>
@@ -26,6 +35,7 @@ export function ShipmentDeliveryOrderList({ orders, onOpen, highlightId, onHighl
               key={order.id}
               order={order}
               onOpen={onOpen}
+              onPrint={onPrint}
               isHighlighted={order.id === highlightId}
               onHighlightEnd={onHighlightEnd}
             />
