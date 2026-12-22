@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FilePlus } from 'lucide-react'
+import { ChartColumn, FilePlus } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { StatusMessage } from '@/components/molecules/StatusMessage'
 import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDialog'
@@ -11,6 +11,7 @@ import { useOrderFilters } from '@/hooks/useOrderFilters'
 import { useOrders, useUpdateOrderStatus } from '@/hooks/useOrders'
 import { useToast } from '@/hooks/useToast'
 import { ORDER_PAGE_TEXT } from '@/lib/orderMessages'
+import { orderReportPath } from '@/lib/orderReport'
 import { calcOrderTotal, needsHandoverPayment, ORDER_STATUS_OPTIONS } from '@/lib/orders'
 import { iconButtonClasses } from '@/lib/styles'
 import type { HandoverPayment, OrdersLocationState, OrderStatus } from '@/types/order'
@@ -47,14 +48,24 @@ export default function OrdersPage() {
           title={ORDER_PAGE_TEXT.title}
           badge={`${filtered.length} ${ORDER_PAGE_TEXT.countSuffix}`}
           action={
-            <Link
-              to="/orders/new"
-              aria-label={ORDER_PAGE_TEXT.createLabel}
-              title={ORDER_PAGE_TEXT.createLabel}
-              className={iconButtonClasses('primary', 'lg')}
-            >
-              <FilePlus size={22} aria-hidden="true" />
-            </Link>
+            <div className="flex shrink-0 items-center gap-2">
+              <Link
+                to={orderReportPath}
+                aria-label={ORDER_PAGE_TEXT.reportLabel}
+                title={ORDER_PAGE_TEXT.reportLabel}
+                className={iconButtonClasses('soft', 'lg')}
+              >
+                <ChartColumn size={22} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/orders/new"
+                aria-label={ORDER_PAGE_TEXT.createLabel}
+                title={ORDER_PAGE_TEXT.createLabel}
+                className={iconButtonClasses('primary', 'lg')}
+              >
+                <FilePlus size={22} aria-hidden="true" />
+              </Link>
+            </div>
           }
         />
       }

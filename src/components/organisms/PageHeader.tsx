@@ -14,12 +14,12 @@ export interface PageHeaderProps {
   backLabel?: string
   /** Буцах линкээр дамжуулах router state (ж: жагсаалтад тодруулах id) */
   backState?: unknown
-  /** `backTo`-той хамт өгвөл гарчиг зүүн талдаа, доороо тайлбартай харагдана. */
+  /** `backTo`-той хамт `subtitle` эсвэл `badge` өгвөл гарчиг зүүн талдаа, доороо тайлбартай харагдана. */
   subtitle?: string
 }
 
 export function PageHeader({ title, badge, action, backTo, backLabel = 'Буцах', backState, subtitle }: PageHeaderProps) {
-  if (backTo && subtitle) {
+  if (backTo && (subtitle || badge)) {
     return (
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-4 py-3">
@@ -28,8 +28,11 @@ export function PageHeader({ title, badge, action, backTo, backLabel = 'Буца
               <ArrowLeft size={18} aria-hidden="true" />
             </Link>
             <div className="flex min-w-0 flex-col">
-              <h1 className="truncate font-headline text-lg leading-6 font-bold tracking-tight text-slate-900">{title}</h1>
-              <span className="truncate text-xs text-slate-500">{subtitle}</span>
+              <div className="flex min-w-0 items-center gap-2">
+                <h1 className="truncate font-headline text-lg leading-6 font-bold tracking-tight text-slate-900">{title}</h1>
+                {badge && <Badge>{badge}</Badge>}
+              </div>
+              {subtitle && <span className="truncate text-xs text-slate-500">{subtitle}</span>}
             </div>
           </div>
           {action}
