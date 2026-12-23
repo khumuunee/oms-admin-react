@@ -8,7 +8,9 @@
   ],
   "scripts": {
     "dev:admin": "npm run dev -w @oms/admin",
+    "dev:buyer": "npm run dev -w @oms/buyer",
     "build:admin": "npm run build -w @oms/admin",
+    "build:buyer": "npm run build -w @oms/buyer",
     "typecheck": "tsc -b",
     "lint": "oxlint"
   },
