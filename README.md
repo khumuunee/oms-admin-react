@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# OMS
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Захиалга, нийлүүлэлтийн систем (npm workspaces monorepo).
 
-Currently, two official plugins are available:
+| Хавтас | Тайлбар | Хөгжүүлэх |
+|---|---|---|
+| `apps/admin` | Админ тал | `npm run dev:admin` → http://localhost:5173 |
+| `apps/buyer` | Худалдан авагч тал | `npm run dev:buyer` → http://localhost:5174 |
+| `packages/ui` | Дундын дизайн, компонент | |
+| `packages/shared` | Дундын төрөл, туслах функц | |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install          # зөвхөн root дээр
+npx tsc -b           # бүх апп, package-ийн type-check
+npm run lint
+npm run build:admin
+npm run build:buyer
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Deploy (Cloudflare, Git-тэй холбосон үед)
+
+Апп бүр өөрийн Worker-тэй, deploy тохиргоо нь аппынхаа хавтаст байна. Worker-ийн нэр давхцаж болохгүй.
+
+| | admin | buyer |
+|---|---|---|
+| Root directory | `apps/admin` | `apps/buyer` |
+| Build watch paths | `apps/admin/*`, `packages/*`, `package-lock.json` | `apps/buyer/*`, `packages/*`, `package-lock.json` |
+
+`packages/` өөрчлөгдвөл хоёр апп хоёулаа дахин deploy болно.
