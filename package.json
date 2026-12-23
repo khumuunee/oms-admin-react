@@ -11,6 +11,8 @@
     "dev:buyer": "npm run dev -w @oms/buyer",
     "build:admin": "npm run build -w @oms/admin",
     "build:buyer": "npm run build -w @oms/buyer",
+    "deploy:admin": "npm run build:admin && wrangler deploy --cwd apps/admin",
+    "deploy:buyer": "npm run build:buyer && wrangler deploy --cwd apps/buyer",
     "typecheck": "tsc -b",
     "lint": "oxlint"
   },
