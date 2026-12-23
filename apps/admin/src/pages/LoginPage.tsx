@@ -5,19 +5,17 @@ import { AuthLayout } from '@oms/ui/templates/AuthLayout'
 import { LoginPhoneForm } from '@/components/organisms/LoginPhoneForm'
 import { LoginPinForm } from '@/components/organisms/LoginPinForm'
 import { useSession } from '@/hooks/useAuth'
-import { useBackPath } from '@/hooks/useBackPath'
 import { LOGIN_TEXT } from '@/lib/authMessages'
 import { getRememberedPhone } from '@/lib/rememberedPhone'
 
 export default function LoginPage() {
   const session = useSession()
-  const nextPath = useBackPath()
   const [phone, setPhone] = useState(getRememberedPhone)
   const [remember, setRemember] = useState(phone !== '')
   const [phonePadOpen, setPhonePadOpen] = useState(false)
   const [step, setStep] = useState<'phone' | 'pin'>('phone')
 
-  if (session) return <Navigate to={nextPath} replace />
+  if (session) return <Navigate to="/orders" replace />
 
   if (step === 'pin') {
     return (

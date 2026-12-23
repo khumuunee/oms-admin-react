@@ -8,6 +8,7 @@ import { LabeledTotal } from '@oms/ui/molecules/LabeledTotal'
 import { OrderPaymentBadge } from '@oms/ui/molecules/OrderPaymentBadge'
 import { OrderStatusBadge } from '@oms/ui/molecules/OrderStatusBadge'
 import { ORDER_CARD_TEXT } from '@/lib/orderMessages'
+import { isEditable } from '@/lib/orders'
 import type { MyOrder } from '@/types/order'
 
 export interface OrderCardProps {
@@ -21,6 +22,7 @@ export interface OrderCardProps {
 
 export function OrderCard({ order, detailTo, isHighlighted = false, onHighlightEnd, className = '' }: OrderCardProps) {
   const { code, createdAt, status, paymentStatus, items } = order
+  const detailLabel = isEditable(order) ? ORDER_CARD_TEXT.edit : ORDER_CARD_TEXT.details
   const ref = useHighlightScroll<HTMLElement>(isHighlighted)
 
   return (
@@ -53,8 +55,8 @@ export function OrderCard({ order, detailTo, isHighlighted = false, onHighlightE
 
       <footer className="flex items-center justify-between gap-2 border-t border-slate-200 pt-2">
         <LabeledTotal label={ORDER_CARD_TEXT.total} amount={calcOrderTotal(items)} />
-        <Link to={detailTo} aria-label={`#${code} ${ORDER_CARD_TEXT.details}`} className={buttonClasses('tonal')}>
-          {ORDER_CARD_TEXT.details}
+        <Link to={detailTo} aria-label={`#${code} ${detailLabel}`} className={buttonClasses('tonal')}>
+          {detailLabel}
           <ChevronRight size={16} aria-hidden="true" />
         </Link>
       </footer>

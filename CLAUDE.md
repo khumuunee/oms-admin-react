@@ -11,7 +11,7 @@ OMS (order & supply management) monorepo, npm workspaces. One git repo; each app
 
 ## Commands (run from the repo root)
 
-- `npm run dev:admin` (port 5173) / `npm run dev:buyer` (port 5174) — **do not run unless explicitly asked**; assume they are already running externally.
+- `npm run dev` (both apps) / `npm run dev:admin` (port 5173) / `npm run dev:buyer` (port 5174) — **do not run unless explicitly asked**; assume they are already running externally.
 - `npm run build:admin` / `npm run build:buyer`
 - `npx tsc -b` — type-checks every app and package. Run it after finishing a component or page. (Plain `tsc --noEmit` checks nothing: the root `tsconfig.json` only has `references`.)
 - `npm run lint` — Oxlint (config in `.oxlintrc.json`; not ESLint)

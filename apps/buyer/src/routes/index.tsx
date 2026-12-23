@@ -2,16 +2,15 @@ import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { RequireAuth } from '@/components/templates/RequireAuth'
 import { RootLayout } from '@/components/templates/RootLayout'
 import { HELP_CONTENT, PRIVACY_CONTENT, TERMS_CONTENT } from '@/lib/infoContent'
-import { productListPath } from '@/lib/navigation'
-import CartPage from '@/pages/CartPage'
+import { orderListPath } from '@/lib/navigation'
 import ChangePinPage from '@/pages/ChangePinPage'
 import InfoPage from '@/pages/InfoPage'
 import LoginPage from '@/pages/LoginPage'
 import NotFound from '@/pages/NotFound'
+import OrderCreatePage from '@/pages/OrderCreatePage'
 import OrderDetailPage from '@/pages/OrderDetailPage'
 import OrdersPage from '@/pages/OrdersPage'
 import PaymentsPage from '@/pages/PaymentsPage'
-import ProductsPage from '@/pages/ProductsPage'
 import ProfilePage from '@/pages/ProfilePage'
 
 export const router = createBrowserRouter([
@@ -23,10 +22,9 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
-          { path: '/', element: <Navigate to={productListPath} replace /> },
-          { path: '/products', element: <ProductsPage /> },
-          { path: '/cart', element: <CartPage /> },
+          { path: '/', element: <Navigate to={orderListPath} replace /> },
           { path: '/orders', element: <OrdersPage /> },
+          { path: '/orders/new', element: <OrderCreatePage /> },
           { path: '/orders/:id', element: <OrderDetailPage /> },
           { path: '/payments', element: <PaymentsPage /> },
           { path: '/profile', element: <ProfilePage /> },

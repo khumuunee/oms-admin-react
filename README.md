@@ -11,6 +11,7 @@
 
 ```sh
 npm install          # зөвхөн root дээр
+npm run dev          # admin, buyer хоёуланг зэрэг асаана
 npx tsc -b           # бүх апп, package-ийн type-check
 npm run lint
 npm run build:admin

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { MainNav } from '@/components/organisms/MainNav'
+import { BottomNav } from '@oms/ui/organisms/BottomNav'
+import { MAIN_NAV_ITEMS } from '@/lib/navigation'
 
 export interface MainLayoutProps {
   /** Хуудасны дээд толгой (ихэвчлэн `PageHeader`) */
@@ -22,7 +23,7 @@ export interface MainLayoutProps {
 export function MainLayout({
   header,
   sidebar,
-  bottomNav = <MainNav />,
+  bottomNav = <BottomNav items={MAIN_NAV_ITEMS} />,
   children,
 }: MainLayoutProps) {
   return (

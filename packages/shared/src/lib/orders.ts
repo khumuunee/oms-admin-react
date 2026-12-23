@@ -52,6 +52,25 @@ export function countOrderBoxes(items: Pick<OrderItem, 'quantity'>[]): number {
 }
 
 /**
+ * "Бараа нэмэх" цонхны сонголтыг захиалгын мөрүүдэд тусгана: тоо нь солигдож, сонголтоос хасагдсан нь арилж,
+ * шинэ нь төгсгөлд нэмэгдэнэ. Цонхонд харагддаггүй (`selectableIds`-д байхгүй, ж: дууссан) барааны мөр хэвээр үлдэнэ.
+ */
+export function applyItemSelection(
+  items: OrderItemInput[],
+  selected: OrderItemInput[],
+  selectableIds: string[],
+): OrderItemInput[] {
+  const chosen = selected
+    .filter((s) => selectableIds.includes(s.productId))
+    .map((s) => ({ ...s, quantity: clampQuantity(s.quantity) }))
+  const kept = items.flatMap((item) => {
+    if (!selectableIds.includes(item.productId)) return [item]
+    return chosen.filter((c) => c.productId === item.productId)
+  })
+  return [...kept, ...chosen.filter((c) => !items.some((i) => i.productId === c.productId))]
+}
+
+/**
  * Сонгосон бараануудыг харуулах мөр болгоно. Захиалгад анхнаасаа байсан барааны нэр, үнэ нь
  * захиалах үеийнхээрээ үлдэнэ (каталогийн үнэ өөрчлөгдсөн ч).
  */

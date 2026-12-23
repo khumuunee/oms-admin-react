@@ -1,15 +1,10 @@
-import { Navigate, Outlet, useLocation } from 'react-router-dom'
+import { Navigate, Outlet } from 'react-router-dom'
 import { useSession } from '@/hooks/useAuth'
-import type { FromLocationState } from '@/types/auth'
 
-/** Нэвтрээгүй бол `/login` руу шилжүүлж, очих гэж байсан хаягийг дамжуулна. */
+/** Нэвтрээгүй бол `/login` руу шилжүүлнэ; нэвтэрсний дараа үргэлж захиалгын жагсаалт нээгдэнэ. */
 export function RequireAuth() {
   const session = useSession()
-  const { pathname, search } = useLocation()
 
-  if (!session) {
-    const state: FromLocationState = { from: `${pathname}${search}` }
-    return <Navigate to="/login" replace state={state} />
-  }
+  if (!session) return <Navigate to="/login" replace />
   return <Outlet />
 }

@@ -14,9 +14,11 @@
     "deploy:admin": "npm run build:admin && wrangler deploy --cwd apps/admin",
     "deploy:buyer": "npm run build:buyer && wrangler deploy --cwd apps/buyer",
     "typecheck": "tsc -b",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "dev": "concurrently -k -n admin,buyer -c blue,green \"npm:dev:admin\" \"npm:dev:buyer\""
   },
   "devDependencies": {
+    "concurrently": "^10.1.0",
     "oxlint": "^1.97.0",
     "typescript": "~7.0.2"
   }

@@ -1,7 +1,7 @@
-import { ReceiptText } from 'lucide-react'
+import { FilePlus, ReceiptText } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import type { OrdersLocationState } from '@oms/shared/types/order'
-import { buttonClasses } from '@oms/ui/lib/styles'
+import { buttonClasses, iconButtonClasses } from '@oms/ui/lib/styles'
 import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
 import { OrderCard } from '@/components/organisms/OrderCard'
@@ -10,7 +10,7 @@ import { PageHeader } from '@/components/organisms/PageHeader'
 import { MainLayout } from '@/components/templates/MainLayout'
 import { useOrderFilters } from '@/hooks/useOrderFilters'
 import { useMyOrders } from '@/hooks/useOrders'
-import { orderDetailPath, productListPath } from '@/lib/navigation'
+import { orderCreatePath, orderDetailPath } from '@/lib/navigation'
 import { EMPTY_FILTERED_ORDERS, EMPTY_ORDERS, ORDER_PAGE_TEXT } from '@/lib/orderMessages'
 
 export default function OrdersPage() {
@@ -22,7 +22,22 @@ export default function OrdersPage() {
 
   return (
     <MainLayout
-      header={<PageHeader title={ORDER_PAGE_TEXT.title} badge={`${filtered.length} ${ORDER_PAGE_TEXT.countSuffix}`} />}
+      header={
+        <PageHeader
+          title={ORDER_PAGE_TEXT.title}
+          badge={`${filtered.length} ${ORDER_PAGE_TEXT.countSuffix}`}
+          action={
+            <Link
+              to={orderCreatePath}
+              aria-label={ORDER_PAGE_TEXT.createLabel}
+              title={ORDER_PAGE_TEXT.createLabel}
+              className={iconButtonClasses('primary', 'lg')}
+            >
+              <FilePlus size={22} aria-hidden="true" />
+            </Link>
+          }
+        />
+      }
     >
       <OrderFilters filters={filters} onChange={updateFilter} />
 
@@ -37,7 +52,7 @@ export default function OrdersPage() {
           title={EMPTY_ORDERS.title}
           description={EMPTY_ORDERS.description}
           action={
-            <Link to={productListPath} className={`${buttonClasses()} w-full`}>
+            <Link to={orderCreatePath} className={`${buttonClasses()} w-full`}>
               {EMPTY_ORDERS.actionLabel}
             </Link>
           }

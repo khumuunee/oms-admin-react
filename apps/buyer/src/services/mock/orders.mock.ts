@@ -3,12 +3,14 @@
  * Admin-ы mock-той холбоогүй: энд илгээсэн захиалга admin-д харагдахгүй, refresh хийхэд арилна.
  *  - `?mock=empty`      — захиалгагүй
  *  - `?mock=load-error` — ачаалах API алдаа буцаана
- *  - `?mock=save-error` — захиалга илгээх API алдаа буцаана
+ *  - `?mock=save-error` — захиалга илгээх, засах API алдаа буцаана
  */
+import type { OrderItem, OrderItemInput } from '@oms/shared/types/order'
 import { mockResolveUserId } from '@/services/mock/auth.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
 import { mockFetchProducts } from '@/services/mock/products.mock'
-import type { CreateOrderInput, MyOrder } from '@/types/order'
+import { isEditable } from '@/lib/orders'
+import type { MyOrder, OrderInput } from '@/types/order'
 
 interface OrderRecord {
   userId: string
@@ -97,17 +99,24 @@ export async function mockFetchOrder(token: string, id: string): Promise<MyOrder
   return record.order
 }
 
-export async function mockCreateOrder(token: string, { paymentStatus, note, items }: CreateOrderInput): Promise<MyOrder> {
-  await delay(250)
-  if (hasMockFlag('save-error')) throw new Error('Mock: захиалга илгээхэд алдаа')
-  const userId = mockResolveUserId(token)
+/** Үнэ, нэрийг каталогоос авна. Захиалгад анхнаасаа байсан бараа дууссан ч хуучин үнээрээ үлдэнэ. */
+async function toOrderItems(items: OrderItemInput[], originalItems: OrderItem[] = []): Promise<OrderItem[]> {
   if (items.length === 0) throw new Error('Захиалга хоосон байна')
   const products = await mockFetchProducts()
-  const orderItems = items.map(({ productId, quantity }) => {
+  return items.map(({ productId, quantity }) => {
+    const original = originalItems.find((i) => i.productId === productId)
+    if (original) return { ...original, quantity }
     const product = products.find((p) => p.id === productId)
     if (!product?.inStock) throw new Error(`Бараа захиалах боломжгүй: ${productId}`)
     return { productId, name: product.name, boxPrice: product.boxPrice, quantity }
   })
+}
+
+export async function mockCreateOrder(token: string, { paymentStatus, note, items }: OrderInput): Promise<MyOrder> {
+  await delay(250)
+  if (hasMockFlag('save-error')) throw new Error('Mock: захиалга илгээхэд алдаа')
+  const userId = mockResolveUserId(token)
+  const orderItems = await toOrderItems(items)
 
   const number = nextNumber++
   const order: MyOrder = {
@@ -120,5 +129,22 @@ export async function mockCreateOrder(token: string, { paymentStatus, note, item
     note,
   }
   db = [{ userId, order }, ...db]
+  return order
+}
+
+export async function mockUpdateOrder(
+  token: string,
+  id: string,
+  { paymentStatus, note, items }: OrderInput,
+): Promise<MyOrder> {
+  await delay(250)
+  if (hasMockFlag('save-error')) throw new Error('Mock: захиалга засахад алдаа')
+  const userId = mockResolveUserId(token)
+  const record = db.find((r) => r.userId === userId && r.order.id === id)
+  if (!record) throw new Error(`Захиалга олдсонгүй: ${id}`)
+  if (!isEditable(record.order)) throw new Error(`Захиалгыг засах боломжгүй: ${id}`)
+
+  const order: MyOrder = { ...record.order, paymentStatus, note, items: await toOrderItems(items, record.order.items) }
+  db = db.map((r) => (r.order.id === id ? { userId, order } : r))
   return order
 }

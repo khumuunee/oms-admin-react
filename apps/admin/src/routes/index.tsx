@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter, Navigate } from 'react-router-dom'
 import { RequireAuth } from '@/components/templates/RequireAuth'
 import { RootLayout } from '@/components/templates/RootLayout'
 import { HELP_CONTENT, PRIVACY_CONTENT, TERMS_CONTENT } from '@/lib/infoContent'
@@ -6,7 +6,6 @@ import ChangePinPage from '@/pages/ChangePinPage'
 import CustomerCreatePage from '@/pages/CustomerCreatePage'
 import CustomerEditPage from '@/pages/CustomerEditPage'
 import CustomersPage from '@/pages/CustomersPage'
-import HomePage from '@/pages/HomePage'
 import InfoPage from '@/pages/InfoPage'
 import LoginPage from '@/pages/LoginPage'
 import NotFound from '@/pages/NotFound'
@@ -34,7 +33,7 @@ export const router = createBrowserRouter([
       {
         element: <RequireAuth />,
         children: [
-          { path: '/', element: <HomePage /> },
+          { path: '/', element: <Navigate to="/orders" replace /> },
           { path: '/orders', element: <OrdersPage /> },
           { path: '/orders/new', element: <OrderCreatePage /> },
           { path: '/orders/report', element: <OrderReportPage /> },

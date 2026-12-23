@@ -26,7 +26,7 @@ export interface ChangePinInput {
 
 export type AuthErrorCode = 'phone-not-found' | 'wrong-pin' | 'locked'
 
-/** `/login` болон цэсний дэд хуудас руу дамжуулах буцах хаяг */
+/** Цэсний дэд хуудас руу дамжуулах буцах хаяг */
 export interface FromLocationState {
   from?: string
 }

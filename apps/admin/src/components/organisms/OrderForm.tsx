@@ -38,6 +38,7 @@ export function OrderForm({
   className = '',
 }: OrderFormProps) {
   const [isPickerOpen, setIsPickerOpen] = useState(false)
+  const available = products.filter((p) => p.inStock)
 
   return (
     <>
@@ -70,9 +71,13 @@ export function OrderForm({
 
       <AddOrderItemSheet
         open={isPickerOpen}
-        products={products.filter((p) => p.inStock)}
-        onAdd={(productId) => {
-          draft.addItem(productId)
+        products={available}
+        items={draft.items}
+        onSubmit={(selected) => {
+          draft.applySelection(
+            selected,
+            available.map((p) => p.id),
+          )
           setIsPickerOpen(false)
         }}
         onClose={() => setIsPickerOpen(false)}

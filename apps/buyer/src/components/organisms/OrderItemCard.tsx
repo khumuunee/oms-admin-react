@@ -7,18 +7,18 @@ import { IconButton } from '@oms/ui/atoms/IconButton'
 import { Price } from '@oms/ui/atoms/Price'
 import { Thumbnail } from '@oms/ui/atoms/Thumbnail'
 import { QuantityStepper } from '@oms/ui/molecules/QuantityStepper'
-import { CART_TEXT } from '@/lib/cartMessages'
-import { PRODUCT_CARD_TEXT } from '@/lib/productMessages'
+import { ORDER_ITEMS_TEXT } from '@/lib/orderMessages'
 
-export interface CartItemCardProps {
+export interface OrderItemCardProps {
   line: OrderLine
+  /** Захиалах боломжгүй (дууссан) */
   outOfStock: boolean
   onQuantityChange: (quantity: number) => void
   onRemove: () => void
   className?: string
 }
 
-export function CartItemCard({ line, outOfStock, onQuantityChange, onRemove, className = '' }: CartItemCardProps) {
+export function OrderItemCard({ line, outOfStock, onQuantityChange, onRemove, className = '' }: OrderItemCardProps) {
   const { name, boxPrice, quantity, unitsPerBox, imageUrl } = line
 
   return (
@@ -32,12 +32,12 @@ export function CartItemCard({ line, outOfStock, onQuantityChange, onRemove, cla
         <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
           <h3 className="text-[15px] leading-5 font-semibold text-balance text-slate-900">{name}</h3>
           <p className="text-xs text-slate-500 tabular-nums">
-            {formatMNT(boxPrice)} / {CART_TEXT.boxUnit}
-            {unitsPerBox !== undefined && ` (${unitsPerBox} ${CART_TEXT.pieceUnit})`}
+            {formatMNT(boxPrice)} / {ORDER_ITEMS_TEXT.boxUnit}
+            {unitsPerBox !== undefined && ` (${unitsPerBox} ${ORDER_ITEMS_TEXT.pieceUnit})`}
           </p>
-          {outOfStock && <Badge variant="warning">{CART_TEXT.outOfStock}</Badge>}
+          {outOfStock && <Badge variant="warning">{ORDER_ITEMS_TEXT.outOfStock}</Badge>}
         </div>
-        <IconButton icon={Trash2} label={`${name} ${PRODUCT_CARD_TEXT.remove}`} variant="danger" onClick={onRemove} />
+        <IconButton icon={Trash2} label={`${name} ${ORDER_ITEMS_TEXT.remove}`} variant="danger" onClick={onRemove} />
       </div>
 
       {!outOfStock && (
@@ -45,14 +45,14 @@ export function CartItemCard({ line, outOfStock, onQuantityChange, onRemove, cla
           <QuantityStepper
             value={quantity}
             onChange={onQuantityChange}
-            label={`${name} ${PRODUCT_CARD_TEXT.quantity}`}
-            decreaseLabel={`${name} ${PRODUCT_CARD_TEXT.decrease}`}
-            increaseLabel={`${name} ${PRODUCT_CARD_TEXT.increase}`}
+            label={`${name} ${ORDER_ITEMS_TEXT.quantity}`}
+            decreaseLabel={`${name} ${ORDER_ITEMS_TEXT.decrease}`}
+            increaseLabel={`${name} ${ORDER_ITEMS_TEXT.increase}`}
             min={MIN_ITEM_QUANTITY}
             max={MAX_ITEM_QUANTITY}
           />
           <div className="flex flex-col items-end">
-            <span className="text-[11px] leading-[14px] font-medium text-slate-500">{CART_TEXT.subtotal}</span>
+            <span className="text-[11px] leading-[14px] font-medium text-slate-500">{ORDER_ITEMS_TEXT.subtotal}</span>
             <Price amount={boxPrice * quantity} />
           </div>
         </div>
