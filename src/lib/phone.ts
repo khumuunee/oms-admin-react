@@ -13,3 +13,8 @@ export function toLocalPhone(value: string): string {
 export function formatPhone(phone: string): string {
   return phone.length > 4 ? `${phone.slice(0, 4)}-${phone.slice(4)}` : phone
 }
+
+/** "99114820" → "+976 9911-4820" */
+export function toFullPhone(phone: string): string {
+  return `+976 ${formatPhone(phone)}`
+}

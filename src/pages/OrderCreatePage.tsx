@@ -6,7 +6,7 @@ import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDia
 import { OrderForm } from '@/components/organisms/OrderForm'
 import { OrderSummaryBar } from '@/components/organisms/OrderSummaryBar'
 import { OrderFormLayout } from '@/components/templates/OrderFormLayout'
-import { useCustomers } from '@/hooks/useCustomers'
+import { useSelectableCustomers } from '@/hooks/useCustomers'
 import { useOrderDraft } from '@/hooks/useOrderDraft'
 import { useCreateOrder, useNextOrderCode } from '@/hooks/useOrders'
 import { useProducts } from '@/hooks/useProducts'
@@ -21,7 +21,7 @@ const LIST_PATH = '/orders'
 export default function OrderCreatePage() {
   const navigate = useNavigate()
   const toast = useToast()
-  const customersQuery = useCustomers()
+  const customersQuery = useSelectableCustomers()
   const productsQuery = useProducts()
   const { data: orderCode } = useNextOrderCode()
   const createOrder = useCreateOrder()

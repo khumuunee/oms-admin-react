@@ -3,6 +3,9 @@ import { RequireAuth } from '@/components/templates/RequireAuth'
 import { RootLayout } from '@/components/templates/RootLayout'
 import { HELP_CONTENT, PRIVACY_CONTENT, TERMS_CONTENT } from '@/lib/infoContent'
 import ChangePinPage from '@/pages/ChangePinPage'
+import CustomerCreatePage from '@/pages/CustomerCreatePage'
+import CustomerEditPage from '@/pages/CustomerEditPage'
+import CustomersPage from '@/pages/CustomersPage'
 import HomePage from '@/pages/HomePage'
 import InfoPage from '@/pages/InfoPage'
 import LoginPage from '@/pages/LoginPage'
@@ -45,6 +48,9 @@ export const router = createBrowserRouter([
           { path: '/shipments/:id/orders', element: <ShipmentDeliveryPage /> },
           { path: '/payments', element: <PaymentsPage /> },
           { path: '/payments/:id', element: <PaymentDetailPage /> },
+          { path: '/customers', element: <CustomersPage /> },
+          { path: '/customers/new', element: <CustomerCreatePage /> },
+          { path: '/customers/:id', element: <CustomerEditPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/profile/pin', element: <ChangePinPage /> },
           { path: '/privacy', element: <InfoPage content={PRIVACY_CONTENT} /> },

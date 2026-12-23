@@ -6,7 +6,7 @@ import { OrderEditSheet } from '@/components/organisms/OrderEditSheet'
 import { OrderSlipDialog } from '@/components/organisms/OrderSlipDialog'
 import { ShipmentForm, type ShipmentOrdersState } from '@/components/organisms/ShipmentForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
-import { useCustomers } from '@/hooks/useCustomers'
+import { useSelectableCustomers } from '@/hooks/useCustomers'
 import { useProducts } from '@/hooks/useProducts'
 import { useShipmentDraft } from '@/hooks/useShipmentDraft'
 import { useRefreshShipments, useShipment, useShippableOrders, useUpdateShipment } from '@/hooks/useShipments'
@@ -50,7 +50,7 @@ function ShipmentEditor({ shipment }: ShipmentEditorProps) {
   const toast = useToast()
   const draft = useShipmentDraft({ market: shipment.market, selectedIds: shipment.orderIds })
   const ordersQuery = useShippableOrders(shipment.market, shipment.id)
-  const customersQuery = useCustomers()
+  const customersQuery = useSelectableCustomers()
   const productsQuery = useProducts()
   const updateShipment = useUpdateShipment()
   const refreshShipments = useRefreshShipments()

@@ -5,7 +5,7 @@ import { OrderReportSummary } from '@/components/organisms/OrderReportSummary'
 import { OrderSlipDialog } from '@/components/organisms/OrderSlipDialog'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { MainLayout } from '@/components/templates/MainLayout'
-import { useCustomers } from '@/hooks/useCustomers'
+import { useSelectableCustomers } from '@/hooks/useCustomers'
 import { useOrderReport } from '@/hooks/useOrderReport'
 import { useOrders } from '@/hooks/useOrders'
 import { useProducts } from '@/hooks/useProducts'
@@ -19,7 +19,7 @@ const LIST_PATH = '/orders'
 
 export default function OrderReportPage() {
   const ordersQuery = useOrders()
-  const customersQuery = useCustomers()
+  const customersQuery = useSelectableCustomers()
   const productsQuery = useProducts()
   const { data: orders = [] } = ordersQuery
   const { data: customers = [] } = customersQuery

@@ -6,7 +6,7 @@ import { OrderEditSheet } from '@/components/organisms/OrderEditSheet'
 import { OrderSlipDialog } from '@/components/organisms/OrderSlipDialog'
 import { ShipmentForm, type ShipmentOrdersState } from '@/components/organisms/ShipmentForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
-import { useCustomers } from '@/hooks/useCustomers'
+import { useSelectableCustomers } from '@/hooks/useCustomers'
 import { useProducts } from '@/hooks/useProducts'
 import { useShipmentDraft } from '@/hooks/useShipmentDraft'
 import { useCreateShipment, useRefreshShipments, useShipmentMarkets, useShippableOrders } from '@/hooks/useShipments'
@@ -27,7 +27,7 @@ export default function ShipmentCreatePage() {
   const markets = marketsQuery.data ?? []
   const market = draft.market || (markets[0] ?? '')
   const ordersQuery = useShippableOrders(market)
-  const customersQuery = useCustomers()
+  const customersQuery = useSelectableCustomers()
   const productsQuery = useProducts()
   const createShipment = useCreateShipment()
   const refreshShipments = useRefreshShipments()

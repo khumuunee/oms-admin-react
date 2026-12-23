@@ -88,7 +88,7 @@ export async function mockFetchShipment(id: string): Promise<Shipment> {
 export async function mockFetchShipmentMarkets(): Promise<string[]> {
   await delay(100)
   failIfLoadError()
-  return [...new Set(MOCK_CUSTOMERS.map((c) => c.market))]
+  return [...new Set(MOCK_CUSTOMERS.map((c) => c.market).filter(Boolean))]
 }
 
 /** `shipmentId` өгвөл тухайн ачилтын захиалгууд ч багтана (засах үед). */

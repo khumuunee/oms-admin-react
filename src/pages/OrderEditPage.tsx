@@ -5,7 +5,7 @@ import { HandoverPaymentDialog } from '@/components/organisms/HandoverPaymentDia
 import { OrderForm } from '@/components/organisms/OrderForm'
 import { OrderSummaryBar } from '@/components/organisms/OrderSummaryBar'
 import { OrderFormLayout } from '@/components/templates/OrderFormLayout'
-import { useCustomers } from '@/hooks/useCustomers'
+import { useSelectableCustomers } from '@/hooks/useCustomers'
 import { useOrderEditor } from '@/hooks/useOrderEditor'
 import { useOrder } from '@/hooks/useOrders'
 import { useProducts } from '@/hooks/useProducts'
@@ -22,7 +22,7 @@ const LIST_PATH = '/orders'
 export default function OrderEditPage() {
   const { id = '' } = useParams()
   const { data: order, isPending: isOrderPending } = useOrder(id)
-  const { data: customers, isPending: isCustomersPending } = useCustomers()
+  const { data: customers, isPending: isCustomersPending } = useSelectableCustomers()
   const { data: products, isPending: isProductsPending } = useProducts()
 
   if (order && customers && products) {
