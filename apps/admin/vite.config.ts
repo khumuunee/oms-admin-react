@@ -6,6 +6,8 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Buyer (5174)-тай зэрэг ажиллана.
+  server: { port: 5173, strictPort: true },
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, './src') },
   },

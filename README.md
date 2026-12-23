@@ -25,6 +25,6 @@ npm run build:buyer
 | | admin | buyer |
 |---|---|---|
 | Root directory | `apps/admin` | `apps/buyer` |
-| Build watch paths | `apps/admin/*`, `packages/*`, `package-lock.json` | `apps/buyer/*`, `packages/*`, `package-lock.json` |
+| Build watch paths | `apps/admin/*`, `packages/*`, `package.json`, `package-lock.json`, `tsconfig.base.json` | `apps/buyer/*`, `packages/*`, `package.json`, `package-lock.json`, `tsconfig.base.json` |
 
 `packages/` өөрчлөгдвөл хоёр апп хоёулаа дахин deploy болно.

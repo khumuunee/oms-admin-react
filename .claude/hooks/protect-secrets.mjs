@@ -8,6 +8,11 @@ const PROTECTED = [
   { name: 'wrangler config', re: /\bwrangler\.(jsonc|json|toml)\b/ },
 ];
 
+// Paths inside node_modules are fine, but only that path is exempt, not the rest of the command.
+// A path with `..` can lead back out of node_modules, so it is still checked.
+const dropNodeModulesPaths = (value) =>
+  value.replace(/[^\s"'`;|&<>()]*\bnode_modules\b[^\s"'`;|&<>()]*/g, (path) => (path.includes('..') ? path : ''));
+
 let input;
 try {
   input = JSON.parse(readFileSync(0, 'utf8'));
@@ -18,7 +23,7 @@ try {
 const ti = input.tool_input ?? {};
 const candidates = [ti.file_path, ti.notebook_path, ti.path, ti.pattern, ti.glob, ti.command]
   .filter((v) => typeof v === 'string' && v.length > 0)
-  .filter((v) => !/node_modules/.test(v));
+  .map(dropNodeModulesPaths);
 
 for (const value of candidates) {
   const hit = PROTECTED.find((p) => p.re.test(value));

@@ -21,12 +21,14 @@ export function useMyOrders() {
   })
 }
 
+/** gcTime 0: формын анхны утга хуучирсан cache-ээс (ж: админ өөрчилсөн) үүсэхээс сэргийлнэ. */
 export function useMyOrder(id: string) {
   const userId = useSession()?.user.id
   return useQuery({
     queryKey: orderKeys.detail(userId, id),
     queryFn: async () => getMyOrder(sessionStore.require().token, id),
     enabled: userId !== undefined,
+    gcTime: 0,
   })
 }
 
@@ -50,10 +52,8 @@ export function useUpdateOrder(id: string) {
   const userId = useSession()?.user.id
   return useMutation({
     mutationFn: async (input: OrderInput) => updateOrder(sessionStore.require().token, id, input),
-    onSuccess: (order) => {
-      // Дахин нээхэд форм хуучин cache-ээс бөглөгдөхгүй
-      queryClient.setQueryData(orderKeys.detail(userId, id), order)
-      void queryClient.invalidateQueries({ queryKey: orderKeys.list(userId) })
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: orderKeys.all(userId) })
     },
     onError: () =>
       Promise.all([
