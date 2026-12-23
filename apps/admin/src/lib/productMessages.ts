@@ -1,4 +1,4 @@
-import type { EmptyStateContent } from '@/types/common'
+import type { EmptyStateContent } from '@oms/shared/types/common'
 
 /** Ямар ч бараа бүртгэгдээгүй үеийн хоосон төлөв. */
 export const EMPTY_CATALOG_CONTENT: EmptyStateContent = {

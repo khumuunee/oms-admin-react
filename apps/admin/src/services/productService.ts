@@ -1,5 +1,4 @@
-import type { Product, ProductCategory, ProductInput, ProductOrigin } from '@/types/product'
-// TODO(BE): Hono API холбогдмогц доорх mock импортыг устгаад fetch дуудлагаар солино.
+import type { Product, ProductCategory, ProductOrigin } from '@oms/shared/types/product'
 import {
   mockAddCategory,
   mockAddOrigin,
@@ -12,6 +11,8 @@ import {
   mockUpdateProduct,
   mockUpdateProductStock,
 } from '@/services/mock/products.mock'
+import type { ProductInput } from '@/types/product'
+// TODO(BE): Hono API холбогдмогц доорх mock импортыг устгаад fetch дуудлагаар солино.
 
 export function getProducts(): Promise<Product[]> {
   return mockFetchProducts() // → GET /products

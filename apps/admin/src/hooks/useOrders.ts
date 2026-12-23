@@ -1,6 +1,14 @@
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query'
-import { createOrder, getNextOrderCode, getOrder, getOrders, updateOrder, updateOrderStatus } from '@/services/orderService'
-import type { HandoverPayment, Order, OrderInput, OrderStatus } from '@/types/order'
+import type { Order, OrderStatus } from '@oms/shared/types/order'
+import {
+  createOrder,
+  getNextOrderCode,
+  getOrder,
+  getOrders,
+  updateOrder,
+  updateOrderStatus,
+} from '@/services/orderService'
+import type { HandoverPayment, OrderInput } from '@/types/order'
 
 export const orderKeys = {
   all: ['orders'] as const,

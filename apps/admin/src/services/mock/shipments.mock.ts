@@ -6,11 +6,12 @@
  *  - `?mock=load-error` — ачаалах API алдаа буцаана
  *  - `?mock=save-error` — ачилт үүсгэх / засах, захиалга хүлээлцэх API алдаа буцаана
  */
+import type { Order } from '@oms/shared/types/order'
 import { calcShipmentTotals } from '@/lib/shipments'
 import { MOCK_CUSTOMERS } from '@/services/mock/customers.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
 import { MOCK_ORDERS, mockFetchOrders, mockUpdateOrderStatus } from '@/services/mock/orders.mock'
-import type { HandoverPayment, Order } from '@/types/order'
+import type { HandoverPayment } from '@/types/order'
 import type { Shipment, ShipmentInput, ShipmentStatus, ShipmentUpdateInput } from '@/types/shipment'
 
 interface ShipmentSeed {

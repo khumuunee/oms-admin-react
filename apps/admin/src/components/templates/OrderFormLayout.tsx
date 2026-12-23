@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import type { OrderStatus } from '@oms/shared/types/order'
+import { OrderStatusBadge } from '@oms/ui/molecules/OrderStatusBadge'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { MainLayout } from '@/components/templates/MainLayout'
-import type { OrderStatus } from '@/types/order'
 
 export interface OrderFormLayoutProps {
   title: string

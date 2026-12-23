@@ -1,7 +1,7 @@
-import { calcUnitPrice } from '@/lib/productFilters'
-import type { OrderItem } from '@/types/order'
+import { calcUnitPrice } from '@oms/shared/lib/products'
+import type { OrderItem } from '@oms/shared/types/order'
+import type { Product } from '@oms/shared/types/product'
 import type { OrderSlipRow, SlipCompany } from '@/types/orderSlip'
-import type { Product } from '@/types/product'
 
 // TODO(BE): түр утга — байгууллагын бодит нэр, дансаар солино.
 export const SLIP_COMPANY: SlipCompany = {

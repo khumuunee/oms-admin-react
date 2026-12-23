@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { StatusMessage } from '@/components/molecules/StatusMessage'
+import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { PaymentFilters } from '@/components/organisms/PaymentFilters'
 import { PaymentList } from '@/components/organisms/PaymentList'

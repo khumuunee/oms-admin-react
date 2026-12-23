@@ -1,8 +1,8 @@
 import { Store } from 'lucide-react'
-import { FilterChips } from '@/components/molecules/FilterChips'
-import { SelectField } from '@/components/molecules/SelectField'
+import type { Option } from '@oms/shared/types/common'
+import { FilterChips } from '@oms/ui/molecules/FilterChips'
+import { SelectField } from '@oms/ui/molecules/SelectField'
 import { SHIPMENT_FILTER_TEXT } from '@/lib/shipmentMessages'
-import type { Option } from '@/types/common'
 import type { ShipmentFilterState, ShipmentMarketFilter, ShipmentStatusFilter } from '@/types/shipment'
 
 export interface ShipmentFiltersProps {

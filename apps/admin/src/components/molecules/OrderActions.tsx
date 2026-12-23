@@ -1,10 +1,10 @@
 import { Check, Eye, Pencil, Truck, Undo2, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { IconButton } from '@/components/atoms/IconButton'
+import type { OrderStatus } from '@oms/shared/types/order'
+import { IconButton } from '@oms/ui/atoms/IconButton'
+import { iconButtonClasses } from '@oms/ui/lib/styles'
 import { PrintSlipButton } from '@/components/molecules/PrintSlipButton'
 import { ORDER_CARD_TEXT } from '@/lib/orderMessages'
-import { iconButtonClasses } from '@/lib/styles'
-import type { OrderStatus } from '@/types/order'
 
 export interface OrderActionsProps {
   status: OrderStatus

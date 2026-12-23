@@ -1,5 +1,5 @@
 ﻿import { Rocket } from 'lucide-react'
-import { Button } from '@/components/atoms/Button'
+import { Button } from '@oms/ui/atoms/Button'
 
 export default function HomePage() {
   return (

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
+import type { Product } from '@oms/shared/types/product'
 import { filterProducts, INITIAL_PRODUCT_FILTERS } from '@/lib/productFilters'
-import type { Product, ProductFilterState } from '@/types/product'
+import type { ProductFilterState } from '@/types/product'
 
 export function useProductFilters(products: Product[]) {
   const [filters, setFilters] = useState<ProductFilterState>(INITIAL_PRODUCT_FILTERS)

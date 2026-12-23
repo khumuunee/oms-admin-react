@@ -1,12 +1,13 @@
 import { useId } from 'react'
-import { Input } from '@/components/atoms/Input'
-import { ChoiceButtons } from '@/components/molecules/ChoiceButtons'
-import { FormField } from '@/components/molecules/FormField'
-import { OrderPaymentBadge } from '@/components/molecules/OrderPaymentBadge'
+import { ORDER_STATUS_CHOICES } from '@oms/shared/lib/orders'
+import type { OrderPaymentStatus, OrderStatus } from '@oms/shared/types/order'
+import { Input } from '@oms/ui/atoms/Input'
+import { cardClasses } from '@oms/ui/lib/styles'
+import { ChoiceButtons } from '@oms/ui/molecules/ChoiceButtons'
+import { FormField } from '@oms/ui/molecules/FormField'
+import { OrderPaymentBadge } from '@oms/ui/molecules/OrderPaymentBadge'
 import { ORDER_DETAILS_TEXT } from '@/lib/orderMessages'
-import { ORDER_PAYMENT_CHOICES, ORDER_STATUS_CHOICES } from '@/lib/orders'
-import { cardClasses } from '@/lib/styles'
-import type { OrderPaymentStatus, OrderStatus } from '@/types/order'
+import { ORDER_PAYMENT_CHOICES } from '@/lib/orders'
 
 export interface OrderDetailsSectionProps {
   status: OrderStatus

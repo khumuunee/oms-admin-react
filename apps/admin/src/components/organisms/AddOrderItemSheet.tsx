@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { X } from 'lucide-react'
-import { IconButton } from '@/components/atoms/IconButton'
+import type { Product } from '@oms/shared/types/product'
+import { IconButton } from '@oms/ui/atoms/IconButton'
+import { SearchBar } from '@oms/ui/molecules/SearchBar'
+import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
+import { Modal } from '@oms/ui/organisms/Modal'
 import { ProductPickRow } from '@/components/molecules/ProductPickRow'
-import { SearchBar } from '@/components/molecules/SearchBar'
-import { StatusMessage } from '@/components/molecules/StatusMessage'
-import { Modal } from '@/components/organisms/Modal'
 import { ADD_ORDER_ITEM_TEXT } from '@/lib/orderMessages'
-import type { Product } from '@/types/product'
 
 export interface AddOrderItemSheetProps {
   open: boolean

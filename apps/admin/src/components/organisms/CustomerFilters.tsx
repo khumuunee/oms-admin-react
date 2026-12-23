@@ -1,8 +1,8 @@
 import { Store } from 'lucide-react'
-import { SearchBar } from '@/components/molecules/SearchBar'
-import { SelectField } from '@/components/molecules/SelectField'
+import type { Option } from '@oms/shared/types/common'
+import { SearchBar } from '@oms/ui/molecules/SearchBar'
+import { SelectField } from '@oms/ui/molecules/SelectField'
 import { CUSTOMER_FILTER_TEXT as T } from '@/lib/customerMessages'
-import type { Option } from '@/types/common'
 import type { CustomerFilterState } from '@/types/customer'
 
 export interface CustomerFiltersProps {

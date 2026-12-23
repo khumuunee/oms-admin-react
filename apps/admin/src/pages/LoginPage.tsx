@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
+import { formatPhone } from '@oms/shared/lib/phone'
+import { AuthLayout } from '@oms/ui/templates/AuthLayout'
 import { LoginPhoneForm } from '@/components/organisms/LoginPhoneForm'
 import { LoginPinForm } from '@/components/organisms/LoginPinForm'
-import { AuthLayout } from '@/components/templates/AuthLayout'
 import { useSession } from '@/hooks/useAuth'
 import { useBackPath } from '@/hooks/useBackPath'
 import { LOGIN_TEXT } from '@/lib/authMessages'
-import { formatPhone } from '@/lib/phone'
 import { getRememberedPhone } from '@/lib/rememberedPhone'
 
 export default function LoginPage() {

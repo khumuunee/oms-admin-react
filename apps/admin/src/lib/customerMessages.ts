@@ -1,5 +1,5 @@
-import type { AddOptionDialogContent, EmptyStateContent } from '@/types/common'
-import type { CustomerRequestType } from '@/types/customerRequest'
+import type { AddOptionDialogContent, EmptyStateContent } from '@oms/shared/types/common'
+import type { CustomerRequestType } from '@oms/shared/types/customerRequest'
 
 export const CUSTOMER_PAGE_TEXT = {
   title: 'Харилцагч',

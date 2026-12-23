@@ -1,8 +1,10 @@
 import { useMemo } from 'react'
 import { UserPlus } from 'lucide-react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { SegmentedControl } from '@/components/molecules/SegmentedControl'
-import { StatusMessage } from '@/components/molecules/StatusMessage'
+import type { Option } from '@oms/shared/types/common'
+import { iconButtonClasses } from '@oms/ui/lib/styles'
+import { SegmentedControl } from '@oms/ui/molecules/SegmentedControl'
+import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
 import { CustomerFilters } from '@/components/organisms/CustomerFilters'
 import { CustomerList } from '@/components/organisms/CustomerList'
 import { CustomerRequestFilters } from '@/components/organisms/CustomerRequestFilters'
@@ -23,8 +25,6 @@ import {
 import { REQUEST_STATUS_OPTIONS, REQUEST_TYPE_OPTIONS } from '@/lib/customerRequests'
 import { customerCreatePath, customerDetailPath, CUSTOMERS_TAB_PARAM } from '@/lib/customers'
 import { toMarketOptions } from '@/lib/shipments'
-import { iconButtonClasses } from '@/lib/styles'
-import type { Option } from '@/types/common'
 import type { CustomersLocationState, CustomersTab } from '@/types/customer'
 
 export default function CustomersPage() {

@@ -1,8 +1,8 @@
 import { ChevronRight, Trash2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Button } from '@/components/atoms/Button'
-import { formatMNT } from '@/lib/format'
-import { buttonClasses } from '@/lib/styles'
+import { formatMNT } from '@oms/shared/lib/format'
+import { Button } from '@oms/ui/atoms/Button'
+import { buttonClasses } from '@oms/ui/lib/styles'
 
 export interface ProductCardFooterProps {
   unitPrice: number

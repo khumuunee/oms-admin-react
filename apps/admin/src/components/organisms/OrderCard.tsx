@@ -1,13 +1,13 @@
-import { LabeledTotal } from '@/components/molecules/LabeledTotal'
+import { formatDateTime } from '@oms/shared/lib/format'
+import { calcOrderTotal, countOrderBoxes } from '@oms/shared/lib/orders'
+import type { Order, OrderStatus } from '@oms/shared/types/order'
+import { useHighlightScroll } from '@oms/ui/hooks/useHighlightScroll'
+import { LabeledTotal } from '@oms/ui/molecules/LabeledTotal'
+import { OrderPaymentBadge } from '@oms/ui/molecules/OrderPaymentBadge'
+import { OrderStatusBadge } from '@oms/ui/molecules/OrderStatusBadge'
 import { OrderActions } from '@/components/molecules/OrderActions'
-import { OrderPaymentBadge } from '@/components/molecules/OrderPaymentBadge'
-import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
-import { useHighlightScroll } from '@/hooks/useHighlightScroll'
 import { getCustomerLabel } from '@/lib/customers'
-import { formatDateTime } from '@/lib/format'
 import { ORDER_CARD_TEXT } from '@/lib/orderMessages'
-import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
-import type { Order, OrderStatus } from '@/types/order'
 
 export interface OrderCardProps {
   order: Order

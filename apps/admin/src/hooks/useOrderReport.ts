@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
+import type { Order } from '@oms/shared/types/order'
 import { ALL_CUSTOMERS, createOrderReportFilters, filterReportOrders, validateReportDates } from '@/lib/orderReport'
-import type { Order } from '@/types/order'
 import type { OrderReportFilterState } from '@/types/report'
 
 /** `filters` — формын ноорог, `applied` — «Хайх» дарж хэрэгжүүлсэн шүүлтүүр. */

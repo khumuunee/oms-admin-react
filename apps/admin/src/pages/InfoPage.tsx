@@ -1,11 +1,11 @@
 import { FileText } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { InfoPageContent } from '@oms/shared/types/info'
+import { cardClasses } from '@oms/ui/lib/styles'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { MainLayout } from '@/components/templates/MainLayout'
 import { useBackPath } from '@/hooks/useBackPath'
 import { INFO_PENDING } from '@/lib/infoContent'
-import { cardClasses } from '@/lib/styles'
-import type { InfoPageContent } from '@/types/info'
 
 export interface InfoPageProps {
   content: InfoPageContent

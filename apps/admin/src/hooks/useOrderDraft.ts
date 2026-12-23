@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { clampQuantity } from '@oms/shared/lib/orders'
+import type { OrderItemInput, OrderPaymentStatus, OrderStatus } from '@oms/shared/types/order'
 import { EMPTY_ORDER_DRAFT } from '@/lib/orderForm'
-import { clampQuantity } from '@/lib/orders'
-import type { OrderDraftValues, OrderItemInput, OrderPaymentStatus, OrderStatus } from '@/types/order'
+import type { OrderDraftValues } from '@/types/order'
 
 /** Захиалга үүсгэх / засах формын local төлөв. */
 export function useOrderDraft(initial: OrderDraftValues = EMPTY_ORDER_DRAFT) {

@@ -1,9 +1,9 @@
-import { Thumbnail } from '@/components/atoms/Thumbnail'
+import { getUnitPrice } from '@oms/shared/lib/products'
+import type { Product } from '@oms/shared/types/product'
+import { Thumbnail } from '@oms/ui/atoms/Thumbnail'
+import { ProductSummary } from '@oms/ui/molecules/ProductSummary'
 import { LabeledSwitch } from '@/components/molecules/LabeledSwitch'
 import { ProductCardFooter } from '@/components/molecules/ProductCardFooter'
-import { ProductSummary } from '@/components/molecules/ProductSummary'
-import { getUnitPrice } from '@/lib/productFilters'
-import type { Product } from '@/types/product'
 
 export interface ProductCardProps {
   product: Product

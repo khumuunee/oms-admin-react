@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
+import type { Customer } from '@oms/shared/types/customer'
 import { filterCustomers, INITIAL_CUSTOMER_FILTERS } from '@/lib/customerFilters'
-import type { Customer, CustomerFilterState } from '@/types/customer'
+import type { CustomerFilterState } from '@/types/customer'
 
 export function useCustomerFilters(customers: Customer[]) {
   const [filters, setFilters] = useState<CustomerFilterState>(INITIAL_CUSTOMER_FILTERS)

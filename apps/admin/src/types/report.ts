@@ -1,4 +1,4 @@
-import type { OrderStatusFilter } from '@/types/order'
+import type { OrderStatusFilter } from '@oms/shared/types/order'
 
 /** Захиалгын тайлангийн шүүлтүүр. Огноонууд `YYYY-MM-DD`, хоёр захын өдөр орно. */
 export interface OrderReportFilterState {

@@ -1,8 +1,8 @@
-import { formatNumber, toDateKey } from '@/lib/format'
-import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
+import { formatNumber, toDateKey } from '@oms/shared/lib/format'
+import { calcOrderTotal, countOrderBoxes } from '@oms/shared/lib/orders'
+import type { Order } from '@oms/shared/types/order'
+import type { Product } from '@oms/shared/types/product'
 import { ORDER_SLIP_TEXT as T, SLIP_COMPANY, toOrderSlipRows } from '@/lib/orderSlip'
-import type { Order } from '@/types/order'
-import type { Product } from '@/types/product'
 
 export interface OrderSlipProps {
   order: Order

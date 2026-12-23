@@ -1,10 +1,10 @@
+import { formatPhone } from '@oms/shared/lib/phone'
+import { cardClasses } from '@oms/ui/lib/styles'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { MainLayout } from '@/components/templates/MainLayout'
 import { useSession } from '@/hooks/useAuth'
 import { useBackPath } from '@/hooks/useBackPath'
 import { PROFILE_TEXT } from '@/lib/authMessages'
-import { formatPhone } from '@/lib/phone'
-import { cardClasses } from '@/lib/styles'
 
 export default function ProfilePage() {
   const session = useSession()

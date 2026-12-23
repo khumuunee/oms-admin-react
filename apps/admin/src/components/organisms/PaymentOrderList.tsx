@@ -1,7 +1,7 @@
-import { Price } from '@/components/atoms/Price'
-import { formatDateTime } from '@/lib/format'
+import { formatDateTime } from '@oms/shared/lib/format'
+import type { PaymentOrder } from '@oms/shared/types/payment'
+import { Price } from '@oms/ui/atoms/Price'
 import { PAYMENT_DETAIL_TEXT as T } from '@/lib/paymentMessages'
-import type { PaymentOrder } from '@/types/payment'
 
 export interface PaymentOrderListProps {
   orders: PaymentOrder[]

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Truck } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { ShipmentCard } from '@/components/organisms/ShipmentCard'
 import { EMPTY_FILTERED_SHIPMENTS, SHIPMENT_CARD_TEXT } from '@/lib/shipmentMessages'
 import type { Shipment } from '@/types/shipment'

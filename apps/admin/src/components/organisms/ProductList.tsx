@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { Package } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { Product } from '@oms/shared/types/product'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { ProductCard } from '@/components/organisms/ProductCard'
-import type { Product } from '@/types/product'
 
 export interface ProductListProps {
   products: Product[]

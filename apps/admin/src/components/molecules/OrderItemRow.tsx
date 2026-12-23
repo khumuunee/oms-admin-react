@@ -1,4 +1,4 @@
-import { Price } from '@/components/atoms/Price'
+import { Price } from '@oms/ui/atoms/Price'
 import { SHIPMENT_HANDOVER_TEXT } from '@/lib/shipmentMessages'
 import type { ShipmentOrderItemRow } from '@/types/shipment'
 

@@ -1,4 +1,4 @@
-import type { EmptyStateContent } from '@/types/common'
+import type { EmptyStateContent } from '@oms/shared/types/common'
 
 export const SHIPMENT_PAGE_TEXT = {
   title: 'Ачилт',

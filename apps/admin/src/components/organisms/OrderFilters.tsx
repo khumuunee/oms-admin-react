@@ -1,8 +1,8 @@
-import { FilterChips } from '@/components/molecules/FilterChips'
-import { SearchBar } from '@/components/molecules/SearchBar'
+import type { Option } from '@oms/shared/types/common'
+import type { OrderFilterState, OrderStatusFilter } from '@oms/shared/types/order'
+import { FilterChips } from '@oms/ui/molecules/FilterChips'
+import { SearchBar } from '@oms/ui/molecules/SearchBar'
 import { ORDER_FILTER_TEXT } from '@/lib/orderMessages'
-import type { Option } from '@/types/common'
-import type { OrderFilterState, OrderStatusFilter } from '@/types/order'
 
 export interface OrderFiltersProps {
   filters: OrderFilterState

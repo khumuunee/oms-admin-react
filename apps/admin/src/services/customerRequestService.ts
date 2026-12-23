@@ -1,11 +1,11 @@
-import type { CustomerRequest } from '@/types/customerRequest'
-// TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
-// PIN цуцлах, блок гаргах үйлдлийг батлах үед сервер талд хийнэ.
+import type { CustomerRequest } from '@oms/shared/types/customerRequest'
 import {
   mockApproveCustomerRequest,
   mockFetchCustomerRequests,
   mockReturnCustomerRequest,
 } from '@/services/mock/customerRequests.mock'
+// TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
+// PIN цуцлах, блок гаргах үйлдлийг батлах үед сервер талд хийнэ.
 
 export function getCustomerRequests(): Promise<CustomerRequest[]> {
   return mockFetchCustomerRequests() // → GET /customer-requests

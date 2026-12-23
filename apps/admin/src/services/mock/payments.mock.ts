@@ -6,10 +6,10 @@
  *  - `?mock=load-error` — ачаалах API алдаа буцаана
  *  - `?mock=save-error` — батлах / буцаах API алдаа буцаана
  */
-import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
+import { calcOrderTotal, countOrderBoxes } from '@oms/shared/lib/orders'
+import type { Payment, PaymentOrder } from '@oms/shared/types/payment'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
 import { MOCK_ORDERS, mockCloseOrderCredits } from '@/services/mock/orders.mock'
-import type { Payment, PaymentOrder } from '@/types/payment'
 
 interface PaymentSeed extends Pick<Payment, 'createdAt' | 'status' | 'returnReason' | 'resolvedAt'> {
   number: number

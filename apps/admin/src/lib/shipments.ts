@@ -1,8 +1,8 @@
+import { calcOrderTotal, countOrderBoxes } from '@oms/shared/lib/orders'
+import type { Option } from '@oms/shared/types/common'
+import type { Order, OrderItem } from '@oms/shared/types/order'
+import type { Product } from '@oms/shared/types/product'
 import { SHIPMENT_FILTER_TEXT, SHIPMENT_FORM_TEXT } from '@/lib/shipmentMessages'
-import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
-import type { Option } from '@/types/common'
-import type { Order, OrderItem } from '@/types/order'
-import type { Product } from '@/types/product'
 import type {
   Shipment,
   ShipmentFilterState,

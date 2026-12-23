@@ -1,8 +1,8 @@
 import { Store, Truck } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { Order } from '@oms/shared/types/order'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { ShipmentOrderOption } from '@/components/organisms/ShipmentOrderOption'
 import { EMPTY_SHIPPABLE_ORDERS, EMPTY_STALL_SEARCH } from '@/lib/shipmentMessages'
-import type { Order } from '@/types/order'
 
 export interface ShipmentOrderPickerProps {
   /** Хайлтаар шүүгдсэн захиалгууд */

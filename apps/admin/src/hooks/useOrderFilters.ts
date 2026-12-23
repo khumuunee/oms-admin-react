@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { filterOrders, INITIAL_ORDER_FILTERS } from '@/lib/orders'
-import type { Order, OrderFilterState } from '@/types/order'
+import { INITIAL_ORDER_FILTERS } from '@oms/shared/lib/orders'
+import type { Order, OrderFilterState } from '@oms/shared/types/order'
+import { filterOrders } from '@/lib/orders'
 
 export function useOrderFilters(orders: Order[]) {
   const [filters, setFilters] = useState<OrderFilterState>(INITIAL_ORDER_FILTERS)

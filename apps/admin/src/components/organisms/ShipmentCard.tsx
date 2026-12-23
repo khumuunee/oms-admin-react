@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom'
-import { Price } from '@/components/atoms/Price'
+import { formatDateTime } from '@oms/shared/lib/format'
+import { Price } from '@oms/ui/atoms/Price'
+import { useHighlightScroll } from '@oms/ui/hooks/useHighlightScroll'
+import { buttonClasses } from '@oms/ui/lib/styles'
 import { ShipmentStatusBadge } from '@/components/molecules/ShipmentStatusBadge'
-import { useHighlightScroll } from '@/hooks/useHighlightScroll'
-import { formatDateTime } from '@/lib/format'
 import { SHIPMENT_CARD_TEXT } from '@/lib/shipmentMessages'
-import { buttonClasses } from '@/lib/styles'
 import type { Shipment } from '@/types/shipment'
 
 export interface ShipmentCardProps {

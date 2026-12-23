@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { calcUnitPrice } from '@/lib/productFilters'
+import { calcUnitPrice } from '@oms/shared/lib/products'
 import type { ProductFormValues } from '@/types/product'
 
 /** Бараа нэмэх / засах формын local төлөв. */

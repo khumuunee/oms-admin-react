@@ -1,10 +1,10 @@
 import { useId } from 'react'
+import type { Customer } from '@oms/shared/types/customer'
+import { cardClasses } from '@oms/ui/lib/styles'
+import { FormField } from '@oms/ui/molecules/FormField'
+import { SelectField } from '@oms/ui/molecules/SelectField'
 import { ContactInfo } from '@/components/molecules/ContactInfo'
-import { FormField } from '@/components/molecules/FormField'
-import { SelectField } from '@/components/molecules/SelectField'
 import { ORDER_CUSTOMER_TEXT } from '@/lib/orderMessages'
-import { cardClasses } from '@/lib/styles'
-import type { Customer } from '@/types/customer'
 
 export interface OrderCustomerSectionProps {
   customers: Customer[]

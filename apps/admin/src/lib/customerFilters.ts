@@ -1,6 +1,7 @@
+import type { Customer } from '@oms/shared/types/customer'
 import { matchesCustomer } from '@/lib/customers'
 import { ALL_MARKETS } from '@/lib/shipments'
-import type { Customer, CustomerFilterState } from '@/types/customer'
+import type { CustomerFilterState } from '@/types/customer'
 
 // `lib/shipments` нь `lib/customers`-оос хамаардаг тул import тойрог үүсгэхгүйн тулд тусдаа файлд байна.
 

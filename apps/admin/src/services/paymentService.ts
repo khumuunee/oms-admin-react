@@ -1,11 +1,11 @@
-import type { Payment } from '@/types/payment'
-// TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
+import type { Payment } from '@oms/shared/types/payment'
 import {
   mockApprovePayment,
   mockFetchPayment,
   mockFetchPayments,
   mockReturnPayment,
 } from '@/services/mock/payments.mock'
+// TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
 
 export function getPayments(): Promise<Payment[]> {
   return mockFetchPayments() // → GET /payments

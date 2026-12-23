@@ -1,9 +1,9 @@
 import { Users } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { EmptyStateContent } from '@oms/shared/types/common'
+import type { Customer } from '@oms/shared/types/customer'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { CustomerCard } from '@/components/organisms/CustomerCard'
 import { CUSTOMER_CARD_TEXT } from '@/lib/customerMessages'
-import type { EmptyStateContent } from '@/types/common'
-import type { Customer } from '@/types/customer'
 
 export interface CustomerListProps {
   customers: Customer[]

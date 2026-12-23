@@ -1,9 +1,9 @@
 import { Store } from 'lucide-react'
-import { FilterChips } from '@/components/molecules/FilterChips'
-import { SearchBar } from '@/components/molecules/SearchBar'
-import { SelectField } from '@/components/molecules/SelectField'
+import type { Option } from '@oms/shared/types/common'
+import { FilterChips } from '@oms/ui/molecules/FilterChips'
+import { SearchBar } from '@oms/ui/molecules/SearchBar'
+import { SelectField } from '@oms/ui/molecules/SelectField'
 import { PAYMENT_FILTER_TEXT as T } from '@/lib/paymentMessages'
-import type { Option } from '@/types/common'
 import type { PaymentFilterState, PaymentStatusFilter } from '@/types/payment'
 
 export interface PaymentFiltersProps {

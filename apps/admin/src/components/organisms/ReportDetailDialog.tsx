@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react'
 import { X } from 'lucide-react'
-import { IconButton } from '@/components/atoms/IconButton'
-import { Modal } from '@/components/organisms/Modal'
+import { IconButton } from '@oms/ui/atoms/IconButton'
+import { Modal } from '@oms/ui/organisms/Modal'
 import { REPORT_DIALOG_TEXT } from '@/lib/reportMessages'
 
 export interface ReportDetailDialogProps {

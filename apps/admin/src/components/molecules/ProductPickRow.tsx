@@ -1,6 +1,6 @@
-import { Price } from '@/components/atoms/Price'
-import { Thumbnail } from '@/components/atoms/Thumbnail'
-import type { Product } from '@/types/product'
+import type { Product } from '@oms/shared/types/product'
+import { Price } from '@oms/ui/atoms/Price'
+import { Thumbnail } from '@oms/ui/atoms/Thumbnail'
 
 export interface ProductPickRowProps {
   product: Pick<Product, 'name' | 'boxPrice' | 'imageUrl'>

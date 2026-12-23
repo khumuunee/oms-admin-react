@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { BottomNav } from '@/components/organisms/BottomNav'
+import { BottomNav } from '@oms/ui/organisms/BottomNav'
 import { MAIN_NAV_ITEMS } from '@/lib/navigation'
 
 export interface MainLayoutProps {

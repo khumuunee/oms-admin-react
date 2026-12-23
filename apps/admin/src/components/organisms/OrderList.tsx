@@ -1,8 +1,8 @@
 import { ReceiptText } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { Order, OrderStatus } from '@oms/shared/types/order'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { OrderCard } from '@/components/organisms/OrderCard'
 import { EMPTY_ORDERS_CONTENT, ORDER_CARD_TEXT } from '@/lib/orderMessages'
-import type { Order, OrderStatus } from '@/types/order'
 
 export interface OrderListProps {
   orders: Order[]

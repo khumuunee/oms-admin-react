@@ -1,8 +1,8 @@
 import { Package, Plus } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { OrderLine } from '@oms/shared/types/order'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { OrderItemCard } from '@/components/organisms/OrderItemCard'
 import { ORDER_ITEMS_TEXT } from '@/lib/orderMessages'
-import type { OrderLine } from '@/types/order'
 
 export interface OrderItemsSectionProps {
   lines: OrderLine[]

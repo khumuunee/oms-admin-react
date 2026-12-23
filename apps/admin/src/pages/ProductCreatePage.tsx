@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom'
-import { AlertDialog } from '@/components/organisms/AlertDialog'
+import { useToast } from '@oms/ui/hooks/useToast'
+import { AlertDialog } from '@oms/ui/organisms/AlertDialog'
 import { ProductForm } from '@/components/organisms/ProductForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
 import { useAddProductOption, useCreateProduct, useProductCategories, useProductOrigins } from '@/hooks/useProducts'
-import { useToast } from '@/hooks/useToast'
 import { EMPTY_PRODUCT_FORM, PRODUCT_FORM_TEXT, PRODUCT_PAGE_TEXT } from '@/lib/productForm'
 
 const FORM_ID = 'product-create-form'

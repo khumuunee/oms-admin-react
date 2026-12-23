@@ -8,18 +8,12 @@
  *  - `?mock=save-error`   — захиалга үүсгэх / засах API алдаа буцаана
  *  - `?mock=status-error` — төлөв өөрчлөх API алдаа буцаана
  */
+import type { Order, OrderItem, OrderPaymentStatus, OrderStatus } from '@oms/shared/types/order'
 import { needsHandoverPayment } from '@/lib/orders'
 import { MOCK_CUSTOMERS } from '@/services/mock/customers.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
 import { mockFetchProducts } from '@/services/mock/products.mock'
-import type {
-  HandoverPayment,
-  Order,
-  OrderInput,
-  OrderItem,
-  OrderPaymentStatus,
-  OrderStatus,
-} from '@/types/order'
+import type { HandoverPayment, OrderInput } from '@/types/order'
 
 const aaruul = { productId: 'p-001', name: 'Хатаасан ааруул 500гр', boxPrice: 180_000 }
 const rashaan = { productId: 'p-002', name: 'Сэлэнгэ рашаан 1.5л', boxPrice: 24_000 }

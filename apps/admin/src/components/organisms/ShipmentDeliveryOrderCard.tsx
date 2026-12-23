@@ -1,12 +1,12 @@
 import { ChevronRight } from 'lucide-react'
-import { Button } from '@/components/atoms/Button'
-import { Price } from '@/components/atoms/Price'
-import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { calcOrderTotal, countOrderBoxes } from '@oms/shared/lib/orders'
+import type { Order } from '@oms/shared/types/order'
+import { Button } from '@oms/ui/atoms/Button'
+import { Price } from '@oms/ui/atoms/Price'
+import { useHighlightScroll } from '@oms/ui/hooks/useHighlightScroll'
+import { OrderStatusBadge } from '@oms/ui/molecules/OrderStatusBadge'
 import { PrintSlipButton } from '@/components/molecules/PrintSlipButton'
-import { useHighlightScroll } from '@/hooks/useHighlightScroll'
-import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
 import { SHIPMENT_DELIVERY_TEXT as T, SHIPMENT_ORDER_TEXT } from '@/lib/shipmentMessages'
-import type { Order } from '@/types/order'
 
 export interface ShipmentDeliveryOrderCardProps {
   order: Order

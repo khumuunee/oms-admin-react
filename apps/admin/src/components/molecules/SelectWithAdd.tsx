@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react'
-import { IconButton } from '@/components/atoms/IconButton'
-import { SelectField } from '@/components/molecules/SelectField'
-import type { Option } from '@/types/common'
+import type { Option } from '@oms/shared/types/common'
+import { IconButton } from '@oms/ui/atoms/IconButton'
+import { SelectField } from '@oms/ui/molecules/SelectField'
 
 export interface SelectWithAddProps<T extends string> {
   id: string

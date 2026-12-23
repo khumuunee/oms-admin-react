@@ -1,9 +1,9 @@
 import { Wallet } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { EmptyStateContent } from '@oms/shared/types/common'
+import type { Payment } from '@oms/shared/types/payment'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { PaymentCard } from '@/components/organisms/PaymentCard'
 import { PAYMENT_CARD_TEXT } from '@/lib/paymentMessages'
-import type { EmptyStateContent } from '@/types/common'
-import type { Payment } from '@/types/payment'
 
 export interface PaymentListProps {
   payments: Payment[]

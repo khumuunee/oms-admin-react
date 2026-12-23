@@ -1,5 +1,6 @@
-import type { AddOptionDialogContent } from '@/types/common'
-import type { Product, ProductFormValues, ProductInput, ProductOptionKind } from '@/types/product'
+import type { AddOptionDialogContent } from '@oms/shared/types/common'
+import type { Product } from '@oms/shared/types/product'
+import type { ProductFormValues, ProductInput, ProductOptionKind } from '@/types/product'
 
 /** Бараа нэмэх / засах формын шошго, placeholder-ууд. */
 export const PRODUCT_FORM_TEXT = {

@@ -1,12 +1,12 @@
 import { Trash2 } from 'lucide-react'
-import { IconButton } from '@/components/atoms/IconButton'
-import { Price } from '@/components/atoms/Price'
-import { Thumbnail } from '@/components/atoms/Thumbnail'
-import { QuantityStepper } from '@/components/molecules/QuantityStepper'
-import { formatMNT } from '@/lib/format'
+import { formatMNT } from '@oms/shared/lib/format'
+import { MAX_ITEM_QUANTITY, MIN_ITEM_QUANTITY } from '@oms/shared/lib/orders'
+import type { OrderLine } from '@oms/shared/types/order'
+import { IconButton } from '@oms/ui/atoms/IconButton'
+import { Price } from '@oms/ui/atoms/Price'
+import { Thumbnail } from '@oms/ui/atoms/Thumbnail'
+import { QuantityStepper } from '@oms/ui/molecules/QuantityStepper'
 import { ORDER_ITEMS_TEXT } from '@/lib/orderMessages'
-import { MAX_ITEM_QUANTITY, MIN_ITEM_QUANTITY } from '@/lib/orders'
-import type { OrderLine } from '@/types/order'
 
 export interface OrderItemCardProps {
   line: OrderLine

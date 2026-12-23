@@ -1,5 +1,5 @@
-import { Switch } from '@/components/atoms/Switch'
-import { cardClasses } from '@/lib/styles'
+import { Switch } from '@oms/ui/atoms/Switch'
+import { cardClasses } from '@oms/ui/lib/styles'
 
 export interface SwitchCardProps {
   title: string

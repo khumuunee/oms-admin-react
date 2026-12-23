@@ -1,4 +1,4 @@
-import type { AddOptionDialogContent, EmptyStateContent } from '@/types/common'
+import type { AddOptionDialogContent, EmptyStateContent } from '@oms/shared/types/common'
 
 export const PAYMENT_PAGE_TEXT = {
   title: 'Тооцоо',

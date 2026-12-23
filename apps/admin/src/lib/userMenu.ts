@@ -1,5 +1,5 @@
 import { CircleHelp, FileText, KeyRound, ShieldCheck, UserRound } from 'lucide-react'
-import type { NavItem } from '@/types/navigation'
+import type { NavItem } from '@oms/ui/types/navigation'
 
 export const USER_MENU_ITEMS: NavItem[] = [
   { label: 'Миний мэдээлэл', to: '/profile', icon: UserRound },

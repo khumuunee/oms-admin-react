@@ -1,7 +1,8 @@
+import type { Option } from '@oms/shared/types/common'
+import type { Payment, PaymentStatus } from '@oms/shared/types/payment'
 import { getCustomerLabel, matchesPhone } from '@/lib/customers'
 import { ALL_MARKETS } from '@/lib/shipments'
-import type { Option } from '@/types/common'
-import type { Payment, PaymentFilterState, PaymentStatus, PaymentStatusFilter } from '@/types/payment'
+import type { PaymentFilterState, PaymentStatusFilter } from '@/types/payment'
 
 export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
   new: 'Шинэ',

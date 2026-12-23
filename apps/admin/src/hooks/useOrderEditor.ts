@@ -1,11 +1,13 @@
 import { useState } from 'react'
+import { toOrderLines } from '@oms/shared/lib/orders'
+import type { Customer } from '@oms/shared/types/customer'
+import type { Order } from '@oms/shared/types/order'
+import type { Product } from '@oms/shared/types/product'
 import { useOrderDraft } from '@/hooks/useOrderDraft'
 import { useUpdateOrder } from '@/hooks/useOrders'
-import { ORDER_NEXT_STEPS, draftToOrderInput, orderToDraftValues, toOrderLines } from '@/lib/orderForm'
+import { ORDER_NEXT_STEPS, draftToOrderInput, orderToDraftValues } from '@/lib/orderForm'
 import { needsHandoverPayment } from '@/lib/orders'
-import type { Customer } from '@/types/customer'
-import type { HandoverPayment, Order, OrderNextStep } from '@/types/order'
-import type { Product } from '@/types/product'
+import type { HandoverPayment, OrderNextStep } from '@/types/order'
 
 export interface UseOrderEditorOptions {
   order: Order

@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
-import { Button } from '@/components/atoms/Button'
-import { FieldError } from '@/components/molecules/FieldError'
-import { PinInput } from '@/components/molecules/PinInput'
-import { NumPad } from '@/components/organisms/NumPad'
+import { PIN_LENGTH } from '@oms/shared/lib/pin'
+import { Button } from '@oms/ui/atoms/Button'
+import { FieldError } from '@oms/ui/molecules/FieldError'
+import { PinInput } from '@oms/ui/molecules/PinInput'
+import { NumPad } from '@oms/ui/organisms/NumPad'
 import { useLogin } from '@/hooks/useAuth'
 import { LOGIN_TEXT, getAuthErrorText } from '@/lib/authMessages'
-import { PIN_LENGTH } from '@/lib/pin'
 
 export interface LoginPinFormProps {
   phone: string

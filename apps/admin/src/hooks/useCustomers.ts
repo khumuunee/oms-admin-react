@@ -1,10 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { Customer } from '@oms/shared/types/customer'
 import { orderKeys } from '@/hooks/useOrders'
 import { paymentKeys } from '@/hooks/usePayments'
 import { shipmentKeys } from '@/hooks/useShipments'
 import { isCustomerComplete } from '@/lib/customers'
 import { createCustomer, getCustomer, getCustomers, updateCustomer } from '@/services/customerService'
-import type { Customer, CustomerInput } from '@/types/customer'
+import type { CustomerInput } from '@/types/customer'
 
 export const customerKeys = {
   all: ['customers'] as const,

@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom'
-import { StatusMessage } from '@/components/molecules/StatusMessage'
-import { AlertDialog } from '@/components/organisms/AlertDialog'
+import { useToast } from '@oms/ui/hooks/useToast'
+import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
+import { AlertDialog } from '@oms/ui/organisms/AlertDialog'
 import { ProductForm } from '@/components/organisms/ProductForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
 import {
@@ -10,7 +11,6 @@ import {
   useProductOrigins,
   useUpdateProduct,
 } from '@/hooks/useProducts'
-import { useToast } from '@/hooks/useToast'
 import { PRODUCT_FORM_TEXT, PRODUCT_PAGE_TEXT, productToFormValues } from '@/lib/productForm'
 
 const FORM_ID = 'product-edit-form'

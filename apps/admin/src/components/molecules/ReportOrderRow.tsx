@@ -1,12 +1,12 @@
-import { Price } from '@/components/atoms/Price'
-import { OrderPaymentBadge } from '@/components/molecules/OrderPaymentBadge'
-import { OrderStatusBadge } from '@/components/molecules/OrderStatusBadge'
+import { formatDateTime } from '@oms/shared/lib/format'
+import { calcOrderTotal, countOrderBoxes } from '@oms/shared/lib/orders'
+import type { Order } from '@oms/shared/types/order'
+import { Price } from '@oms/ui/atoms/Price'
+import { OrderPaymentBadge } from '@oms/ui/molecules/OrderPaymentBadge'
+import { OrderStatusBadge } from '@oms/ui/molecules/OrderStatusBadge'
 import { PrintSlipButton } from '@/components/molecules/PrintSlipButton'
 import { getCustomerLabel } from '@/lib/customers'
-import { formatDateTime } from '@/lib/format'
-import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
 import { ORDER_REPORT_SUMMARY_TEXT as T } from '@/lib/reportMessages'
-import type { Order } from '@/types/order'
 
 export interface ReportOrderRowProps {
   order: Order

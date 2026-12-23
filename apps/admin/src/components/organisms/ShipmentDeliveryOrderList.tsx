@@ -1,8 +1,8 @@
 import { Store } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { Order } from '@oms/shared/types/order'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { ShipmentDeliveryOrderCard } from '@/components/organisms/ShipmentDeliveryOrderCard'
 import { EMPTY_DELIVERY_ORDERS, SHIPMENT_DELIVERY_TEXT as T } from '@/lib/shipmentMessages'
-import type { Order } from '@/types/order'
 
 export interface ShipmentDeliveryOrderListProps {
   orders: Order[]

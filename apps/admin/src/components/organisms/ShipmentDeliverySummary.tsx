@@ -1,5 +1,5 @@
-import { Badge } from '@/components/atoms/Badge'
-import { Price } from '@/components/atoms/Price'
+import { Badge } from '@oms/ui/atoms/Badge'
+import { Price } from '@oms/ui/atoms/Price'
 import { SHIPMENT_DELIVERY_TEXT as T } from '@/lib/shipmentMessages'
 import type { Shipment } from '@/types/shipment'
 

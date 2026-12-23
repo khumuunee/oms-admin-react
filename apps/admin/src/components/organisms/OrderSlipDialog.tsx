@@ -1,12 +1,12 @@
 import { Printer } from 'lucide-react'
 import { createPortal } from 'react-dom'
-import { Button } from '@/components/atoms/Button'
-import { StatusMessage } from '@/components/molecules/StatusMessage'
-import { Modal } from '@/components/organisms/Modal'
+import type { Order } from '@oms/shared/types/order'
+import { Button } from '@oms/ui/atoms/Button'
+import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
+import { Modal } from '@oms/ui/organisms/Modal'
 import { OrderSlip } from '@/components/organisms/OrderSlip'
 import { useProducts } from '@/hooks/useProducts'
 import { ORDER_SLIP_TEXT as T } from '@/lib/orderSlip'
-import type { Order } from '@/types/order'
 
 export interface OrderSlipDialogProps {
   /** `null` бол хаалттай */

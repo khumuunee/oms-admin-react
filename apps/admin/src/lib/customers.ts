@@ -1,6 +1,7 @@
-import { toDigits } from '@/lib/format'
-import { toLocalPhone } from '@/lib/phone'
-import type { Customer, CustomerInput } from '@/types/customer'
+import { toDigits } from '@oms/shared/lib/format'
+import { toLocalPhone } from '@oms/shared/lib/phone'
+import type { Customer } from '@oms/shared/types/customer'
+import type { CustomerInput } from '@/types/customer'
 
 /** "Нарантуул 1 - 320А" */
 export function getCustomerLabel({ market, stall }: Pick<Customer, 'market' | 'stall'>): string {

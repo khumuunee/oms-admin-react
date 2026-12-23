@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Badge } from '@/components/atoms/Badge'
+import { Badge } from '@oms/ui/atoms/Badge'
+import { iconButtonClasses } from '@oms/ui/lib/styles'
 import { UserMenu } from '@/components/organisms/UserMenu'
-import { iconButtonClasses } from '@/lib/styles'
 
 export interface PageHeaderProps {
   title: string

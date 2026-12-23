@@ -1,8 +1,8 @@
 import { Archive, Plus } from 'lucide-react'
-import { Button } from '@/components/atoms/Button'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { EmptyStateContent } from '@oms/shared/types/common'
+import { Button } from '@oms/ui/atoms/Button'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { EMPTY_CATALOG_CONTENT } from '@/lib/productMessages'
-import type { EmptyStateContent } from '@/types/common'
 
 export interface EmptyCatalogProps {
   onAdd: () => void

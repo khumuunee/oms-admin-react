@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { KeyRound, LockKeyhole, type LucideIcon } from 'lucide-react'
-import { FieldError } from '@/components/molecules/FieldError'
-import { PinInput } from '@/components/molecules/PinInput'
-import { NumPad } from '@/components/organisms/NumPad'
+import { PIN_LENGTH } from '@oms/shared/lib/pin'
+import { cardClasses } from '@oms/ui/lib/styles'
+import { FieldError } from '@oms/ui/molecules/FieldError'
+import { PinInput } from '@oms/ui/molecules/PinInput'
+import { NumPad } from '@oms/ui/organisms/NumPad'
 import { CHANGE_PIN_TEXT } from '@/lib/authMessages'
-import { PIN_LENGTH } from '@/lib/pin'
-import { cardClasses } from '@/lib/styles'
 import type { ChangePinInput } from '@/types/auth'
 
 interface ChangePinValues extends ChangePinInput {

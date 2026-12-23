@@ -1,5 +1,5 @@
 import { Package } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { ProductBreakdownRow } from '@/components/molecules/ProductBreakdownRow'
 import { EMPTY_SELECTED_PRODUCTS } from '@/lib/shipmentMessages'
 import type { ShipmentProductTotal } from '@/types/shipment'

@@ -1,4 +1,4 @@
-import { Badge, type BadgeVariant } from '@/components/atoms/Badge'
+import { Badge, type BadgeVariant } from '@oms/ui/atoms/Badge'
 import { SHIPMENT_STATUS_LABELS } from '@/lib/shipments'
 import type { ShipmentStatus } from '@/types/shipment'
 

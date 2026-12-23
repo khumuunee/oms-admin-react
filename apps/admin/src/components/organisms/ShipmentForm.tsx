@@ -1,19 +1,24 @@
 import type { FormEvent } from 'react'
-import { Badge } from '@/components/atoms/Badge'
-import { FormField } from '@/components/molecules/FormField'
-import { SearchBar } from '@/components/molecules/SearchBar'
-import { SegmentedControl } from '@/components/molecules/SegmentedControl'
-import { SelectField } from '@/components/molecules/SelectField'
-import { StatusMessage } from '@/components/molecules/StatusMessage'
+import type { Option } from '@oms/shared/types/common'
+import type { Order } from '@oms/shared/types/order'
+import type { Product } from '@oms/shared/types/product'
+import { Badge } from '@oms/ui/atoms/Badge'
+import { FormField } from '@oms/ui/molecules/FormField'
+import { SearchBar } from '@oms/ui/molecules/SearchBar'
+import { SegmentedControl } from '@oms/ui/molecules/SegmentedControl'
+import { SelectField } from '@oms/ui/molecules/SelectField'
+import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
 import { ShipmentOrderPicker } from '@/components/organisms/ShipmentOrderPicker'
 import { ShipmentProductBreakdown } from '@/components/organisms/ShipmentProductBreakdown'
 import { ShipmentSummaryCard } from '@/components/organisms/ShipmentSummaryCard'
 import type { ShipmentDraft } from '@/hooks/useShipmentDraft'
 import { SHIPMENT_FORM_TEXT as T } from '@/lib/shipmentMessages'
-import { aggregateShipmentProducts, calcShipmentTotals, filterShipmentOrders, SHIPMENT_VIEW_OPTIONS } from '@/lib/shipments'
-import type { Option } from '@/types/common'
-import type { Order } from '@/types/order'
-import type { Product } from '@/types/product'
+import {
+  aggregateShipmentProducts,
+  calcShipmentTotals,
+  filterShipmentOrders,
+  SHIPMENT_VIEW_OPTIONS,
+} from '@/lib/shipments'
 
 export type ShipmentOrdersState = 'loading' | 'error' | 'ready'
 

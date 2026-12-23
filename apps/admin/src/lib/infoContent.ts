@@ -1,5 +1,5 @@
-import type { EmptyStateContent } from '@/types/common'
-import type { InfoPageContent } from '@/types/info'
+import type { EmptyStateContent } from '@oms/shared/types/common'
+import type { InfoPageContent } from '@oms/shared/types/info'
 
 // TODO: бодит агуулга ирэхэд `sections`-ийг бөглөнө.
 export const PRIVACY_CONTENT: InfoPageContent = { title: 'Нууцлалын бодлого', sections: [] }

@@ -1,8 +1,9 @@
-import { SearchBar } from '@/components/molecules/SearchBar'
-import { SegmentedControl } from '@/components/molecules/SegmentedControl'
-import { SelectField } from '@/components/molecules/SelectField'
-import type { Option } from '@/types/common'
-import type { CategoryFilter, ProductFilterState, StockFilter } from '@/types/product'
+import type { Option } from '@oms/shared/types/common'
+import type { CategoryFilter } from '@oms/shared/types/product'
+import { SearchBar } from '@oms/ui/molecules/SearchBar'
+import { SegmentedControl } from '@oms/ui/molecules/SegmentedControl'
+import { SelectField } from '@oms/ui/molecules/SelectField'
+import type { ProductFilterState, StockFilter } from '@/types/product'
 
 export interface ProductFiltersProps {
   filters: ProductFilterState

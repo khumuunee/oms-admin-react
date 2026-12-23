@@ -1,12 +1,12 @@
 import { useId, useState } from 'react'
-import { Input } from '@/components/atoms/Input'
-import { FieldError } from '@/components/molecules/FieldError'
-import { FormField } from '@/components/molecules/FormField'
+import { formatPhone, PHONE_LENGTH, toLocalPhone } from '@oms/shared/lib/phone'
+import { Input } from '@oms/ui/atoms/Input'
+import { cardClasses } from '@oms/ui/lib/styles'
+import { FieldError } from '@oms/ui/molecules/FieldError'
+import { FormField } from '@oms/ui/molecules/FormField'
 import { SelectWithAdd } from '@/components/molecules/SelectWithAdd'
 import { AddOptionDialog } from '@/components/organisms/AddOptionDialog'
 import { ADD_MARKET_DIALOG, CUSTOMER_FORM_TEXT as T } from '@/lib/customerMessages'
-import { formatPhone, PHONE_LENGTH, toLocalPhone } from '@/lib/phone'
-import { cardClasses } from '@/lib/styles'
 import type { CustomerInput } from '@/types/customer'
 
 export interface CustomerFormProps {

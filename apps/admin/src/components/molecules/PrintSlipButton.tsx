@@ -1,5 +1,5 @@
 import { Printer } from 'lucide-react'
-import { IconButton } from '@/components/atoms/IconButton'
+import { IconButton } from '@oms/ui/atoms/IconButton'
 import { ORDER_SLIP_TEXT } from '@/lib/orderSlip'
 
 export interface PrintSlipButtonProps {

@@ -1,12 +1,12 @@
 import { useState } from 'react'
+import type { Customer } from '@oms/shared/types/customer'
+import type { OrderLine } from '@oms/shared/types/order'
+import type { Product } from '@oms/shared/types/product'
 import { AddOrderItemSheet } from '@/components/organisms/AddOrderItemSheet'
 import { OrderCustomerSection } from '@/components/organisms/OrderCustomerSection'
 import { OrderDetailsSection } from '@/components/organisms/OrderDetailsSection'
 import { OrderItemsSection } from '@/components/organisms/OrderItemsSection'
 import type { OrderDraft } from '@/hooks/useOrderDraft'
-import type { Customer } from '@/types/customer'
-import type { OrderLine } from '@/types/order'
-import type { Product } from '@/types/product'
 
 export interface OrderFormProps {
   draft: OrderDraft

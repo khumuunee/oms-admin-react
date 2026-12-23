@@ -6,11 +6,11 @@
  *  - `?mock=load-error` — ачаалах API алдаа буцаана
  *  - `?mock=save-error` — батлах / буцаах API алдаа буцаана
  */
+import { toLocalPhone } from '@oms/shared/lib/phone'
+import type { CustomerRequest } from '@oms/shared/types/customerRequest'
 import { EMPTY_CUSTOMER_INPUT } from '@/lib/customers'
-import { toLocalPhone } from '@/lib/phone'
 import { addMockCustomer, MOCK_CUSTOMERS } from '@/services/mock/customers.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
-import type { CustomerRequest } from '@/types/customerRequest'
 
 /** Бүртгэлтэй харилцагчийн PIN хүсэлтэд */
 const from = (customerId: string): Pick<CustomerRequest, 'phone' | 'customer'> => {

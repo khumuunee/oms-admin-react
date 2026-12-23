@@ -1,6 +1,6 @@
-import { Badge, type BadgeVariant } from '@/components/atoms/Badge'
+import type { CustomerRequestStatus } from '@oms/shared/types/customerRequest'
+import { Badge, type BadgeVariant } from '@oms/ui/atoms/Badge'
 import { REQUEST_STATUS_LABELS } from '@/lib/customerRequests'
-import type { CustomerRequestStatus } from '@/types/customerRequest'
 
 export interface CustomerRequestStatusBadgeProps {
   status: CustomerRequestStatus

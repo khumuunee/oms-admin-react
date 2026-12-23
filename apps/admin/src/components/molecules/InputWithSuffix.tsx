@@ -1,4 +1,4 @@
-import { Input, type InputProps } from '@/components/atoms/Input'
+import { Input, type InputProps } from '@oms/ui/atoms/Input'
 
 export interface InputWithSuffixProps extends InputProps {
   /** Баруун талд харагдах нэгж (ж: "₮", "ш") */

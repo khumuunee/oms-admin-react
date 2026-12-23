@@ -1,11 +1,12 @@
-import type { Customer, CustomerInput } from '@/types/customer'
-// TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
+import type { Customer } from '@oms/shared/types/customer'
 import {
   mockCreateCustomer,
   mockFetchCustomer,
   mockFetchCustomers,
   mockUpdateCustomer,
 } from '@/services/mock/customers.mock'
+import type { CustomerInput } from '@/types/customer'
+// TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
 
 export function getCustomers(): Promise<Customer[]> {
   return mockFetchCustomers() // → GET /customers

@@ -2,8 +2,9 @@
  * ТҮР MOCK ӨГӨГДӨЛ — BE (Hono API) холбогдох үед энэ файлыг бүхэлд нь устгана.
  * Зөвхөн `src/services/productService.ts` эндээс импортлох ёстой.
  */
+import type { Product, ProductCategory, ProductOrigin } from '@oms/shared/types/product'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
-import type { Product, ProductCategory, ProductInput, ProductOrigin } from '@/types/product'
+import type { ProductInput } from '@/types/product'
 
 export const MOCK_PRODUCTS: Product[] = [
   {

@@ -1,4 +1,4 @@
-import { Switch } from '@/components/atoms/Switch'
+import { Switch } from '@oms/ui/atoms/Switch'
 
 export interface LabeledSwitchProps {
   checked: boolean

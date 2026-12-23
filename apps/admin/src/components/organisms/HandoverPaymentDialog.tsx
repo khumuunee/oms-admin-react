@@ -1,11 +1,11 @@
 import { X } from 'lucide-react'
-import { Button } from '@/components/atoms/Button'
-import { IconButton } from '@/components/atoms/IconButton'
-import { LabeledTotal } from '@/components/molecules/LabeledTotal'
-import { Modal } from '@/components/organisms/Modal'
+import type { Customer } from '@oms/shared/types/customer'
+import { Button } from '@oms/ui/atoms/Button'
+import { IconButton } from '@oms/ui/atoms/IconButton'
+import { LabeledTotal } from '@oms/ui/molecules/LabeledTotal'
+import { Modal } from '@oms/ui/organisms/Modal'
 import { getCustomerLabel } from '@/lib/customers'
 import { HANDOVER_PAYMENT_TEXT as T } from '@/lib/orderMessages'
-import type { Customer } from '@/types/customer'
 import type { HandoverPayment } from '@/types/order'
 
 export interface HandoverPaymentSummary {

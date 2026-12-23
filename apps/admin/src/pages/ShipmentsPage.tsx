@@ -1,8 +1,9 @@
 import { useMemo } from 'react'
 import { Truck } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { EmptyState } from '@/components/molecules/EmptyState'
-import { StatusMessage } from '@/components/molecules/StatusMessage'
+import { iconButtonClasses } from '@oms/ui/lib/styles'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
+import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
 import { PageHeader } from '@/components/organisms/PageHeader'
 import { ShipmentFilters } from '@/components/organisms/ShipmentFilters'
 import { ShipmentList } from '@/components/organisms/ShipmentList'
@@ -17,7 +18,6 @@ import {
   shipmentDetailPath,
   toMarketOptions,
 } from '@/lib/shipments'
-import { iconButtonClasses } from '@/lib/styles'
 import type { ShipmentsLocationState } from '@/types/shipment'
 
 export default function ShipmentsPage() {

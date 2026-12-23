@@ -1,7 +1,7 @@
-import type { Option } from '@/types/common'
-import type { CategoryFilter, Product, ProductCategory, ProductFilterState, StockFilter } from '@/types/product'
-
-export const ALL_CATEGORIES = 'all'
+import { ALL_CATEGORIES } from '@oms/shared/lib/products'
+import type { Option } from '@oms/shared/types/common'
+import type { Product } from '@oms/shared/types/product'
+import type { ProductFilterState, StockFilter } from '@/types/product'
 
 export const INITIAL_PRODUCT_FILTERS: ProductFilterState = {
   search: '',
@@ -15,10 +15,6 @@ export const STOCK_FILTER_OPTIONS: Option<StockFilter>[] = [
   { value: 'out-of-stock', label: 'Дууссан' },
 ]
 
-export function toCategoryOptions(categories: ProductCategory[]): Option<CategoryFilter>[] {
-  return [{ value: ALL_CATEGORIES, label: 'Бүгд' }, ...categories.map((c) => ({ value: c, label: c }))]
-}
-
 export function filterProducts(products: Product[], { search, category, stock }: ProductFilterState): Product[] {
   const query = search.trim().toLowerCase()
   return products.filter(
@@ -27,14 +23,4 @@ export function filterProducts(products: Product[], { search, category, stock }:
       (stock === 'all' || (stock === 'in-stock' ? p.inStock : !p.inStock)) &&
       (!query || p.name.toLowerCase().includes(query)),
   )
-}
-
-/** Нэг ширхэгийн ойролцоо үнэ */
-export function getUnitPrice({ boxPrice, unitsPerBox }: Product): number {
-  return calcUnitPrice(boxPrice, unitsPerBox)
-}
-
-/** Хайрцагны үнэ / ширхэг. Ширхэг 0 бол 0. */
-export function calcUnitPrice(boxPrice: number, unitsPerBox: number): number {
-  return unitsPerBox > 0 ? Math.round(boxPrice / unitsPerBox) : 0
 }

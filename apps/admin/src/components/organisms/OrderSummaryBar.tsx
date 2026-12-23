@@ -1,9 +1,9 @@
-import { Button } from '@/components/atoms/Button'
-import { Price } from '@/components/atoms/Price'
-import { StickyActionBar, type StickyActionBarPosition } from '@/components/organisms/StickyActionBar'
+import { calcOrderTotal, countOrderBoxes } from '@oms/shared/lib/orders'
+import type { OrderLine } from '@oms/shared/types/order'
+import { Button } from '@oms/ui/atoms/Button'
+import { Price } from '@oms/ui/atoms/Price'
+import { StickyActionBar, type StickyActionBarPosition } from '@oms/ui/organisms/StickyActionBar'
 import { ORDER_ITEMS_TEXT } from '@/lib/orderMessages'
-import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
-import type { OrderLine } from '@/types/order'
 
 export interface OrderSummaryBarProps {
   lines: Pick<OrderLine, 'boxPrice' | 'quantity'>[]

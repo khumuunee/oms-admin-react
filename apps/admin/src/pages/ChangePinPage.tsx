@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom'
+import { useToast } from '@oms/ui/hooks/useToast'
 import { ChangePinForm } from '@/components/organisms/ChangePinForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
 import { useChangePin } from '@/hooks/useAuth'
 import { useBackPath } from '@/hooks/useBackPath'
-import { useToast } from '@/hooks/useToast'
 import { CHANGE_PIN_TEXT, getAuthErrorText } from '@/lib/authMessages'
 
 const FORM_ID = 'change-pin-form'

@@ -1,40 +1,14 @@
-import { getCustomerLabel, matchesPhone } from '@/lib/customers'
-import { formatDateTime } from '@/lib/format'
-import type { Option } from '@/types/common'
+import { formatDateTime } from '@oms/shared/lib/format'
+import { ORDER_PAYMENT_LABELS } from '@oms/shared/lib/orders'
+import type { Option } from '@oms/shared/types/common'
 import type {
   Order,
   OrderFilterState,
-  OrderItem,
   OrderPaymentChoice,
   OrderPaymentStatus,
   OrderStatus,
-  OrderStatusFilter,
-} from '@/types/order'
-
-export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
-  new: 'Шинэ',
-  confirmed: 'Баталгаажсан',
-  'handed-over': 'Хүлээлцсэн',
-}
-
-/** Захиалга үүсгэхэд сонгох төлвүүд */
-export const ORDER_STATUS_CHOICES: Option<OrderStatus>[] = [
-  { value: 'new', label: ORDER_STATUS_LABELS.new },
-  { value: 'confirmed', label: ORDER_STATUS_LABELS.confirmed },
-  { value: 'handed-over', label: ORDER_STATUS_LABELS['handed-over'] },
-]
-
-export const ORDER_STATUS_OPTIONS: Option<OrderStatusFilter>[] = [
-  { value: 'all', label: 'Бүгд' },
-  ...ORDER_STATUS_CHOICES,
-]
-
-export const ORDER_PAYMENT_LABELS: Record<OrderPaymentStatus, string> = {
-  direct: 'Шууд төлөх',
-  paid: 'Төлбөр төлөгдсөн',
-  credit: 'Зээлээр авсан',
-  'credit-closed': 'Зээл хаагдсан',
-}
+} from '@oms/shared/types/order'
+import { getCustomerLabel, matchesPhone } from '@/lib/customers'
 
 /** Захиалгын формд сонгох төлбөрийн нөхцөл */
 export const ORDER_PAYMENT_CHOICES: Option<OrderPaymentChoice>[] = [
@@ -46,22 +20,6 @@ export const ORDER_PAYMENT_CHOICES: Option<OrderPaymentChoice>[] = [
 /** «Шууд төлөх» захиалгыг хүлээлцэхийн өмнө мөнгөө авсан эсэхийг асууна. */
 export const needsHandoverPayment = (status: OrderStatus, paymentStatus: OrderPaymentStatus) =>
   status === 'handed-over' && paymentStatus === 'direct'
-
-export const MIN_ITEM_QUANTITY = 1
-export const MAX_ITEM_QUANTITY = 999
-
-export const clampQuantity = (quantity: number) =>
-  Math.min(MAX_ITEM_QUANTITY, Math.max(MIN_ITEM_QUANTITY, quantity))
-
-export const INITIAL_ORDER_FILTERS: OrderFilterState = { search: '', status: 'all' }
-
-export function calcOrderTotal(items: Pick<OrderItem, 'boxPrice' | 'quantity'>[]): number {
-  return items.reduce((sum, { boxPrice, quantity }) => sum + boxPrice * quantity, 0)
-}
-
-export function countOrderBoxes(items: Pick<OrderItem, 'quantity'>[]): number {
-  return items.reduce((sum, { quantity }) => sum + quantity, 0)
-}
 
 /** Дугаар, огноо, лангуу, нэр, утас (зураас/зайтай ч, үгүй ч), барааны нэрээр хайна. */
 function matchesSearch({ code, createdAt, customer, items }: Order, query: string): boolean {

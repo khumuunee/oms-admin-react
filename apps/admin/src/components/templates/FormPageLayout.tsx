@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import { Button } from '@/components/atoms/Button'
+import { Button } from '@oms/ui/atoms/Button'
+import { StickyActionBar } from '@oms/ui/organisms/StickyActionBar'
 import { PageHeader } from '@/components/organisms/PageHeader'
-import { StickyActionBar } from '@/components/organisms/StickyActionBar'
 import { MainLayout } from '@/components/templates/MainLayout'
 
 export interface FormPageLayoutProps {

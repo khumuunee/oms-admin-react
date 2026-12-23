@@ -1,6 +1,4 @@
-import type { HandoverPayment, Order } from '@/types/order'
-import type { Shipment, ShipmentInput, ShipmentUpdateInput } from '@/types/shipment'
-// TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
+import type { Order } from '@oms/shared/types/order'
 import {
   mockCreateShipment,
   mockFetchShipment,
@@ -11,6 +9,9 @@ import {
   mockHandOverShipmentOrder,
   mockUpdateShipment,
 } from '@/services/mock/shipments.mock'
+import type { HandoverPayment } from '@/types/order'
+import type { Shipment, ShipmentInput, ShipmentUpdateInput } from '@/types/shipment'
+// TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
 
 export function getShipments(): Promise<Shipment[]> {
   return mockFetchShipments() // → GET /shipments

@@ -1,9 +1,9 @@
 import { Inbox } from 'lucide-react'
-import { EmptyState } from '@/components/molecules/EmptyState'
+import type { EmptyStateContent } from '@oms/shared/types/common'
+import type { CustomerRequest } from '@oms/shared/types/customerRequest'
+import { EmptyState } from '@oms/ui/molecules/EmptyState'
 import { CustomerRequestCard } from '@/components/organisms/CustomerRequestCard'
 import { CUSTOMER_REQUEST_TEXT } from '@/lib/customerMessages'
-import type { EmptyStateContent } from '@/types/common'
-import type { CustomerRequest } from '@/types/customerRequest'
 
 export interface CustomerRequestListProps {
   requests: CustomerRequest[]

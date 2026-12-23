@@ -1,5 +1,5 @@
-import { Price } from '@/components/atoms/Price'
-import { SummaryRow } from '@/components/molecules/SummaryRow'
+import { Price } from '@oms/ui/atoms/Price'
+import { SummaryRow } from '@oms/ui/molecules/SummaryRow'
 import { SHIPMENT_SUMMARY_TEXT as T } from '@/lib/shipmentMessages'
 import type { ShipmentTotals } from '@/types/shipment'
 

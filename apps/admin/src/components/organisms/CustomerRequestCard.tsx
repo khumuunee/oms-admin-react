@@ -1,11 +1,11 @@
 import { KeyRound, LockOpen, UserPlus, type LucideIcon } from 'lucide-react'
-import { Button } from '@/components/atoms/Button'
+import { formatDateTime } from '@oms/shared/lib/format'
+import type { CustomerRequest, CustomerRequestType } from '@oms/shared/types/customerRequest'
+import { Button } from '@oms/ui/atoms/Button'
 import { CustomerRequestStatusBadge } from '@/components/molecules/CustomerRequestStatusBadge'
 import { CUSTOMER_REQUEST_TEXT as T } from '@/lib/customerMessages'
 import { REQUEST_TYPE_LABELS } from '@/lib/customerRequests'
 import { getCustomerLabel, isCustomerComplete } from '@/lib/customers'
-import { formatDateTime } from '@/lib/format'
-import type { CustomerRequest, CustomerRequestType } from '@/types/customerRequest'
 
 export interface CustomerRequestCardProps {
   request: CustomerRequest

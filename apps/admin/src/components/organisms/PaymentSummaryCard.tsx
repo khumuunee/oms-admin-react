@@ -1,12 +1,12 @@
-import { Price } from '@/components/atoms/Price'
+import { formatDateTime } from '@oms/shared/lib/format'
+import type { Payment } from '@oms/shared/types/payment'
+import { Price } from '@oms/ui/atoms/Price'
+import { cardClasses } from '@oms/ui/lib/styles'
+import { SummaryRow } from '@oms/ui/molecules/SummaryRow'
 import { ContactInfo } from '@/components/molecules/ContactInfo'
 import { PaymentStatusBadge } from '@/components/molecules/PaymentStatusBadge'
-import { SummaryRow } from '@/components/molecules/SummaryRow'
 import { getCustomerLabel } from '@/lib/customers'
-import { formatDateTime } from '@/lib/format'
 import { PAYMENT_DETAIL_TEXT as T } from '@/lib/paymentMessages'
-import { cardClasses } from '@/lib/styles'
-import type { Payment } from '@/types/payment'
 
 export interface PaymentSummaryCardProps {
   payment: Payment

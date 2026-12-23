@@ -1,11 +1,9 @@
+import type { Option } from '@oms/shared/types/common'
+import type { CustomerRequest, CustomerRequestStatus, CustomerRequestType } from '@oms/shared/types/customerRequest'
 import { matchesCustomer, matchesPhone } from '@/lib/customers'
-import type { Option } from '@/types/common'
 import type {
-  CustomerRequest,
   CustomerRequestFilterState,
-  CustomerRequestStatus,
   CustomerRequestStatusFilter,
-  CustomerRequestType,
   CustomerRequestTypeFilter,
 } from '@/types/customerRequest'
 

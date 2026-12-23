@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { Product } from '@oms/shared/types/product'
 import {
   addProductCategory,
   addProductOrigin,
@@ -11,7 +12,7 @@ import {
   updateProduct,
   updateProductStock,
 } from '@/services/productService'
-import type { Product, ProductInput, ProductOptionKind } from '@/types/product'
+import type { ProductInput, ProductOptionKind } from '@/types/product'
 
 export const productKeys = {
   all: ['products'] as const,

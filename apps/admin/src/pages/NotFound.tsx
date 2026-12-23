@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Home } from 'lucide-react'
-import { Button } from '@/components/atoms/Button'
-import { buttonClasses } from '@/lib/styles'
+import { Button } from '@oms/ui/atoms/Button'
+import { buttonClasses } from '@oms/ui/lib/styles'
 
 export default function NotFound() {
   const navigate = useNavigate()

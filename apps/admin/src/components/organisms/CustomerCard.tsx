@@ -1,11 +1,11 @@
 import { Phone, SquarePen } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Badge } from '@/components/atoms/Badge'
-import { useHighlightScroll } from '@/hooks/useHighlightScroll'
+import type { Customer } from '@oms/shared/types/customer'
+import { Badge } from '@oms/ui/atoms/Badge'
+import { useHighlightScroll } from '@oms/ui/hooks/useHighlightScroll'
+import { buttonClasses } from '@oms/ui/lib/styles'
 import { CUSTOMER_CARD_TEXT as T } from '@/lib/customerMessages'
 import { getCustomerLabel, isCustomerComplete } from '@/lib/customers'
-import { buttonClasses } from '@/lib/styles'
-import type { Customer } from '@/types/customer'
 
 export interface CustomerCardProps {
   customer: Customer

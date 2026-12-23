@@ -1,14 +1,14 @@
 import { X } from 'lucide-react'
-import { Button } from '@/components/atoms/Button'
-import { Price } from '@/components/atoms/Price'
+import { calcOrderTotal, countOrderBoxes } from '@oms/shared/lib/orders'
+import type { Order } from '@oms/shared/types/order'
+import type { Product } from '@oms/shared/types/product'
+import { Button } from '@oms/ui/atoms/Button'
+import { Price } from '@oms/ui/atoms/Price'
+import { iconButtonClasses } from '@oms/ui/lib/styles'
+import { Modal } from '@oms/ui/organisms/Modal'
 import { OrderItemRow } from '@/components/molecules/OrderItemRow'
-import { Modal } from '@/components/organisms/Modal'
-import { calcOrderTotal, countOrderBoxes } from '@/lib/orders'
 import { SHIPMENT_HANDOVER_TEXT as T, SHIPMENT_ORDER_TEXT } from '@/lib/shipmentMessages'
 import { toOrderItemRows } from '@/lib/shipments'
-import { iconButtonClasses } from '@/lib/styles'
-import type { Order } from '@/types/order'
-import type { Product } from '@/types/product'
 
 export interface ShipmentHandoverDialogProps {
   /** `null` бол хаалттай */

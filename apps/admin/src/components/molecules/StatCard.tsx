@@ -1,5 +1,5 @@
 import { ChevronRight, type LucideIcon } from 'lucide-react'
-import { cardClasses } from '@/lib/styles'
+import { cardClasses } from '@oms/ui/lib/styles'
 
 export interface StatCardProps {
   label: string
