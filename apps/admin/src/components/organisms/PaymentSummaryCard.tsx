@@ -4,7 +4,7 @@ import { Price } from '@oms/ui/atoms/Price'
 import { cardClasses } from '@oms/ui/lib/styles'
 import { SummaryRow } from '@oms/ui/molecules/SummaryRow'
 import { ContactInfo } from '@/components/molecules/ContactInfo'
-import { PaymentStatusBadge } from '@/components/molecules/PaymentStatusBadge'
+import { PaymentStatusBadge } from '@oms/ui/molecules/PaymentStatusBadge'
 import { getCustomerLabel } from '@/lib/customers'
 import { PAYMENT_DETAIL_TEXT as T } from '@/lib/paymentMessages'
 

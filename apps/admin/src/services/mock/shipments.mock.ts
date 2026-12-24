@@ -32,8 +32,8 @@ const toShipment = ({ number, orderIds, ...rest }: ShipmentSeed, orders: Order[]
 })
 
 const SEEDS: ShipmentSeed[] = [
-  { number: 2409, market: 'Хархорин', createdAt: '2026-12-20T09:15:00+08:00', status: 'new', orderIds: ['o-2042'] },
-  { number: 2408, market: 'Нарантуул 1', createdAt: '2026-12-19T16:40:00+08:00', status: 'new', orderIds: ['o-2041', 'o-2040'] },
+  { number: 2409, market: 'Хархорин', createdAt: '2026-12-20T09:15:00+08:00', status: 'delivered', orderIds: ['o-2042'] },
+  { number: 2408, market: 'Нарантуул 1', createdAt: '2026-12-19T10:40:00+08:00', status: 'in-progress', orderIds: ['o-2041', 'o-2040'] },
   { number: 2407, market: 'Дүнжингарав', createdAt: '2026-12-18T11:05:00+08:00', status: 'delivered', orderIds: ['o-2046'] },
   { number: 2406, market: 'Бөмбөгөр шинэ', createdAt: '2026-12-17T14:30:00+08:00', status: 'delivered', orderIds: ['o-2044'] },
 ]

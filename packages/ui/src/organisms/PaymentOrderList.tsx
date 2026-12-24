@@ -1,7 +1,12 @@
 import { formatDateTime } from '@oms/shared/lib/format'
 import type { PaymentOrder } from '@oms/shared/types/payment'
-import { Price } from '@oms/ui/atoms/Price'
-import { PAYMENT_DETAIL_TEXT as T } from '@/lib/paymentMessages'
+import { Price } from '../atoms/Price'
+
+const T = {
+  ordersTitle: 'Төлбөрт багтсан захиалгууд',
+  boxesUnit: 'хайрцаг',
+  typesUnit: 'төрлийн бараа',
+} as const
 
 export interface PaymentOrderListProps {
   orders: PaymentOrder[]

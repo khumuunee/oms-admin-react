@@ -11,6 +11,8 @@ import NotFound from '@/pages/NotFound'
 import OrderCreatePage from '@/pages/OrderCreatePage'
 import OrderDetailPage from '@/pages/OrderDetailPage'
 import OrdersPage from '@/pages/OrdersPage'
+import PaymentCreatePage from '@/pages/PaymentCreatePage'
+import PaymentDetailPage from '@/pages/PaymentDetailPage'
 import PaymentsPage from '@/pages/PaymentsPage'
 import ProfilePage from '@/pages/ProfilePage'
 import RegisterPage from '@/pages/RegisterPage'
@@ -31,6 +33,8 @@ export const router = createBrowserRouter([
           { path: '/orders/new', element: <OrderCreatePage /> },
           { path: '/orders/:id', element: <OrderDetailPage /> },
           { path: '/payments', element: <PaymentsPage /> },
+          { path: '/payments/new', element: <PaymentCreatePage /> },
+          { path: '/payments/:id', element: <PaymentDetailPage /> },
           { path: '/profile', element: <ProfilePage /> },
           { path: '/profile/pin', element: <ChangePinPage /> },
           { path: '/privacy', element: <InfoPage content={PRIVACY_CONTENT} /> },

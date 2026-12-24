@@ -58,7 +58,7 @@ export const MOCK_ORDERS: Order[] = [
     id: 'o-2045',
     code: 'Z-2045',
     createdAt: '2026-12-14T14:20:00+08:00',
-    status: 'confirmed',
+    status: 'handed-over',
     paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[3],
     items: [
@@ -82,7 +82,7 @@ export const MOCK_ORDERS: Order[] = [
     id: 'o-2043',
     code: 'Z-2043',
     createdAt: '2026-12-11T16:30:00+08:00',
-    status: 'confirmed',
+    status: 'handed-over',
     paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[9],
     items: [
@@ -95,7 +95,7 @@ export const MOCK_ORDERS: Order[] = [
     id: 'o-2042',
     code: 'Z-2042',
     createdAt: '2026-12-11T10:10:00+08:00',
-    status: 'confirmed',
+    status: 'handed-over',
     paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[3],
     items: [{ ...chocolate, quantity: 5 }],
@@ -104,7 +104,7 @@ export const MOCK_ORDERS: Order[] = [
     id: 'o-2041',
     code: 'Z-2041',
     createdAt: '2026-12-10T15:45:00+08:00',
-    status: 'confirmed',
+    status: 'handed-over',
     paymentStatus: 'credit',
     customer: MOCK_CUSTOMERS[5],
     items: [
@@ -135,6 +135,24 @@ export const MOCK_ORDERS: Order[] = [
       { ...chocolate, quantity: 2 },
       { ...aaruul, quantity: 1 },
     ],
+  },
+  {
+    id: 'o-2038',
+    code: 'Z-2038',
+    createdAt: '2026-12-09T10:30:00+08:00',
+    status: 'confirmed',
+    paymentStatus: 'credit',
+    customer: MOCK_CUSTOMERS[3],
+    items: [{ ...aaruul, quantity: 2 }],
+  },
+  {
+    id: 'o-2037',
+    code: 'Z-2037',
+    createdAt: '2026-12-08T15:10:00+08:00',
+    status: 'confirmed',
+    paymentStatus: 'direct',
+    customer: MOCK_CUSTOMERS[9],
+    items: [{ ...rashaan, quantity: 6 }],
   },
 ]
 

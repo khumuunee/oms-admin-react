@@ -8,7 +8,12 @@ export const orderListPath = '/orders'
 export const orderCreatePath = '/orders/new'
 export const orderDetailPath = (id: string) => `/orders/${id}`
 
+export const paymentListPath = '/payments'
+export const paymentRequestsPath = '/payments?tab=requests'
+export const paymentCreatePath = '/payments/new'
+export const paymentDetailPath = (id: string) => `/payments/${id}`
+
 export const MAIN_NAV_ITEMS: NavItem[] = [
   { label: 'Захиалга', to: orderListPath, icon: ReceiptText },
-  { label: 'Тооцоо', to: '/payments', icon: Wallet },
+  { label: 'Тооцоо', to: paymentListPath, icon: Wallet },
 ]

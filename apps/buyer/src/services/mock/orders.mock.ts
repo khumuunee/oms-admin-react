@@ -44,7 +44,7 @@ const SEEDS: OrderRecord[] = [
       id: 'o-2045',
       code: 'Z-2045',
       createdAt: '2026-12-14T14:20:00+08:00',
-      status: 'confirmed',
+      status: 'handed-over',
       paymentStatus: 'credit',
       items: [
         { ...rashaan, quantity: 10 },
@@ -58,9 +58,31 @@ const SEEDS: OrderRecord[] = [
       id: 'o-2042',
       code: 'Z-2042',
       createdAt: '2026-12-11T10:10:00+08:00',
-      status: 'confirmed',
+      status: 'handed-over',
       paymentStatus: 'credit',
       items: [{ ...chocolate, quantity: 5 }],
+    },
+  },
+  {
+    userId: 'c-004',
+    order: {
+      id: 'o-2036',
+      code: 'Z-2036',
+      createdAt: '2026-12-08T13:25:00+08:00',
+      status: 'handed-over',
+      paymentStatus: 'credit',
+      items: [{ ...cleaner, quantity: 4 }],
+    },
+  },
+  {
+    userId: 'c-001',
+    order: {
+      id: 'o-2034',
+      code: 'Z-2034',
+      createdAt: '2026-12-06T10:05:00+08:00',
+      status: 'handed-over',
+      paymentStatus: 'credit',
+      items: [{ ...aaruul, quantity: 2 }],
     },
   },
   {
@@ -79,6 +101,10 @@ const SEEDS: OrderRecord[] = [
 let db: OrderRecord[] = hasMockFlag('empty') ? [] : SEEDS
 let nextNumber = 2049
 
+/** Зөвхөн `payments.mock.ts`: тухайн харилцагчийн захиалгууд */
+export const mockUserOrders = (userId: string): MyOrder[] =>
+  db.filter((r) => r.userId === userId).map((r) => r.order)
+
 const failIfLoadError = () => {
   if (hasMockFlag('load-error')) throw new Error('Mock: захиалга ачаалахад алдаа')
 }
@@ -87,7 +113,7 @@ export async function mockFetchOrders(csrfToken: string): Promise<MyOrder[]> {
   await delay(200)
   failIfLoadError()
   const userId = mockRequireUserId(csrfToken)
-  return db.filter((r) => r.userId === userId).map((r) => r.order)
+  return mockUserOrders(userId)
 }
 
 export async function mockFetchOrder(csrfToken: string, id: string): Promise<MyOrder> {

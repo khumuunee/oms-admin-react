@@ -1,14 +1,9 @@
+import { PAYMENT_STATUS_LABELS } from '@oms/shared/lib/payments'
 import type { Option } from '@oms/shared/types/common'
-import type { Payment, PaymentStatus } from '@oms/shared/types/payment'
+import type { Payment } from '@oms/shared/types/payment'
 import { getCustomerLabel, matchesPhone } from '@/lib/customers'
 import { ALL_MARKETS } from '@/lib/shipments'
 import type { PaymentFilterState, PaymentStatusFilter } from '@/types/payment'
-
-export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {
-  new: 'Шинэ',
-  paid: 'Төлөгдсөн',
-  returned: 'Буцаагдсан',
-}
 
 export const PAYMENT_STATUS_OPTIONS: Option<PaymentStatusFilter>[] = [
   { value: 'all', label: 'Бүгд' },

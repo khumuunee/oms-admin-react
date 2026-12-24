@@ -1,6 +1,6 @@
+import { PAYMENT_STATUS_LABELS } from '@oms/shared/lib/payments'
 import type { PaymentStatus } from '@oms/shared/types/payment'
-import { Badge, type BadgeVariant } from '@oms/ui/atoms/Badge'
-import { PAYMENT_STATUS_LABELS } from '@/lib/payments'
+import { Badge, type BadgeVariant } from '../atoms/Badge'
 
 export interface PaymentStatusBadgeProps {
   status: PaymentStatus

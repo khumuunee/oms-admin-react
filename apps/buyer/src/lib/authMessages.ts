@@ -40,7 +40,7 @@ export const LOGIN_TEXT = {
   pinTitle: 'PIN код оруулах',
   pinDescription: 'дугаарын 4 оронтой PIN кодыг оруулна уу.',
   pinLabel: 'PIN код',
-  changePhone: 'Дугаар солих',
+  changePhone: 'Буцах',
   forgotPin: 'PIN кодоо мартсан уу?',
   resetTitle: 'PIN код сэргээх',
   resetQuestion:

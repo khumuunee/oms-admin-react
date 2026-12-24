@@ -4,7 +4,7 @@ import type { Payment } from '@oms/shared/types/payment'
 import { Price } from '@oms/ui/atoms/Price'
 import { useHighlightScroll } from '@oms/ui/hooks/useHighlightScroll'
 import { buttonClasses } from '@oms/ui/lib/styles'
-import { PaymentStatusBadge } from '@/components/molecules/PaymentStatusBadge'
+import { PaymentStatusBadge } from '@oms/ui/molecules/PaymentStatusBadge'
 import { getCustomerLabel } from '@/lib/customers'
 import { PAYMENT_CARD_TEXT as T } from '@/lib/paymentMessages'
 
