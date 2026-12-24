@@ -16,7 +16,7 @@ export function useMyOrders() {
   const userId = useSession()?.user.id
   return useQuery({
     queryKey: orderKeys.list(userId),
-    queryFn: async () => getMyOrders(sessionStore.require().token),
+    queryFn: async () => getMyOrders(sessionStore.require().csrfToken),
     enabled: userId !== undefined,
   })
 }
@@ -26,7 +26,7 @@ export function useMyOrder(id: string) {
   const userId = useSession()?.user.id
   return useQuery({
     queryKey: orderKeys.detail(userId, id),
-    queryFn: async () => getMyOrder(sessionStore.require().token, id),
+    queryFn: async () => getMyOrder(sessionStore.require().csrfToken, id),
     enabled: userId !== undefined,
     gcTime: 0,
   })
@@ -37,8 +37,8 @@ export function useCreateOrder() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async (input: OrderInput) => {
-      const { token, user } = sessionStore.require()
-      const order = await createOrder(token, input)
+      const { csrfToken, user } = sessionStore.require()
+      const order = await createOrder(csrfToken, input)
       void queryClient.invalidateQueries({ queryKey: orderKeys.all(user.id) })
       return order
     },
@@ -51,7 +51,7 @@ export function useUpdateOrder(id: string) {
   const queryClient = useQueryClient()
   const userId = useSession()?.user.id
   return useMutation({
-    mutationFn: async (input: OrderInput) => updateOrder(sessionStore.require().token, id, input),
+    mutationFn: async (input: OrderInput) => updateOrder(sessionStore.require().csrfToken, id, input),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: orderKeys.all(userId) })
     },

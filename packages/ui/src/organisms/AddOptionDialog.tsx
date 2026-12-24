@@ -1,11 +1,11 @@
 import { useId, useState } from 'react'
 import { X } from 'lucide-react'
 import type { AddOptionDialogContent } from '@oms/shared/types/common'
-import { Button } from '@oms/ui/atoms/Button'
-import { IconButton } from '@oms/ui/atoms/IconButton'
-import { Input } from '@oms/ui/atoms/Input'
-import { FormField } from '@oms/ui/molecules/FormField'
-import { Modal } from '@oms/ui/organisms/Modal'
+import { Button } from '../atoms/Button'
+import { IconButton } from '../atoms/IconButton'
+import { Input } from '../atoms/Input'
+import { FormField } from '../molecules/FormField'
+import { Modal } from './Modal'
 
 export interface AddOptionDialogProps {
   open: boolean

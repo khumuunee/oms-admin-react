@@ -10,6 +10,8 @@ export interface CustomerRequestListProps {
   onApprove: (request: CustomerRequest) => void
   onReturn: (request: CustomerRequest) => void
   emptyContent: EmptyStateContent
+  /** Дугаар бүрийн шийдвэрлээгүй хүсэлтийн тоо */
+  pendingCounts: Map<string, number>
   /** Баталж буй хүсэлтийн id */
   approvingId?: string
   disabled?: boolean
@@ -21,6 +23,7 @@ export function CustomerRequestList({
   onApprove,
   onReturn,
   emptyContent,
+  pendingCounts,
   approvingId,
   disabled,
   className = 'grid grid-cols-1 gap-3',
@@ -39,6 +42,7 @@ export function CustomerRequestList({
           onReturn={() => onReturn(request)}
           isApproving={request.id === approvingId}
           disabled={disabled}
+          pendingCount={pendingCounts.get(request.phone)}
         />
       ))}
     </section>

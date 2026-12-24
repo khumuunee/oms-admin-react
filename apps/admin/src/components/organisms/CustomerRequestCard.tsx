@@ -1,6 +1,6 @@
-import { KeyRound, LockOpen, UserPlus, type LucideIcon } from 'lucide-react'
+import { KeyRound, LockOpen, MonitorSmartphone, UserPlus, type LucideIcon } from 'lucide-react'
 import { formatDateTime } from '@oms/shared/lib/format'
-import type { CustomerRequest, CustomerRequestType } from '@oms/shared/types/customerRequest'
+import type { CustomerRequest, CustomerRequestStatus, CustomerRequestType } from '@oms/shared/types/customerRequest'
 import { Button } from '@oms/ui/atoms/Button'
 import { CustomerRequestStatusBadge } from '@/components/molecules/CustomerRequestStatusBadge'
 import { CUSTOMER_REQUEST_TEXT as T } from '@/lib/customerMessages'
@@ -15,13 +15,21 @@ export interface CustomerRequestCardProps {
   isApproving?: boolean
   /** Аль нэг хүсэлтийг хадгалж байх үед товчнууд идэвхгүй */
   disabled?: boolean
+  /** Энэ дугаараас ирсэн шийдвэрлээгүй хүсэлтийн тоо (энэ хүсэлтийг оролцуулаад) */
+  pendingCount?: number
   className?: string
 }
 
 const typeIcons: Record<CustomerRequestType, LucideIcon> = {
   register: UserPlus,
+  device: MonitorSmartphone,
   'pin-reset': KeyRound,
   'pin-unblock': LockOpen,
+}
+
+const resolvedAtLabels: Partial<Record<CustomerRequestStatus, string>> = {
+  approved: T.approvedAt,
+  returned: T.returnedAt,
 }
 
 /** Харилцагчийн хүсэлтийн карт: төрөл, төлөв, утас; шинэ бол батлах / буцаах товчтой. */
@@ -31,10 +39,12 @@ export function CustomerRequestCard({
   onReturn,
   isApproving = false,
   disabled = false,
+  pendingCount = 1,
   className = '',
 }: CustomerRequestCardProps) {
-  const { type, status, phone, customer, createdAt, resolvedAt, returnReason } = request
+  const { type, status, phone, customer, registration, createdAt, expiresAt, resolvedAt, resolvedBy, requiresCode, returnReason } = request
   const Icon = typeIcons[type]
+  const details = customer ?? registration
 
   return (
     <article
@@ -55,9 +65,14 @@ export function CustomerRequestCard({
 
       <div className="flex flex-col gap-1 border-t border-slate-200 pt-3">
         <p className="text-sm font-semibold text-slate-900 tabular-nums">{phone}</p>
-        {customer && isCustomerComplete(customer) && (
-          <p className="text-xs text-slate-500">
-            {getCustomerLabel(customer)} • {customer.contactName}
+        {details && isCustomerComplete(details) && (
+          <p className="text-xs break-words text-slate-500">
+            {getCustomerLabel(details)} • {details.contactName}
+          </p>
+        )}
+        {registration?.extraPhone && (
+          <p className="text-xs text-slate-500 tabular-nums">
+            {T.extraPhone}: {registration.extraPhone}
           </p>
         )}
       </div>
@@ -71,7 +86,21 @@ export function CustomerRequestCard({
 
       {resolvedAt && (
         <p className="text-xs text-slate-500 tabular-nums">
-          {status === 'returned' ? T.returnedAt : T.approvedAt}: {formatDateTime(resolvedAt)}
+          {resolvedAtLabels[status] ?? T.cancelledAt}: {formatDateTime(resolvedAt)}
+          {resolvedBy && ` • ${resolvedBy}`}
+        </p>
+      )}
+
+      {status === 'new' && (
+        <p className="text-xs text-slate-500 tabular-nums">
+          {T.expiresAt}: {formatDateTime(expiresAt)}
+          {requiresCode && ` • ${T.requiresCode}`}
+        </p>
+      )}
+
+      {status === 'new' && pendingCount > 1 && (
+        <p className="rounded-lg bg-amber-50 p-2 text-xs text-amber-950">
+          {T.duplicatePrefix} {pendingCount} {T.duplicateSuffix}
         </p>
       )}
 

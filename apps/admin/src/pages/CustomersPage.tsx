@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { UserPlus } from 'lucide-react'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import type { Option } from '@oms/shared/types/common'
+import type { CustomerRequest } from '@oms/shared/types/customerRequest'
 import { iconButtonClasses } from '@oms/ui/lib/styles'
 import { SegmentedControl } from '@oms/ui/molecules/SegmentedControl'
 import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
@@ -22,15 +23,18 @@ import {
   EMPTY_FILTERED_REQUESTS,
   EMPTY_REQUESTS,
 } from '@/lib/customerMessages'
-import { REQUEST_STATUS_OPTIONS, REQUEST_TYPE_OPTIONS } from '@/lib/customerRequests'
+import { countPendingByPhone, REQUEST_STATUS_OPTIONS, REQUEST_TYPE_OPTIONS } from '@/lib/customerRequests'
 import { customerCreatePath, customerDetailPath, CUSTOMERS_TAB_PARAM } from '@/lib/customers'
 import { toMarketOptions } from '@/lib/shipments'
 import type { CustomersLocationState, CustomersTab } from '@/types/customer'
 
+/** Тогтмол лавлагаа: ачаалж байхад `useMemo` дахин тооцохгүй. */
+const NO_REQUESTS: CustomerRequest[] = []
+
 export default function CustomersPage() {
   const requestsQuery = useCustomerRequests()
   const customersQuery = useCustomers()
-  const { data: requests = [] } = requestsQuery
+  const requests = requestsQuery.data ?? NO_REQUESTS
   const { data: customers = [] } = customersQuery
   const requestFilters = useCustomerRequestFilters(requests)
   const customerFilters = useCustomerFilters(customers)
@@ -42,6 +46,7 @@ export default function CustomersPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const tab: CustomersTab = searchParams.get(CUSTOMERS_TAB_PARAM) === 'list' ? 'list' : 'requests'
 
+  const pendingCounts = useMemo(() => countPendingByPhone(requests), [requests])
   const newCount = requests.filter((r) => r.status === 'new').length
   const tabOptions: Option<CustomersTab>[] = [
     { value: 'requests', label: newCount > 0 ? `${T.requestsTab} (${newCount})` : T.requestsTab },
@@ -101,6 +106,7 @@ export default function CustomersPage() {
           ) : (
             <CustomerRequestsPanel
               requests={requestFilters.filtered}
+              pendingCounts={pendingCounts}
               emptyContent={requests.length === 0 ? EMPTY_REQUESTS : EMPTY_FILTERED_REQUESTS}
             />
           )}

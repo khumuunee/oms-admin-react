@@ -1,5 +1,6 @@
 import type { AddOptionDialogContent, EmptyStateContent } from '@oms/shared/types/common'
 import type { CustomerRequestType } from '@oms/shared/types/customerRequest'
+import type { CustomerRequestErrorCode } from '@/lib/customerRequestError'
 
 export const CUSTOMER_PAGE_TEXT = {
   title: 'Харилцагч',
@@ -32,8 +33,14 @@ export const CUSTOMER_CARD_TEXT = {
 
 export const CUSTOMER_REQUEST_TEXT = {
   listLabel: 'Харилцагчийн хүсэлтийн жагсаалт',
+  extraPhone: 'Нэмэлт утас',
   approvedAt: 'Баталсан',
   returnedAt: 'Буцаасан',
+  cancelledAt: 'Цуцлагдсан',
+  expiresAt: 'Хүчинтэй хугацаа',
+  requiresCode: 'Код шаардана',
+  duplicatePrefix: 'Энэ дугаараас',
+  duplicateSuffix: 'хүсэлт зэрэг ирсэн байна. Аль төхөөрөмжөөс илгээснийг утсаар тодруулна уу.',
   returnReason: 'Буцаасан шалтгаан',
   approve: 'Батлах',
   approving: 'Баталж байна...',
@@ -46,6 +53,23 @@ export const CUSTOMER_REQUEST_TEXT = {
   errorDismiss: 'Ойлголоо',
 } as const
 
+export const REQUEST_ERROR_TEXT: Record<CustomerRequestErrorCode, string> = {
+  'wrong-code': 'Код буруу байна. Харилцагчаас дахин лавлана уу.',
+  'too-many-attempts': 'Олон удаа буруу код оруулсан тул хүсэлт цуцлагдлаа. Харилцагч дахин хүсэлт илгээнэ.',
+  'already-resolved': 'Энэ хүсэлт аль хэдийн шийдвэрлэгдсэн эсвэл цуцлагдсан байна.',
+  expired: 'Хүсэлтийн хугацаа дууссан байна. Харилцагч дахин хүсэлт илгээнэ.',
+}
+
+export const APPROVE_REQUEST_TEXT = {
+  sentAt: 'Илгээсэн:',
+  call: 'Залгах',
+  codeLabel: 'Харилцагчийн хэлсэн 6 оронтой код',
+  codePlaceholder: '000000',
+  phoneConfirmed: 'Бүртгэлтэй дугаараар нь ярьж, өөрөө хүсэлт илгээснийг баталгаажуулсан',
+  cancel: 'Болих',
+  close: 'Хаах',
+} as const
+
 interface ApproveText {
   title: string
   /** Өмнө нь утасны дугаар залгагдана */
@@ -55,11 +79,15 @@ interface ApproveText {
 export const REQUEST_APPROVE_TEXT: Record<CustomerRequestType, ApproveText> = {
   register: {
     title: 'Бүртгэх хүсэлтийг батлах уу?',
-    description: 'дугаараар шинэ харилцагч бүртгэнэ. Зах, лангуу, нэрийг дараа нь «Харилцагчид» хэсгээс бөглөнө.',
+    description: 'дугаартай харилцагчийг илгээсэн мэдээллээр нь бүртгэнэ. Харилцагч анх нэвтрэхдээ PIN кодоо үүсгэнэ.',
+  },
+  device: {
+    title: 'Шинэ төхөөрөмжийг зөвшөөрөх үү?',
+    description: 'дугаараар шинэ төхөөрөмжөөс нэвтрэх боломжтой болно. PIN код, өмнөх төхөөрөмжүүд хэвээр үлдэнэ.',
   },
   'pin-reset': {
     title: 'PIN код сэргээхийг батлах уу?',
-    description: 'дугаарын хуучин PIN код цуцлагдаж, харилцагч дараагийн нэвтрэлтээр шинэ PIN код тохируулна.',
+    description: 'дугаарын хуучин PIN код, бусад төхөөрөмжийн зөвшөөрөл цуцлагдана. Харилцагч хүсэлт илгээсэн төхөөрөмжөөсөө шинэ PIN код үүсгэнэ.',
   },
   'pin-unblock': {
     title: 'PIN кодыг блокоос гаргах уу?',
@@ -102,19 +130,7 @@ export const CUSTOMER_FORM_TEXT = {
   backLabel: 'Харилцагчийн жагсаалт руу буцах',
   loading: 'Ачаалж байна...',
   loadError: 'Мэдээлэл ачаалахад алдаа гарлаа.',
-  phoneLabel: 'Утасны дугаар',
-  phonePlaceholder: '9911-2233',
-  phoneHint: '8 оронтой утасны дугаар оруулна уу',
   phoneTaken: 'Энэ дугаар өөр харилцагч дээр бүртгэлтэй байна.',
-  extraPhoneLabel: 'Нэмэлт утасны дугаар (заавал биш)',
-  extraPhoneSame: 'Үндсэн утасны дугаараас өөр дугаар оруулна уу.',
-  marketLabel: 'Зах',
-  marketPlaceholder: 'Зах сонгоно уу',
-  addMarketLabel: 'Шинэ зах нэмэх',
-  stallLabel: 'Лангуу',
-  stallPlaceholder: 'Жишээ: 320А',
-  nameLabel: 'Нэр',
-  namePlaceholder: 'Жишээ: Б. Батболд',
   submit: 'Хадгалах',
   submitting: 'Хадгалж байна...',
   createSuccess: 'Харилцагч амжилттай нэмэгдлээ',
@@ -123,12 +139,3 @@ export const CUSTOMER_FORM_TEXT = {
   error: 'Харилцагч хадгалахад алдаа гарлаа. Дахин оролдоно уу.',
   errorDismiss: 'Ойлголоо',
 } as const
-
-export const ADD_MARKET_DIALOG: AddOptionDialogContent = {
-  title: 'Шинэ зах нэмэх',
-  description: 'Харилцагчийг хадгалахад зах жагсаалтад нэмэгдэнэ.',
-  fieldLabel: 'Захын нэр',
-  placeholder: 'Жишээ: Барс 2',
-  submitLabel: 'Нэмэх',
-  cancelLabel: 'Болих',
-}

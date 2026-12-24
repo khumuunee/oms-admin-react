@@ -1,57 +1,40 @@
-import type { Session } from '@/types/auth'
+import { AuthError } from '@/lib/authError'
+import type { Session, SessionEndReason } from '@/types/auth'
 
-const STORAGE_KEY = 'oms-buyer.session'
+/** `loading` — серверээс шалгаж байна, `error` — шалгаж чадсангүй (сүлжээ) */
+export type SessionStatus = 'loading' | 'error' | 'ready'
 
-function isSession(value: unknown): value is Session {
-  const session = value as Partial<Session> | null
-  return (
-    typeof session?.token === 'string' &&
-    typeof session.user?.id === 'string' &&
-    typeof session.user.name === 'string' &&
-    typeof session.user.phone === 'string' &&
-    typeof session.user.market === 'string' &&
-    typeof session.user.stall === 'string'
-  )
+export interface SessionState {
+  status: SessionStatus
+  /** Нэвтрээгүй бол `null` */
+  session: Session | null
+  /** Session албадан дууссан шалтгаан; дараагийн нэвтрэлт хүртэл */
+  endReason?: SessionEndReason
 }
 
-/** Эвдэрсэн эсвэл байхгүй утгыг нэвтрээгүй гэж үзнэ. */
-function readSession(): Session | null {
+/** Хуучин хувилбар session-ийг storage-д хадгалдаг байсан. */
+function removeLegacySession() {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(STORAGE_KEY)
-    const value: unknown = JSON.parse(raw ?? 'null')
-    return isSession(value) ? value : null
+    localStorage.removeItem('oms-buyer.session')
+    sessionStorage.removeItem('oms-buyer.session')
   } catch {
-    return null
+    // Storage хаалттай бол цэвэрлэх зүйлгүй.
   }
 }
+removeLegacySession()
 
 /**
- * Нэвтрэлтийн глобал store. "Намайг сана" сонгосон бол `localStorage`-д (гарах хүртэл),
- * үгүй бол `sessionStorage`-д (browser хаах хүртэл) хадгална.
+ * Нэвтэрсэн хэрэглэгч, зөвхөн санах ойд. Session нь HttpOnly cookie-д тул апп нээгдэх бүрд
+ * `useSessionSync` серверээс уншина. Бусад tab-д өөрчлөлтийг мэдэгдэнэ.
  */
-let session = readSession()
+let state: SessionState = { status: 'loading', session: null }
 const listeners = new Set<() => void>()
+const channel = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('oms-buyer.session')
 
-const emit = () => listeners.forEach((listener) => listener())
-
-function update(next: Session | null, remember = false) {
-  session = next
-  try {
-    sessionStorage.removeItem(STORAGE_KEY)
-    localStorage.removeItem(STORAGE_KEY)
-    if (next) (remember ? localStorage : sessionStorage).setItem(STORAGE_KEY, JSON.stringify(next))
-  } catch {
-    // Storage хаалттай бол зөвхөн санах ойд хадгална.
-  }
-  emit()
+function update(next: SessionState) {
+  state = next
+  listeners.forEach((listener) => listener())
 }
-
-// Өөр tab-д нэвтрэх / гарахад энэ tab-ыг дагуулна (`key` null: storage бүхэлдээ цэвэрлэгдсэн).
-window.addEventListener('storage', (e) => {
-  if (e.key !== STORAGE_KEY && e.key !== null) return
-  session = readSession()
-  emit()
-})
 
 export const sessionStore = {
   subscribe(listener: () => void) {
@@ -60,12 +43,22 @@ export const sessionStore = {
       listeners.delete(listener)
     }
   },
-  getSnapshot: () => session,
+  getSnapshot: () => state,
   /** API дуудлагад: нэвтрээгүй бол алдаа шиднэ. */
   require(): Session {
-    if (!session) throw new Error('Нэвтрээгүй байна')
-    return session
+    if (!state.session) throw new AuthError('session-expired')
+    return state.session
   },
-  set: (next: Session, remember: boolean) => update(next, remember),
-  clear: () => update(null),
+  /** Серверээс уншсан төлөв (бусад tab-д мэдэгдэхгүй). */
+  sync: update,
+  /** Энэ tab-д нэвтэрсэн / гарсан. */
+  set(session: Session | null, endReason?: SessionEndReason) {
+    update({ status: 'ready', session, endReason })
+    channel?.postMessage(null)
+  },
+  /** Өөр tab-д нэвтэрсэн / гарсан үед. */
+  onRemoteChange(listener: () => void) {
+    channel?.addEventListener('message', listener)
+    return () => channel?.removeEventListener('message', listener)
+  },
 }

@@ -1,14 +1,3 @@
-/** Нэмэх / засах үед API руу илгээх өгөгдөл */
-export interface CustomerInput {
-  /** Улсын кодгүй 8 орон, ж: "99114820" */
-  phone: string
-  /** 8 орон, байхгүй бол хоосон мөр */
-  extraPhone: string
-  market: string
-  stall: string
-  contactName: string
-}
-
 export interface CustomerFilterState {
   search: string
   /** `all` эсвэл захын нэр */

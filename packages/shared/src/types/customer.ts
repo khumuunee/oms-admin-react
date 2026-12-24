@@ -11,3 +11,14 @@ export interface Customer {
   /** Нэмэлт утас (заавал биш), `phone`-той ижил хэлбэртэй. Нэвтрэхэд ашиглахгүй. */
   extraPhone?: string
 }
+
+/** Нэмэх / засах / бүртгүүлэх үед API руу илгээх өгөгдөл */
+export interface CustomerInput {
+  /** Улсын кодгүй 8 орон, ж: "99114820" */
+  phone: string
+  /** 8 орон, байхгүй бол хоосон мөр */
+  extraPhone: string
+  market: string
+  stall: string
+  contactName: string
+}

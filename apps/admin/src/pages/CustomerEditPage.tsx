@@ -1,8 +1,9 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useToast } from '@oms/ui/hooks/useToast'
+import { cardClasses } from '@oms/ui/lib/styles'
 import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
 import { AlertDialog } from '@oms/ui/organisms/AlertDialog'
-import { CustomerForm } from '@/components/organisms/CustomerForm'
+import { CustomerForm } from '@oms/ui/organisms/CustomerForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
 import { useCustomer, useCustomers, useUpdateCustomer } from '@/hooks/useCustomers'
 import { PhoneTakenError } from '@/lib/customerError'
@@ -41,6 +42,7 @@ export default function CustomerEditPage() {
         <CustomerForm
           key={customer.id}
           id={FORM_ID}
+          className={cardClasses}
           initialValues={customerToInput(customer)}
           markets={customers.map((c) => c.market)}
           phoneError={isPhoneTaken ? T.phoneTaken : undefined}

@@ -10,3 +10,6 @@ export class AuthError extends Error {
     this.code = code
   }
 }
+
+export const isAuthError = (error: unknown, code: AuthErrorCode): boolean =>
+  error instanceof AuthError && error.code === code

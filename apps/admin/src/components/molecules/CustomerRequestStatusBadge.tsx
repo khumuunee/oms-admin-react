@@ -11,6 +11,8 @@ const statusVariants: Record<CustomerRequestStatus, BadgeVariant> = {
   new: 'warning',
   approved: 'success',
   returned: 'danger',
+  expired: 'muted',
+  cancelled: 'muted',
 }
 
 export function CustomerRequestStatusBadge({ status, className }: CustomerRequestStatusBadgeProps) {

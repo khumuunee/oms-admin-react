@@ -1,49 +1,31 @@
 /**
  * ТҮР MOCK НЭВТРЭЛТ — BE (Hono API) холбогдох үед устгана. Жинхэнэ хамгаалалт БИШ.
- *  - Туршилтын хэрэглэгч: 9911-4820 / PIN 1234, 9908-1564 / PIN 4321
+ * Туршилтын дугаар, `?mock=` үйлдлүүдийг `db.mock.ts`-ээс харна уу.
  *  - `?mock=auth-error` — сүлжээний алдаа буцаана
- *  - Солисон PIN болон түгжээ refresh хийхэд анхны утгадаа буцна
  */
 import { AuthError } from '@/lib/authError'
+import { toAccessRequest } from '@/services/mock/accessRequests.mock'
+import {
+  clearSessionCookie,
+  findAccount,
+  findApproval,
+  findLatestRequest,
+  getDeviceId,
+  getSessionId,
+  startSession,
+  withDb,
+  type MockAccount,
+  type MockDb,
+} from '@/services/mock/db.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
-import type { AuthUser, ChangePinInput, LoginInput, Session } from '@/types/auth'
-
-interface MockAccount {
-  user: AuthUser
-  pin: string
-  failedAttempts: number
-  lockedUntil: number
-}
+import type { ChangePinInput, LoginInput, PhoneStatus, Session } from '@/types/auth'
 
 const MAX_ATTEMPTS = 5
 const LOCK_MS = 5 * 60 * 1000
-const TOKEN_PREFIX = 'mock-token-'
-
-// Admin-ы mock харилцагчидтай (c-001, c-004) ижил хүмүүс.
-const accounts: MockAccount[] = [
-  {
-    user: { id: 'c-001', name: 'Б. Батболд', phone: '99114820', market: 'Нарантуул 1', stall: '320А' },
-    pin: '1234',
-    failedAttempts: 0,
-    lockedUntil: 0,
-  },
-  {
-    user: { id: 'c-004', name: 'О. Мөнхцэцэг', phone: '99081564', market: 'Хархорин', stall: '86А' },
-    pin: '4321',
-    failedAttempts: 0,
-    lockedUntil: 0,
-  },
-]
 
 async function request() {
   await delay(300)
   if (hasMockFlag('auth-error')) throw new Error('Mock: нэвтрэлтийн алдаа')
-}
-
-function findByPhone(phone: string): MockAccount {
-  const account = accounts.find((a) => a.user.phone === phone)
-  if (!account) throw new AuthError('phone-not-found')
-  return account
 }
 
 function verifyPin(account: MockAccount, pin: string) {
@@ -61,29 +43,112 @@ function verifyPin(account: MockAccount, pin: string) {
   throw new AuthError('wrong-pin')
 }
 
-export async function mockCheckPhone(phone: string): Promise<void> {
+/** Дугаар бүртгэлтэй, энэ төхөөрөмж түүнд зөвшөөрөгдсөн байх ёстой. */
+function findApproved(db: MockDb, phone: string) {
+  const account = findAccount(db, phone)
+  if (!account) throw new AuthError('phone-not-found')
+  const approval = findApproval(db, account.user.id, getDeviceId())
+  if (!approval) throw new AuthError('device-not-approved')
+  return { account, approval }
+}
+
+/** Cookie-ийн session + төхөөрөмжийн зөвшөөрлийг хоёуланг шалгана. */
+function findSession(db: MockDb) {
+  const session = db.sessions.find((s) => s.id === getSessionId())
+  if (!session || session.expiresAt <= Date.now()) throw new AuthError('session-expired')
+  const account = db.accounts.find((a) => a.user.id === session.customerId)
+  if (!account || session.deviceId !== getDeviceId() || !findApproval(db, session.customerId, session.deviceId)) {
+    throw new AuthError('device-revoked')
+  }
+  return { session, account }
+}
+
+function requireAccount(db: MockDb, csrfToken: string): MockAccount {
+  const { session, account } = findSession(db)
+  if (session.csrfToken !== csrfToken) throw new AuthError('session-changed')
+  return account
+}
+
+/** Хамгаалалттай бусад mock "сервер"-т: харилцагчийн id-г буцаана. */
+export const mockRequireUserId = (csrfToken: string): string =>
+  withDb((db) => requireAccount(db, csrfToken).user.id)
+
+const login = (db: MockDb, { user }: MockAccount): Session => ({
+  csrfToken: startSession(db, user.id).csrfToken,
+  user: { ...user },
+})
+
+export async function mockGetSession(): Promise<Session | null> {
+  await delay(150)
+  if (hasMockFlag('auth-error')) throw new Error('Mock: нэвтрэлтийн алдаа')
+  if (!getSessionId()) return null
+  try {
+    return withDb((db) => {
+      const { session, account } = findSession(db)
+      return { csrfToken: session.csrfToken, user: { ...account.user } }
+    })
+  } catch (error) {
+    clearSessionCookie()
+    throw error
+  }
+}
+
+export async function mockCheckPhone(phone: string): Promise<PhoneStatus> {
   await request()
-  findByPhone(phone)
+  return withDb((db) => {
+    const account = findAccount(db, phone)
+    const latest = findLatestRequest(db, phone, getDeviceId())
+
+    if (!account) return latest ? { status: 'request' } : { status: 'not-found' }
+
+    const approval = findApproval(db, account.user.id, getDeviceId())
+    if (approval && account.pin !== null) {
+      const isRecent = latest && latest.expiresAt > Date.now() && (latest.status === 'new' || latest.status === 'returned')
+      return { status: 'active', request: isRecent ? toAccessRequest(latest) : undefined }
+    }
+    if (approval?.canCreatePin) return { status: 'pin-required' }
+    // Шийдвэрлэгдсэн хүсэлтээс дахин илгээх боломжтойг нь л харуулна (ж: дууссан `register` бүртгэлтэй дугаарт хамаагүй).
+    const canResend = latest?.type === 'device' || (latest?.type === 'pin-reset' && account.pin !== null)
+    const isRelevant = latest?.status === 'new' || (latest && latest.status !== 'approved' && canResend)
+    return isRelevant ? { status: 'request' } : { status: 'device-unknown', canResetPin: account.pin !== null }
+  })
 }
 
 export async function mockLogin({ phone, pin }: LoginInput): Promise<Session> {
   await request()
-  const account = findByPhone(phone)
-  verifyPin(account, pin)
-  return { token: `${TOKEN_PREFIX}${account.user.id}`, user: { ...account.user } }
+  return withDb((db) => {
+    const { account } = findApproved(db, phone)
+    verifyPin(account, pin)
+    return login(db, account)
+  })
 }
 
-export async function mockChangePin(token: string, { currentPin, newPin }: ChangePinInput): Promise<void> {
+export async function mockCreatePin({ phone, pin }: LoginInput): Promise<Session> {
   await request()
-  const account = accounts.find((a) => `${TOKEN_PREFIX}${a.user.id}` === token)
-  if (!account) throw new Error('Mock: token буруу')
-  verifyPin(account, currentPin)
-  account.pin = newPin
+  return withDb((db) => {
+    const { account, approval } = findApproved(db, phone)
+    if (account.pin !== null || !approval.canCreatePin) throw new AuthError('pin-setup-invalid')
+    account.pin = pin
+    for (const a of db.approvals) if (a.customerId === account.user.id) a.canCreatePin = false
+    return login(db, account)
+  })
 }
 
-/** Бусад mock "сервер"-т: token-оос харилцагчийн id-г тогтооно. */
-export function mockResolveUserId(token: string): string {
-  const account = accounts.find((a) => `${TOKEN_PREFIX}${a.user.id}` === token)
-  if (!account) throw new Error('Mock: token буруу')
-  return account.user.id
+export async function mockChangePin(csrfToken: string, { currentPin, newPin }: ChangePinInput): Promise<void> {
+  await request()
+  withDb((db) => {
+    const account = requireAccount(db, csrfToken)
+    verifyPin(account, currentPin)
+    account.pin = newPin
+  })
+}
+
+/** Device cookie, зөвшөөрлийг хөндөхгүй. */
+export async function mockLogout(csrfToken: string): Promise<void> {
+  await request()
+  withDb((db) => {
+    requireAccount(db, csrfToken)
+    db.sessions = db.sessions.filter((s) => s.id !== getSessionId())
+  })
+  clearSessionCookie()
 }

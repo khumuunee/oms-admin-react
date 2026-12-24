@@ -1,13 +1,15 @@
 import { useNavigate } from 'react-router-dom'
+import { EMPTY_CUSTOMER_INPUT } from '@oms/shared/lib/customers'
 import { useToast } from '@oms/ui/hooks/useToast'
+import { cardClasses } from '@oms/ui/lib/styles'
 import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
 import { AlertDialog } from '@oms/ui/organisms/AlertDialog'
-import { CustomerForm } from '@/components/organisms/CustomerForm'
+import { CustomerForm } from '@oms/ui/organisms/CustomerForm'
 import { FormPageLayout } from '@/components/templates/FormPageLayout'
 import { useCreateCustomer, useCustomers } from '@/hooks/useCustomers'
 import { PhoneTakenError } from '@/lib/customerError'
 import { CUSTOMER_FORM_TEXT as T } from '@/lib/customerMessages'
-import { customerListPath, EMPTY_CUSTOMER_INPUT } from '@/lib/customers'
+import { customerListPath } from '@/lib/customers'
 import type { CustomersLocationState } from '@/types/customer'
 
 const FORM_ID = 'customer-create-form'
@@ -31,6 +33,7 @@ export default function CustomerCreatePage() {
       {customers ? (
         <CustomerForm
           id={FORM_ID}
+          className={cardClasses}
           initialValues={EMPTY_CUSTOMER_INPUT}
           markets={customers.map((c) => c.market)}
           phoneError={isPhoneTaken ? T.phoneTaken : undefined}

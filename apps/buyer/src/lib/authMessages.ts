@@ -1,10 +1,18 @@
 import { AuthError } from '@/lib/authError'
 import type { AuthErrorCode } from '@/types/auth'
 
-const AUTH_ERROR_TEXT: Record<AuthErrorCode, string> = {
-  'phone-not-found': 'Та манай системд бүртгэлгүй байна. Эхлээд манайхтай гэрээ хийж бүртгэлээ үүсгэнэ үү.',
+export const AUTH_ERROR_TEXT: Record<AuthErrorCode, string> = {
+  'phone-not-found': 'Энэ дугаар бүртгэлгүй байна.',
   'wrong-pin': 'PIN код буруу байна.',
   locked: 'Олон удаа буруу оруулсан тул түр түгжигдлээ. 5 минутын дараа дахин оролдоно уу.',
+  'session-expired': 'Нэвтрэх хугацаа дууссан байна. Дахин нэвтэрнэ үү.',
+  'session-changed': 'Өөр цонхонд хэрэглэгч солигдсон байна.',
+  'device-revoked': 'Энэ төхөөрөмжийн зөвшөөрөл цуцлагдсан байна. Дугаараа оруулж дахин хүсэлт илгээнэ үү.',
+  'device-not-approved': 'Энэ төхөөрөмж зөвшөөрөгдөөгүй байна. Дугаараа дахин оруулна уу.',
+  'pin-setup-invalid': 'PIN код үүсгэх эрх хүчингүй болсон байна. Дугаараа дахин оруулна уу.',
+  'phone-taken': 'Энэ дугаар бүртгэлтэй байна. Нэвтрэх хуудсаар орно уу.',
+  'request-invalid': 'Энэ хүсэлтийг илгээх шаардлагагүй болсон байна. Дугаараа дахин оруулна уу.',
+  'rate-limited': 'Хэт олон хүсэлт илгээсэн байна. Түр хүлээгээд дахин оролдоно уу.',
 }
 
 export function getAuthErrorText(error: Error | null): string | undefined {
@@ -12,14 +20,10 @@ export function getAuthErrorText(error: Error | null): string | undefined {
   return error instanceof AuthError ? AUTH_ERROR_TEXT[error.code] : 'Алдаа гарлаа. Дахин оролдоно уу.'
 }
 
-/** Бүртгэлгүй дугаарын анхааруулах pop-up: "Дэлгэрэнгүй мэдээллийг oms.mn сайтаас авна уу." */
-export const REGISTER_INFO = {
-  title: 'Бүртгэлгүй дугаар',
-  dismiss: 'Ойлголоо',
-  before: 'Дэлгэрэнгүй мэдээллийг',
-  linkLabel: 'oms.mn',
-  url: 'https://oms.mn',
-  after: 'сайтаас авна уу.',
+export const SESSION_TEXT = {
+  loading: 'Ачаалж байна...',
+  loadError: 'Серверт холбогдож чадсангүй.',
+  retry: 'Дахин оролдох',
 } as const
 
 export const LOGIN_TEXT = {
@@ -28,14 +32,33 @@ export const LOGIN_TEXT = {
   phoneDescription: 'Бүртгэлтэй утасны дугаараа оруулна уу.',
   phoneLabel: 'Утасны дугаар',
   phonePlaceholder: '9911-2233',
-  remember: 'Намайг сана',
+  remember: 'Дугаар сануулах',
   submit: 'Нэвтрэх',
   checking: 'Шалгаж байна...',
+  registerQuestion: 'Бүртгэлгүй юу?',
+  register: 'Бүртгүүлэх',
   pinTitle: 'PIN код оруулах',
   pinDescription: 'дугаарын 4 оронтой PIN кодыг оруулна уу.',
   pinLabel: 'PIN код',
   changePhone: 'Дугаар солих',
-  forgotPin: 'PIN кодоо мартсан бол админд хандана уу.',
+  forgotPin: 'PIN кодоо мартсан уу?',
+  resetTitle: 'PIN код сэргээх',
+  resetQuestion:
+    'Хүсэлт илгээх үү? Админ баталсны дараа хуучин PIN код болон бусад төхөөрөмж хүчингүй болж, шинэ PIN код үүсгэнэ.',
+  sendRequest: 'Хүсэлт илгээх',
+  sendingRequest: 'Илгээж байна...',
+  cancel: 'Болих',
+  unblock: 'Блок гаргуулах хүсэлт илгээх',
+  viewRequest: 'Харах',
+} as const
+
+export const CREATE_PIN_TEXT = {
+  title: 'PIN код үүсгэх',
+  description: 'дугаараар нэвтрэхэд ашиглах 4 оронтой PIN код үүсгэнэ үү.',
+  newLabel: 'Шинэ PIN код',
+  confirmLabel: 'PIN кодоо давтан оруулна уу',
+  mismatch: 'PIN код таарахгүй байна. Шинээр оруулна уу.',
+  submitting: 'Хадгалж байна...',
 } as const
 
 export const CHANGE_PIN_TEXT = {
@@ -70,5 +93,8 @@ export const USER_MENU_TEXT = {
   navLabel: 'Хэрэглэгчийн цэс',
   logout: 'Гарах',
   logoutTitle: 'Системээс гарах',
+  logoutErrorTitle: 'Гарч чадсангүй',
+  logoutError: 'Та нэвтэрсэн хэвээр байна. Холболтоо шалгаад дахин оролдоно уу.',
+  logoutErrorDismiss: 'Ойлголоо',
   logoutQuestion: 'Та системээс гарахдаа итгэлтэй байна уу?',
 } as const

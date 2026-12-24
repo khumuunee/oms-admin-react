@@ -5,10 +5,9 @@
  *  - `?mock=save-error`   — харилцагч нэмэх / засах API алдаа буцаана
  */
 import { toFullPhone, toLocalPhone } from '@oms/shared/lib/phone'
-import type { Customer } from '@oms/shared/types/customer'
+import type { Customer, CustomerInput } from '@oms/shared/types/customer'
 import { PhoneTakenError } from '@/lib/customerError'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
-import type { CustomerInput } from '@/types/customer'
 
 export const MOCK_CUSTOMERS: Customer[] = [
   { id: 'c-001', market: 'Нарантуул 1', stall: '320А', contactName: 'Б. Батболд', phone: '+976 9911-4820' },

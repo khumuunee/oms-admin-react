@@ -6,7 +6,7 @@
  *  - `?mock=save-error` — захиалга илгээх, засах API алдаа буцаана
  */
 import type { OrderItem, OrderItemInput } from '@oms/shared/types/order'
-import { mockResolveUserId } from '@/services/mock/auth.mock'
+import { mockRequireUserId } from '@/services/mock/auth.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
 import { mockFetchProducts } from '@/services/mock/products.mock'
 import { isEditable } from '@/lib/orders'
@@ -83,17 +83,17 @@ const failIfLoadError = () => {
   if (hasMockFlag('load-error')) throw new Error('Mock: захиалга ачаалахад алдаа')
 }
 
-export async function mockFetchOrders(token: string): Promise<MyOrder[]> {
+export async function mockFetchOrders(csrfToken: string): Promise<MyOrder[]> {
   await delay(200)
   failIfLoadError()
-  const userId = mockResolveUserId(token)
+  const userId = mockRequireUserId(csrfToken)
   return db.filter((r) => r.userId === userId).map((r) => r.order)
 }
 
-export async function mockFetchOrder(token: string, id: string): Promise<MyOrder> {
+export async function mockFetchOrder(csrfToken: string, id: string): Promise<MyOrder> {
   await delay(200)
   failIfLoadError()
-  const userId = mockResolveUserId(token)
+  const userId = mockRequireUserId(csrfToken)
   const record = db.find((r) => r.userId === userId && r.order.id === id)
   if (!record) throw new Error(`Захиалга олдсонгүй: ${id}`)
   return record.order
@@ -112,10 +112,10 @@ async function toOrderItems(items: OrderItemInput[], originalItems: OrderItem[] 
   })
 }
 
-export async function mockCreateOrder(token: string, { paymentStatus, note, items }: OrderInput): Promise<MyOrder> {
+export async function mockCreateOrder(csrfToken: string, { paymentStatus, note, items }: OrderInput): Promise<MyOrder> {
   await delay(250)
   if (hasMockFlag('save-error')) throw new Error('Mock: захиалга илгээхэд алдаа')
-  const userId = mockResolveUserId(token)
+  const userId = mockRequireUserId(csrfToken)
   const orderItems = await toOrderItems(items)
 
   const number = nextNumber++
@@ -133,13 +133,13 @@ export async function mockCreateOrder(token: string, { paymentStatus, note, item
 }
 
 export async function mockUpdateOrder(
-  token: string,
+  csrfToken: string,
   id: string,
   { paymentStatus, note, items }: OrderInput,
 ): Promise<MyOrder> {
   await delay(250)
   if (hasMockFlag('save-error')) throw new Error('Mock: захиалга засахад алдаа')
-  const userId = mockResolveUserId(token)
+  const userId = mockRequireUserId(csrfToken)
   const record = db.find((r) => r.userId === userId && r.order.id === id)
   if (!record) throw new Error(`Захиалга олдсонгүй: ${id}`)
   if (!isEditable(record.order)) throw new Error(`Захиалгыг засах боломжгүй: ${id}`)

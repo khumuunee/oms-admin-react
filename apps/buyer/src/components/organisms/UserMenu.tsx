@@ -6,6 +6,7 @@ import { Button } from '@oms/ui/atoms/Button'
 import { IconButton } from '@oms/ui/atoms/IconButton'
 import { Logo } from '@oms/ui/atoms/Logo'
 import { brandSurfaceClasses } from '@oms/ui/lib/styles'
+import { AlertDialog } from '@oms/ui/organisms/AlertDialog'
 import { ConfirmDialog } from '@oms/ui/organisms/ConfirmDialog'
 import { Modal } from '@oms/ui/organisms/Modal'
 import { useLogout, useSession } from '@/hooks/useAuth'
@@ -65,7 +66,8 @@ export function UserMenu() {
           <div className="border-t border-slate-200 p-4">
             <Button
               variant="dangerSoft"
-              className="h-11 w-full"
+              className="h-11 w-full disabled:opacity-60"
+              disabled={logout.isPending}
               onClick={() => {
                 setOpen(false)
                 setConfirmingLogout(true)
@@ -88,8 +90,19 @@ export function UserMenu() {
         description={USER_MENU_TEXT.logoutQuestion}
         confirmLabel={USER_MENU_TEXT.logout}
         confirmVariant="danger"
-        onConfirm={logout}
+        onConfirm={() => {
+          setConfirmingLogout(false)
+          logout.mutate()
+        }}
         onCancel={() => setConfirmingLogout(false)}
+      />
+
+      <AlertDialog
+        open={logout.isError}
+        title={USER_MENU_TEXT.logoutErrorTitle}
+        description={USER_MENU_TEXT.logoutError}
+        dismissLabel={USER_MENU_TEXT.logoutErrorDismiss}
+        onClose={logout.reset}
       />
     </>
   )

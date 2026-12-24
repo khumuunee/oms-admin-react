@@ -1,13 +1,12 @@
 import { useId, useState } from 'react'
+import { ADD_MARKET_DIALOG, CUSTOMER_FIELD_TEXT as T } from '@oms/shared/lib/customers'
 import { formatPhone, PHONE_LENGTH, toLocalPhone } from '@oms/shared/lib/phone'
-import { Input } from '@oms/ui/atoms/Input'
-import { cardClasses } from '@oms/ui/lib/styles'
-import { FieldError } from '@oms/ui/molecules/FieldError'
-import { FormField } from '@oms/ui/molecules/FormField'
-import { SelectWithAdd } from '@/components/molecules/SelectWithAdd'
-import { AddOptionDialog } from '@/components/organisms/AddOptionDialog'
-import { ADD_MARKET_DIALOG, CUSTOMER_FORM_TEXT as T } from '@/lib/customerMessages'
-import type { CustomerInput } from '@/types/customer'
+import type { CustomerInput } from '@oms/shared/types/customer'
+import { Input } from '../atoms/Input'
+import { FieldError } from '../molecules/FieldError'
+import { FormField } from '../molecules/FormField'
+import { SelectWithAdd } from '../molecules/SelectWithAdd'
+import { AddOptionDialog } from './AddOptionDialog'
 
 export interface CustomerFormProps {
   /** `<form id>` — доод "Хадгалах" товч `form={id}`-ээр холбогдоно. */
@@ -26,6 +25,7 @@ export interface CustomerFormProps {
 /** Зөвхөн зайнаас бүрдсэн утгыг хориглоно. */
 const NOT_BLANK = '.*\\S.*'
 
+/** Admin-ы харилцагч нэмэх / засах, buyer-ийн бүртгүүлэх хуудсанд ижил ашиглана. Картын хүрээг дуудагч тал өгнө. */
 export function CustomerForm({
   id,
   initialValues,
@@ -64,7 +64,7 @@ export function CustomerForm({
     <>
       <form
         id={id}
-        className={`${cardClasses} flex flex-col gap-4 ${className}`}
+        className={`flex flex-col gap-4 ${className}`}
         onSubmit={(e) => {
           e.preventDefault()
           if (isSamePhone) return
