@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import type { FromLocationState } from '@/types/auth'
+import type { FromLocationState } from '@oms/shared/types/navigation'
 
 const DEFAULT_PATH = '/orders'
 

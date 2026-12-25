@@ -90,22 +90,6 @@ export const ORDER_ITEMS_TEXT = {
   emptyDescription: 'Доорх "Бараа нэмэх" товчоор захиалах бараагаа сонгоно уу.',
 } as const
 
-export const ADD_ORDER_ITEM_TEXT = {
-  title: 'Бараа нэмэх',
-  closeLabel: 'Хаах',
-  searchPlaceholder: 'Барааны нэрээр хайх...',
-  categoryLabel: 'Барааны ангилал',
-  addLabel: 'Нэмэх',
-  /** Захиалгад бараа орсон үед: тоо засах, хасах ч багтана */
-  updateLabel: 'Шинэчлэх',
-  countUnit: 'бараа',
-  quantityLabel: 'хайрцагны тоо',
-  decreaseLabel: 'тоо бууруулах',
-  increaseLabel: 'тоо нэмэгдүүлэх',
-  boxUnit: 'хайрцаг',
-  empty: 'Тохирох бараа олдсонгүй.',
-} as const
-
 /** Дууссан эсвэл каталогоос хасагдсан бараатай үед */
 export const BLOCKED_ITEMS_TEXT = {
   title: 'Захиалах боломжгүй бараа байна',

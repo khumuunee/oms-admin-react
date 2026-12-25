@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { useToast } from '@oms/ui/hooks/useToast'
 import { AlertDialog } from '@oms/ui/organisms/AlertDialog'
 import { ProductForm } from '@/components/organisms/ProductForm'
-import { FormPageLayout } from '@/components/templates/FormPageLayout'
+import { FormPageLayout } from '@oms/ui/templates/FormPageLayout'
 import { useAddProductOption, useCreateProduct, useProductCategories, useProductOrigins } from '@/hooks/useProducts'
 import { EMPTY_PRODUCT_FORM, PRODUCT_FORM_TEXT, PRODUCT_PAGE_TEXT } from '@/lib/productForm'
 

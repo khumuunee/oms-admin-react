@@ -26,11 +26,6 @@ export interface LoginInput {
   pin: string
 }
 
-export interface ChangePinInput {
-  currentPin: string
-  newPin: string
-}
-
 /** Энэ төхөөрөмжөөс илгээсэн хүсэлт */
 export interface AccessRequest {
   type: CustomerRequestType
@@ -85,9 +80,4 @@ export type AuthErrorCode =
 /** Нэвтрэлтийн хуудсууд хооронд дамжуулах дугаар (8 орон) */
 export interface PhoneLocationState {
   phone: string
-}
-
-/** Цэсний дэд хуудас руу дамжуулах буцах хаяг */
-export interface FromLocationState {
-  from?: string
 }

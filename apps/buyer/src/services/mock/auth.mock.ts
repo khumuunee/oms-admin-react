@@ -3,6 +3,7 @@
  * Туршилтын дугаар, `?mock=` үйлдлүүдийг `db.mock.ts`-ээс харна уу.
  *  - `?mock=auth-error` — сүлжээний алдаа буцаана
  */
+import type { ChangePinInput } from '@oms/shared/types/pin'
 import { AuthError } from '@/lib/authError'
 import { toAccessRequest } from '@/services/mock/accessRequests.mock'
 import {
@@ -18,7 +19,7 @@ import {
   type MockDb,
 } from '@/services/mock/db.mock'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
-import type { ChangePinInput, LoginInput, PhoneStatus, Session } from '@/types/auth'
+import type { LoginInput, PhoneStatus, Session } from '@/types/auth'
 
 const MAX_ATTEMPTS = 5
 const LOCK_MS = 5 * 60 * 1000

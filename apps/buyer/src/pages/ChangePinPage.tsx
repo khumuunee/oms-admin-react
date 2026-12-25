@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom'
+import { CHANGE_PIN_TEXT } from '@oms/shared/lib/pin'
 import { useToast } from '@oms/ui/hooks/useToast'
-import { ChangePinForm } from '@/components/organisms/ChangePinForm'
-import { FormPageLayout } from '@/components/templates/FormPageLayout'
+import { ChangePinForm } from '@oms/ui/organisms/ChangePinForm'
+import { FormPageLayout } from '@oms/ui/templates/FormPageLayout'
 import { useChangePin } from '@/hooks/useAuth'
 import { useBackPath } from '@/hooks/useBackPath'
-import { CHANGE_PIN_TEXT, getAuthErrorText } from '@/lib/authMessages'
+import { getAuthErrorText } from '@/lib/authMessages'
 
 const FORM_ID = 'change-pin-form'
 

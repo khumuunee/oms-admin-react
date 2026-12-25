@@ -4,9 +4,10 @@
  *  - `?mock=auth-error` — сүлжээний алдаа буцаана
  *  - Солисон PIN болон түгжээ refresh хийхэд анхны утгадаа буцна
  */
+import type { ChangePinInput } from '@oms/shared/types/pin'
 import { AuthError } from '@/lib/authError'
 import { delay, hasMockFlag } from '@/services/mock/mockUtils'
-import type { AuthUser, ChangePinInput, LoginInput, Session } from '@/types/auth'
+import type { AuthUser, LoginInput, Session } from '@/types/auth'
 
 interface MockAccount {
   user: AuthUser

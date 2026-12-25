@@ -15,14 +15,4 @@ export interface LoginInput {
   pin: string
 }
 
-export interface ChangePinInput {
-  currentPin: string
-  newPin: string
-}
-
 export type AuthErrorCode = 'phone-not-found' | 'wrong-pin' | 'locked'
-
-/** Цэсний дэд хуудас руу дамжуулах буцах хаяг */
-export interface FromLocationState {
-  from?: string
-}

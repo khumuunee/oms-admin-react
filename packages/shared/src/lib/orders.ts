@@ -95,3 +95,20 @@ export function toOrderLines(
     ]
   })
 }
+
+/** "Бараа нэмэх" цонх: admin, buyer-ийн захиалгын формд ижил. */
+export const ADD_ORDER_ITEM_TEXT = {
+  title: 'Бараа нэмэх',
+  closeLabel: 'Хаах',
+  searchPlaceholder: 'Барааны нэрээр хайх...',
+  categoryLabel: 'Барааны ангилал',
+  addLabel: 'Нэмэх',
+  /** Захиалгад бараа орсон үед: тоо засах, хасах ч багтана */
+  updateLabel: 'Шинэчлэх',
+  countUnit: 'бараа',
+  quantityLabel: 'хайрцагны тоо',
+  decreaseLabel: 'тоо бууруулах',
+  increaseLabel: 'тоо нэмэгдүүлэх',
+  boxUnit: 'хайрцаг',
+  empty: 'Тохирох бараа олдсонгүй.',
+} as const

@@ -3,7 +3,7 @@ import { useToast } from '@oms/ui/hooks/useToast'
 import { StatusMessage } from '@oms/ui/molecules/StatusMessage'
 import { AlertDialog } from '@oms/ui/organisms/AlertDialog'
 import { ProductForm } from '@/components/organisms/ProductForm'
-import { FormPageLayout } from '@/components/templates/FormPageLayout'
+import { FormPageLayout } from '@oms/ui/templates/FormPageLayout'
 import {
   useAddProductOption,
   useProduct,

@@ -1,4 +1,5 @@
-import type { ChangePinInput, LoginInput, PhoneStatus, Session } from '@/types/auth'
+import type { ChangePinInput } from '@oms/shared/types/pin'
+import type { LoginInput, PhoneStatus, Session } from '@/types/auth'
 // TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино (`credentials: 'include'`).
 // Session, төхөөрөмж хоёр тусдаа HttpOnly cookie-д байна: frontend уншихгүй, дамжуулахгүй.
 // `csrfToken`-ыг `X-CSRF-Token` header-ээр илгээнэ. Шаардлага: apps/buyer/CLAUDE.md → "Backend requirements".

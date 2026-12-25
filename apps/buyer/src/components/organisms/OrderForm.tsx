@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Product } from '@oms/shared/types/product'
-import { AddOrderItemSheet } from '@/components/organisms/AddOrderItemSheet'
+import { AddOrderItemSheet } from '@oms/ui/organisms/AddOrderItemSheet'
 import { BlockedItemsNotice } from '@/components/organisms/BlockedItemsNotice'
 import { OrderDetailsSection } from '@/components/organisms/OrderDetailsSection'
 import { OrderItemsSection } from '@/components/organisms/OrderItemsSection'

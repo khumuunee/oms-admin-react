@@ -61,22 +61,6 @@ export const CREATE_PIN_TEXT = {
   submitting: 'Хадгалж байна...',
 } as const
 
-export const CHANGE_PIN_TEXT = {
-  title: 'PIN солих',
-  current: 'Одоогийн PIN код',
-  currentHint: 'Таныг мөн эсэхийг баталгаажуулна',
-  next: 'Шинэ PIN код',
-  nextHint: 'Бусдад таагдахааргүй 4 оронтой тоо сонгоно уу',
-  nextLabel: 'Шинэ код',
-  confirm: 'Шинэ код давтах',
-  submit: 'Хадгалах',
-  submitting: 'Хадгалж байна...',
-  success: 'PIN код амжилттай солигдлоо',
-  incomplete: '4 оронтой PIN код оруулна уу.',
-  same: 'Шинэ PIN код одоогийнхоос өөр байх ёстой.',
-  mismatch: 'Шинэ PIN код таарахгүй байна.',
-} as const
-
 export const PROFILE_TEXT = {
   title: 'Миний мэдээлэл',
   name: 'Нэр',
@@ -85,16 +69,8 @@ export const PROFILE_TEXT = {
   stall: 'Лангуу',
 } as const
 
-export const USER_MENU_TEXT = {
-  version: 'OMS beta 0.1',
-  copyright: `© ${new Date().getFullYear()} OMS. Бүх эрх хуулиар хамгаалагдсан.`,
-  open: 'Хэрэглэгчийн цэс нээх',
-  close: 'Цэс хаах',
-  navLabel: 'Хэрэглэгчийн цэс',
-  logout: 'Гарах',
-  logoutTitle: 'Системээс гарах',
-  logoutErrorTitle: 'Гарч чадсангүй',
-  logoutError: 'Та нэвтэрсэн хэвээр байна. Холболтоо шалгаад дахин оролдоно уу.',
-  logoutErrorDismiss: 'Ойлголоо',
-  logoutQuestion: 'Та системээс гарахдаа итгэлтэй байна уу?',
+export const LOGOUT_ERROR_TEXT = {
+  title: 'Гарч чадсангүй',
+  description: 'Та нэвтэрсэн хэвээр байна. Холболтоо шалгаад дахин оролдоно уу.',
+  dismiss: 'Ойлголоо',
 } as const

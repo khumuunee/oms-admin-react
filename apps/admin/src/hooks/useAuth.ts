@@ -1,9 +1,10 @@
 import { useSyncExternalStore } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import type { ChangePinInput } from '@oms/shared/types/pin'
 import { setRememberedPhone } from '@/lib/rememberedPhone'
 import { sessionStore } from '@/lib/sessionStore'
 import { changePin, checkPhone, login } from '@/services/authService'
-import type { ChangePinInput, LoginInput, Session } from '@/types/auth'
+import type { LoginInput, Session } from '@/types/auth'
 
 /** Нэвтрээгүй бол `null`. */
 export function useSession(): Session | null {

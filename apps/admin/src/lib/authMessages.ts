@@ -38,35 +38,8 @@ export const LOGIN_TEXT = {
   forgotPin: 'PIN кодоо мартсан бол админд хандана уу.',
 } as const
 
-export const CHANGE_PIN_TEXT = {
-  title: 'PIN солих',
-  current: 'Одоогийн PIN код',
-  currentHint: 'Таныг мөн эсэхийг баталгаажуулна',
-  next: 'Шинэ PIN код',
-  nextHint: 'Бусдад таагдахааргүй 4 оронтой тоо сонгоно уу',
-  nextLabel: 'Шинэ код',
-  confirm: 'Шинэ код давтах',
-  submit: 'Хадгалах',
-  submitting: 'Хадгалж байна...',
-  success: 'PIN код амжилттай солигдлоо',
-  incomplete: '4 оронтой PIN код оруулна уу.',
-  same: 'Шинэ PIN код одоогийнхоос өөр байх ёстой.',
-  mismatch: 'Шинэ PIN код таарахгүй байна.',
-} as const
-
 export const PROFILE_TEXT = {
   title: 'Миний мэдээлэл',
   name: 'Нэр',
   phone: 'Утасны дугаар',
-} as const
-
-export const USER_MENU_TEXT = {
-  version: 'OMS beta 0.1',
-  copyright: `© ${new Date().getFullYear()} OMS. Бүх эрх хуулиар хамгаалагдсан.`,
-  open: 'Хэрэглэгчийн цэс нээх',
-  close: 'Цэс хаах',
-  navLabel: 'Хэрэглэгчийн цэс',
-  logout: 'Гарах',
-  logoutTitle: 'Системээс гарах',
-  logoutQuestion: 'Та системээс гарахдаа итгэлтэй байна уу?',
 } as const

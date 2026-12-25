@@ -1,4 +1,5 @@
-import type { ChangePinInput, LoginInput, Session } from '@/types/auth'
+import type { ChangePinInput } from '@oms/shared/types/pin'
+import type { LoginInput, Session } from '@/types/auth'
 // TODO(BE): Hono API холбогдмогц mock импортыг fetch дуудлагаар солино.
 // PIN шалгалт, оролдлогын хязгаар, token шалгалтыг заавал сервер талд хийнэ.
 import { mockChangePin, mockCheckPhone, mockLogin } from '@/services/mock/auth.mock'

@@ -1,10 +1,11 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import type { ChangePinInput } from '@oms/shared/types/pin'
 import { setRememberedPhone } from '@/lib/rememberedPhone'
 import { sessionStore, type SessionState } from '@/lib/sessionStore'
 import { syncSession } from '@/lib/sessionSync'
 import { changePin, checkPhone, createPin, login, logout } from '@/services/authService'
-import type { ChangePinInput, LoginInput, Session } from '@/types/auth'
+import type { LoginInput, Session } from '@/types/auth'
 
 export function useSessionState(): SessionState {
   return useSyncExternalStore(sessionStore.subscribe, sessionStore.getSnapshot)

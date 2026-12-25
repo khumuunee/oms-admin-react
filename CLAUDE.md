@@ -27,7 +27,8 @@ React 19 + TypeScript + Vite, Tailwind CSS v4 (`@tailwindcss/vite`), React Route
 
 - Packages are consumed as TypeScript source (no build step) via subpaths: `@oms/ui/atoms/Button`, `@oms/shared/types/order`. No barrel files.
 - Inside a package use relative imports; `@/` works only inside apps. Packages never import from apps, and apps never import from each other. `@oms/shared` must not depend on React or `@oms/ui`.
-- Put something in a package only when both apps use it **identically**. Screens and cards whose actions differ (`OrderCard`, `ProductCard`, auth forms, layouts, routes, hooks, services, mocks) stay in each app.
+- Put something in a package only when both apps use it **identically**. Anything whose behavior, data or permissions differ (`OrderCard`, `ProductCard`, login forms) stays in each app, as do routes, session, services and mocks. When in doubt, keep it in the app.
+- Shared layouts and forms take app-specific parts (nav items, user menu, session, submit actions) as props. `MainLayout`, `PageHeader` and `UserMenu` have a thin wrapper in each app that passes them; pages import the wrapper, not the `@oms/ui` version.
 - A change in `packages/` affects and redeploys both apps: check both.
 - Order/payment status values and order status labels live only in `@oms/shared`. Never redefine them in an app.
 
